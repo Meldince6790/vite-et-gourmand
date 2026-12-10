@@ -1,198 +1,160 @@
+
 @startuml sequence-creation-commande
 title Diagramme de séquence — Création d'une commande client
 
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+
 actor "Client" as Client
 
-participant "Page Commander\n(Commander.jsx)" as Page
-participant "Service commande FE\n(commande.service.js)" as CmdFe
-participant "API Express\n(POST /commandes)" as API
-participant "authMiddleware" as AuthMw
-participant "roleMiddleware" as RoleMw
-participant "Contrôleur commande\n(commande.controller.js)" as Ctrl
-participant "Service commande\n(commande.service.js)" as CmdBe
-participant "OpenRouteService" as ORS
-participant "Modèle Menu" as Menu
-participant "CommandeRepository" as CmdModel
+participant "Frontend React" as FE
+participant "API Express\nContrôleur commande" as API
+participant "Middlewares\nauth / role" as Auth
+participant "Service commande" as CmdBe
+participant "RoutingService\n(OpenRouteService)" as Routing
+participant "Accès SQL\n(Modèles / Repository)" as Data
 database "MariaDB" as MySQL
 participant "Service statistiques" as Stats
 database "MongoDB" as Mongo
+participant "EmailService\n(Resend)" as Email
 
-Client -> Page : Valide le formulaire\nde commande
-activate Page
+== Authentification et autorisation ==
 
-Page -> CmdFe : createCommande(body +\ntoken Bearer)
-activate CmdFe
+Client -> FE : Valide le formulaire
+FE -> API : POST /commandes\n+ token Bearer
 
-CmdFe -> API : POST /commandes\nAuthorization: Bearer …
-activate API
+API -> Auth : Vérifie JWT, compte actif\net rôle client
 
-API -> AuthMw : Vérifie le JWT (HS256)\n+ recharge compte actif
-activate AuthMw
+break Authentification ou autorisation refusée
 
-alt Token manquant, invalide\nou compte désactivé
+  Auth --> API : 401 / 403
+  API --> FE : Erreur
+  FE --> Client : Affiche l'erreur
 
-  AuthMw --> API : 401 Accès refusé
-  API --> CmdFe : 401
-  CmdFe --> Page : Error(message)
-  Page --> Client : Affiche l'erreur
+end
 
-else Token valide et compte actif
+Auth --> API : Accès autorisé
 
-  AuthMw --> API : req.user renseigné
-  deactivate AuthMw
+API -> CmdBe : createCommande(commande)
 
-  API -> RoleMw : role_id ∈ {1} ?
-  activate RoleMw
+note right of API
+  Identité du client issue du JWT.
+end note
 
-  alt Rôle non autorisé
+== Validation et calcul des prix ==
 
-    RoleMw --> API : 403 Accès interdit
-    API --> CmdFe : 403
-    CmdFe --> Page : Error(message)
-    Page --> Client : Affiche l'erreur
+CmdBe -> Data : findById(menu_id)
+Data -> MySQL : SELECT menu
+MySQL --> Data : menu
+Data --> CmdBe : menu
 
-  else Rôle client (role_id = 1)
+CmdBe -> CmdBe : Validation des données
 
-    RoleMw --> API : autorisé
-    deactivate RoleMw
+break Menu introuvable ou données invalides
 
-    API -> Ctrl : createCommande(req, res)
-    activate Ctrl
+  CmdBe --> API : Exception
+  API --> FE : Erreur
 
-    note right of Ctrl
-      utilisateur_id transmis
-      par le frontend ignoré.
-      L'identité provient
-      exclusivement du JWT.
-    end note
+end
 
-    Ctrl -> CmdBe : createCommande(commande)
-    activate CmdBe
+CmdBe -> Routing : quoteDelivery(adresse)
 
-    CmdBe -> Menu : findById(menu_id)
-    activate Menu
+note right of Routing
+  Géocodage de l'adresse.
+  Bordeaux : livraison gratuite.
+  Hors Bordeaux : 5€ + 0,59€/km.
+end note
 
-    Menu -> MySQL : SELECT menu
-    MySQL --> Menu : menu
+Routing --> CmdBe : Distance et frais de livraison
 
-    Menu --> CmdBe : menu
-    deactivate Menu
+break Échec du calcul de livraison
 
-    alt Menu introuvable, données invalides\nou stock insuffisant
+  CmdBe --> API : Exception
+  API --> FE : Erreur
 
-      CmdBe --> Ctrl : Error(message métier)
-      Ctrl --> API : 400 / 404
-      API --> CmdFe : erreur
-      CmdFe --> Page : Error(message)
-      Page --> Client : Affiche l'erreur
+end
 
-    else Validations OK
+CmdBe -> Data : hasStock(menu_id, nombre_personne)
+Data -> MySQL : Vérifie le stock
+MySQL --> Data : Résultat
+Data --> CmdBe : Stock disponible ?
 
-      CmdBe -> Menu : hasStock(menu_id, personnes)
+break Stock insuffisant
 
-      Menu -> MySQL : contrôle quantite_restante
-      MySQL --> Menu : disponible
+  CmdBe --> API : Exception
+  API --> FE : Erreur
 
-      Menu --> CmdBe : true
+end
 
-      alt Livraison hors Bordeaux
+CmdBe -> CmdBe : Initialise la commande\net calcule les prix
 
-        CmdBe -> ORS : Calcul distance\nadresse client
-        activate ORS
+== Enregistrement de la commande ==
 
-        ORS --> CmdBe : distance_km
-        deactivate ORS
+group Transaction MariaDB
 
-        note right of CmdBe
-          Calcul automatique
-          du prix de livraison :
-          5€ + 0,59€/km
-        end note
+  CmdBe -> MySQL : BEGIN TRANSACTION
 
-      else Livraison Bordeaux
+  CmdBe -> Data : Enregistre la commande\net diminue le stock
+  Data -> MySQL : INSERT commande\npuis UPDATE stock
+  MySQL --> Data : Résultat
+  Data --> CmdBe : Résultat
 
-        note right of CmdBe
-          Livraison gratuite
-        end note
+  opt Écritures réussies
 
-      end
+    CmdBe -> MySQL : COMMIT
 
-      note right of CmdBe
-        Calcul prix_menu
-        avec éventuelle remise
-        et prix_livraison final.
-      end note
+  end
 
-      CmdBe -> CmdModel : create(commande)
-      activate CmdModel
+  opt Erreur transactionnelle
 
-      CmdModel -> MySQL : INSERT commande
-
-      MySQL --> CmdModel : commande_id
-
-      CmdModel --> CmdBe : commande_id
-      deactivate CmdModel
-
-      CmdBe -> Menu : decreaseStock(...)
-
-      Menu -> MySQL : UPDATE quantite_restante
-      MySQL --> Menu : OK
-
-      Menu --> CmdBe : OK
-
-      opt Mise à jour statistiques MongoDB (best-effort)
-
-        CmdBe -> Stats : updateStatistiqueCommande(...)\n(+1 nombre_commandes, deltaCA = 0)
-        activate Stats
-
-        Stats -> Mongo : findOne / save Statistique
-
-        alt Échec MongoDB
-
-          Mongo --> Stats : erreur
-
-          Stats --> CmdBe : exception capturée
-
-          note right of CmdBe
-            Erreur journalisée.
-            La commande reste
-            enregistrée en MariaDB.
-            CA non compté à la création :
-            uniquement aux statuts
-            Livrée / retour matériel / Terminée.
-          end note
-
-        else Succès MongoDB
-
-          Mongo --> Stats : OK
-          Stats --> CmdBe : volume à jour (sans CA)
-
-        end
-
-        deactivate Stats
-
-      end
-
-      CmdBe --> Ctrl : commande_id
-      deactivate CmdBe
-
-      Ctrl --> API : 201 { message, commande_id }
-      deactivate Ctrl
-
-      API --> CmdFe : 201
-      deactivate API
-
-      CmdFe --> Page : succès
-      deactivate CmdFe
-
-      Page --> Client : Affiche le message de succès
-
-    end
+    CmdBe -> MySQL : ROLLBACK
 
   end
 
 end
 
-deactivate Page
+break Transaction échouée
+
+  CmdBe --> API : Exception
+  API --> FE : Erreur
+
+end
+
+== Statistiques et notification ==
+
+CmdBe -> Stats : updateStatistiqueCommande(...)
+Stats -> Mongo : Mise à jour des statistiques
+Mongo --> Stats : Résultat
+Stats --> CmdBe : Résultat ou exception
+
+note right of Stats
+  +1 commande.
+  Aucun CA comptabilisé.
+end note
+
+CmdBe -> Data : Recherche du client
+Data -> MySQL : SELECT utilisateur
+MySQL --> Data : Client
+Data --> CmdBe : Coordonnées du client
+
+opt Client trouvé avec une adresse e-mail
+
+  CmdBe -> Email : sendOrderConfirmationEmail(...)
+  Email --> CmdBe : Résultat ou exception
+
+end
+
+note right of CmdBe
+  Les erreurs MongoDB et mailing
+  sont journalisées sans annuler
+  la commande enregistrée.
+end note
+
+== Confirmation ==
+
+CmdBe --> API : commande_id
+API --> FE : 201 Created
+FE --> Client : Affiche la confirmation
 
 @enduml

@@ -33,29 +33,38 @@ Les principales classes identifiées sont les suivantes :
 - **Utilisateur**
 - **Role**
 - **Menu**
+- **Theme**
+- **Regime**
 - **Plat**
 - **Commande**
 - **Avis**
-- **Allergène**
-- **Horaire** est conservée conformément au modèle de données fourni en annexe. Elle représente les plages horaires de l'entreprise et n'est pas associée directement aux autres entités métier dans ce modèle.
+- **Allergene**
+- **Horaire**
+- **Statistique** (MongoDB)
+
+La classe **Horaire** est conservée conformément au modèle de données fourni en annexe. Elle représente les plages horaires de l'entreprise et n'est pas associée directement aux autres entités métier dans ce modèle.
 
 Le diagramme présente les attributs métier essentiels (dont `Utilisateur.actif`, les champs d’annulation de `Commande`, et la collection MongoDB `Statistique`) tout en restant lisible pour le dossier ECF.
 
 ## Principales relations identifiées
 
-Les relations métier suivantes sont déjà établies :
+Les relations métier suivantes sont établies :
 
-- Un **Utilisateur** disposant du rôle **Client** peut effectuer plusieurs **Commandes**.
-- Une **Commande** est associée au **Menu** sélectionné par le client lors de sa demande de prestation.
-- Un **Menu** est composé de plusieurs **Plat**.
-- Un **Plat** peut appartenir à plusieurs **Menu**.
-- Un **Plat** peut être associé à plusieurs **Allergène**.
+- Un **Utilisateur** possède exactement un **Role**. Un rôle peut être associé à plusieurs utilisateurs.
+- Un **Utilisateur** disposant du rôle **Client** peut effectuer zéro à plusieurs **Commandes**.
+- Une **Commande** est associée à un unique **Menu**.
+- Un **Menu** appartient à un unique **Theme**.
+- Un **Menu** est adapté à un unique **Regime**.
+- Un **Menu** peut être associé à zéro, un ou plusieurs **Plat**.
+- Un **Plat** peut appartenir à zéro, un ou plusieurs **Menu**.
+- Un **Plat** peut être associé à zéro, un ou plusieurs **Allergene**. Un allergène peut être associé à plusieurs plats.
 - Un **Utilisateur** disposant du rôle **Client** peut déposer un **Avis** uniquement après une commande terminée.
-- Un **Employé** peut gérer les menus, les plats, les commandes et modérer les avis.
+- Un **Employé** peut gérer les menus, les plats, les horaires, les commandes et modérer les avis.
 - Un **Administrateur** dispose des responsabilités d'un **Employé** ainsi que de droits supplémentaires.
 - Une **Commande** précise le nombre de personnes prévues pour la prestation, en fonction du **Menu** choisi.
+- La classe **Statistique**, représentant les données stockées dans MongoDB, possède une dépendance logique envers la classe **Menu**, sans contrainte de clé étrangère entre les deux bases de données.
 
-Le diagramme UML précisera les attributs, les relations ainsi que les cardinalités entre les différentes classes.
+Le diagramme UML présente les attributs, les relations ainsi que les cardinalités entre les différentes classes.
 
 ## Diagramme UML
 

@@ -1,1 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="SALT" height="446px" preserveAspectRatio="none" style="width:302px;height:446px;background:#FFFFFF;" version="1.1" viewBox="0 0 302 446" width="302px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="289.8164" x="6" y="17.1387">WIREFRAME &#8212; BASSE FID&#201;LIT&#201; &#8212; Mobile Menus</text><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="25.4688" y2="25.4688"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="28.9863" x="7" y="42.1074">Logo</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="32.9473" x="37.9863" y="42.1074">Menu</text><line style="stroke:#000000;stroke-width:1;" x1="6" x2="36.9863" y1="29.9688" y2="29.9688"/><line style="stroke:#000000;stroke-width:1;" x1="36.9863" x2="71.9336" y1="45.9375" y2="45.9375"/><line style="stroke:#000000;stroke-width:1;" x1="36.9863" x2="71.9336" y1="29.9688" y2="29.9688"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="36.9863" y1="45.9375" y2="45.9375"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="29.9688" y2="45.9375"/><line style="stroke:#000000;stroke-width:1;" x1="71.9336" x2="71.9336" y1="29.9688" y2="45.9375"/><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="51.4375" y2="51.4375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="61.0723" x="6" y="67.0762">Catalogue</text><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="75.4063" y2="75.4063"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="36.8438" x="7" y="92.0449">Filtres</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="41.3906" x="8" y="124.9824">Th&#232;me</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="45.7441" x="51.3906" y="124.9824">R&#233;gime</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="80.666" x="8" y="142.9512">Nb min. pers.</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="110.7773" x="90.666" y="142.9512">Fourchette de prix</text><rect fill="#EEEEEE" height="17.9688" rx="5" ry="5" style="stroke:#000000;stroke-width:2.5;" width="108" x="9.5" y="167.25"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="70.623" x="28.1885" y="180.3887">R&#233;initialiser</text><rect fill="#EEEEEE" height="17.9688" rx="5" ry="5" style="stroke:#000000;stroke-width:2.5;" width="76" x="206.9434" y="167.25"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="57.6504" x="216.1182" y="180.3887">Appliquer</text><line style="stroke:#000000;stroke-width:1;" x1="6" x2="203.4434" y1="79.9063" y2="79.9063"/><line style="stroke:#000000;stroke-width:1;" x1="203.4434" x2="286.4434" y1="79.9063" y2="79.9063"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="203.4434" y1="188.7188" y2="188.7188"/><line style="stroke:#000000;stroke-width:1;" x1="203.4434" x2="286.4434" y1="188.7188" y2="188.7188"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="79.9063" y2="95.875"/><line style="stroke:#000000;stroke-width:1;" x1="286.4434" x2="286.4434" y1="111.8438" y2="129.8125"/><line style="stroke:#000000;stroke-width:1;" x1="286.4434" x2="286.4434" y1="95.875" y2="111.8438"/><line style="stroke:#000000;stroke-width:1;" x1="286.4434" x2="286.4434" y1="79.9063" y2="95.875"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="163.75" y2="188.7188"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="147.7813" y2="163.75"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="129.8125" y2="147.7813"/><line style="stroke:#000000;stroke-width:1;" x1="286.4434" x2="286.4434" y1="163.75" y2="188.7188"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="111.8438" y2="129.8125"/><line style="stroke:#000000;stroke-width:1;" x1="286.4434" x2="286.4434" y1="147.7813" y2="163.75"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="95.875" y2="111.8438"/><line style="stroke:#000000;stroke-width:1;" x1="286.4434" x2="286.4434" y1="129.8125" y2="147.7813"/><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="194.2188" y2="194.2188"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="37.582" x="8" y="211.8574">Image</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="65.7832" x="49.582" y="211.8574">Titre menu</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="67.0605" x="49.582" y="227.8262">Infos menu</text><rect fill="#EEEEEE" height="17.9688" rx="5" ry="5" style="stroke:#000000;stroke-width:2.5;" width="92" x="52.082" y="235.1563"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="61.3594" x="67.4023" y="248.2949">Voir d&#233;tail</text><line style="stroke:#000000;stroke-width:1;" x1="6" x2="47.582" y1="198.7188" y2="198.7188"/><line style="stroke:#000000;stroke-width:1;" x1="47.582" x2="148.582" y1="257.625" y2="257.625"/><line style="stroke:#000000;stroke-width:1;" x1="47.582" x2="148.582" y1="198.7188" y2="198.7188"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="47.582" y1="257.625" y2="257.625"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="198.7188" y2="257.625"/><line style="stroke:#000000;stroke-width:1;" x1="148.582" x2="148.582" y1="198.7188" y2="257.625"/><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="263.125" y2="263.125"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="37.582" x="8" y="280.7637">Image</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="65.7832" x="49.582" y="280.7637">Titre menu</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="67.0605" x="49.582" y="296.7324">Infos menu</text><rect fill="#EEEEEE" height="17.9688" rx="5" ry="5" style="stroke:#000000;stroke-width:2.5;" width="92" x="52.082" y="304.0625"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="61.3594" x="67.4023" y="317.2012">Voir d&#233;tail</text><line style="stroke:#000000;stroke-width:1;" x1="6" x2="47.582" y1="267.625" y2="267.625"/><line style="stroke:#000000;stroke-width:1;" x1="47.582" x2="148.582" y1="326.5313" y2="326.5313"/><line style="stroke:#000000;stroke-width:1;" x1="47.582" x2="148.582" y1="267.625" y2="267.625"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="47.582" y1="326.5313" y2="326.5313"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="267.625" y2="326.5313"/><line style="stroke:#000000;stroke-width:1;" x1="148.582" x2="148.582" y1="267.625" y2="326.5313"/><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="332.0313" y2="332.0313"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="37.582" x="8" y="349.6699">Image</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="65.7832" x="49.582" y="349.6699">Titre menu</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="67.0605" x="49.582" y="365.6387">Infos menu</text><rect fill="#EEEEEE" height="17.9688" rx="5" ry="5" style="stroke:#000000;stroke-width:2.5;" width="92" x="52.082" y="372.9688"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="61.3594" x="67.4023" y="386.1074">Voir d&#233;tail</text><line style="stroke:#000000;stroke-width:1;" x1="6" x2="47.582" y1="336.5313" y2="336.5313"/><line style="stroke:#000000;stroke-width:1;" x1="47.582" x2="148.582" y1="395.4375" y2="395.4375"/><line style="stroke:#000000;stroke-width:1;" x1="47.582" x2="148.582" y1="336.5313" y2="336.5313"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="47.582" y1="395.4375" y2="395.4375"/><line style="stroke:#000000;stroke-width:1;" x1="6" x2="6" y1="336.5313" y2="395.4375"/><line style="stroke:#000000;stroke-width:1;" x1="148.582" x2="148.582" y1="336.5313" y2="395.4375"/><line style="stroke:#AAAAAA;stroke-width:1;" x1="6" x2="296.8164" y1="400.9375" y2="400.9375"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="50.5547" x="8" y="418.5762">Horaires</text><line style="stroke:#000000;stroke-width:1;" x1="7" x2="59.5547" y1="406.4375" y2="406.4375"/><line style="stroke:#000000;stroke-width:1;" x1="7" x2="59.5547" y1="422.4063" y2="422.4063"/><line style="stroke:#000000;stroke-width:1;" x1="7" x2="7" y1="406.4375" y2="422.4063"/><line style="stroke:#000000;stroke-width:1;" x1="59.5547" x2="59.5547" y1="406.4375" y2="422.4063"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="101.0508" x="62.5547" y="418.5762">Mentions l&#233;gales</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="25.8867" x="62.5547" y="434.5449">CGV</text><line style="stroke:#000000;stroke-width:1;" x1="61.5547" x2="164.6055" y1="406.4375" y2="406.4375"/><line style="stroke:#000000;stroke-width:1;" x1="61.5547" x2="164.6055" y1="438.375" y2="438.375"/><line style="stroke:#000000;stroke-width:1;" x1="61.5547" x2="61.5547" y1="406.4375" y2="422.4063"/><line style="stroke:#000000;stroke-width:1;" x1="164.6055" x2="164.6055" y1="422.4063" y2="438.375"/><line style="stroke:#000000;stroke-width:1;" x1="164.6055" x2="164.6055" y1="406.4375" y2="422.4063"/><line style="stroke:#000000;stroke-width:1;" x1="61.5547" x2="61.5547" y1="422.4063" y2="438.375"/><?plantuml-src xLAzJW914ExtAIQnK6Ey80KrY9nU0XP0i20MUznoJDZRENVteWcGsDBx4F8SzoO-YNE76beROunJxSvyFvjlf-syjDv9xOLReicbbHd4ShPCBHKcwP8c2qTXNGU8HCrbeNr8ndz06dKTGDn29lI89eMvr4w9OxYBXhrms1dquEtv1Iuxer4FmkYgtFQZSRcjcmEAKIiOA5CuE8arpHpCoSmyaZ5AkrEn4j-K4UTSOdKc-fGIhEkcsEoxNUcbfhHGNw0GjRVAYO2DneloDLDC6PQx53F5h9MuZI534q2kh0ju5b9XPmlblU9G8BVunB10J9c31ZrAZKxPUqPEEtckyQ7WswS_6wv4bCcKjM5TMIAxGrOzCJ9pSllZT49e8IbtNgAkoB-3NWdSa9LO1LOhd0bEj_eh1vepave7tUj9pTc8jZ99lMcY_MDRzxykVs1TBe9cezaAMky0?></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="406" height="912" viewBox="0 0 406 912" role="img" aria-labelledby="title desc">
+  <title id="title">Vite et Gourmand — Wireframe mobile du catalogue des menus</title>
+  <desc id="desc">Navigateur mobile, en-tête avec menu hamburger, filtres, trois cartes de menus et pied de page.</desc>
+  <defs>
+    <style>
+      text {font-family: Arial, Helvetica, sans-serif; fill:#171717;}
+      .outline {stroke:#303030;stroke-width:1.5;}
+      .control {fill:#f5f5f5;stroke:#303030;stroke-width:1.5;}
+      .bar {fill:#9c9c9c;}
+      .icon {fill:none;stroke:#222;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    </style>
+    <g id="star" fill="#666666"><path d="M0,-6 L1.8,-1.9 L6,-1.5 L2.8,1.3 L3.7,5.5 L0,3.3 L-3.7,5.5 L-2.8,1.3 L-6,-1.5 L-1.8,-1.9 Z"/></g>
+    <g id="rating"><use xlink:href="#star"/><use xlink:href="#star" x="13"/><use xlink:href="#star" x="26"/><use xlink:href="#star" x="39"/><use xlink:href="#star" x="52"/></g>
+    <g id="check" class="icon"><path d="M0 0 L3 3 L9 -4"/></g>
+  </defs>
+  <rect width="406" height="912" fill="#ffffff"/>
+  <rect x="8" y="8" width="390" height="896" rx="6" fill="#ffffff"/>
+  <g id="navigateur">
+    <path d="M14 8 H392 Q398 8 398 14 V30 H8 V14 Q8 8 14 8 Z" fill="#dedede"/>
+    <text x="203" y="23" font-size="12" font-weight="700" text-anchor="middle">Vite et Gourmand – Menus</text>
+    <rect x="8" y="30" width="390" height="30" fill="#f2f2f2"/>
+    <path d="M8 30 H398 M8 60 H398" class="outline" fill="none"/>
+    <rect x="14" y="34" width="26" height="22" rx="4" class="control"/><path d="M33 45 H21 L26 40 M21 45 L26 50" class="icon"/>
+    <rect x="45" y="34" width="26" height="22" rx="4" class="control"/><path d="M52 45 H64 L59 40 M64 45 L59 50" class="icon"/>
+    <rect x="76" y="34" width="26" height="22" rx="4" class="control"/><path d="M94 41 A6 6 0 1 0 94 49 M94 37 V42 H89" class="icon"/>
+    <rect x="108" y="34" width="283" height="22" rx="4" fill="#ffffff" class="outline"/>
+    <text x="117" y="49" font-size="12">http://localhost:5173/menus</text>
+  </g>
+  <g id="header">
+    <rect x="8" y="60" width="390" height="72" fill="#e4e4e4"/>
+    <text x="25" y="95" font-size="22" font-weight="700">Vite et Gourmand</text>
+    <path d="M336 84 H371 M336 96 H371 M336 108 H371" fill="none" stroke="#303030" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M8 132 H398" class="outline"/>
+  </g>
+  <g id="titre-catalogue">
+    <text x="28" y="168" font-size="27" font-weight="700">Catalogue des menus</text>
+  </g>
+  <g id="filtres">
+    <rect x="38" y="224" width="312" height="161" rx="8" fill="#ffffff" class="outline"/>
+    <text x="50" y="250" font-size="21" font-weight="700">Filtres</text>
+    <text x="49" y="272" font-size="11" font-weight="700">Thème</text>
+    <rect x="49" y="276" width="136" height="22" rx="3" class="control"/>
+    <text x="55" y="291" font-size="11">Tous les thèmes</text>
+    <path d="M171 284 l7 0 -3.5 5 z" fill="#303030"/>
+    <text x="202" y="272" font-size="11" font-weight="700">Régime alimentaire</text>
+    <rect x="202" y="276" width="136" height="22" rx="3" class="control"/>
+    <text x="208" y="291" font-size="11">Tous les régimes</text>
+    <path d="M324 284 l7 0 -3.5 5 z" fill="#303030"/>
+    <text x="49" y="317" font-size="11" font-weight="700">Nb min. de personnes</text>
+    <rect x="49" y="321" width="136" height="22" rx="3" class="control"/>
+    <text x="55" y="336" font-size="11">Sélectionner</text>
+    <path d="M171 329 l7 0 -3.5 5 z" fill="#303030"/>
+    <text x="202" y="317" font-size="11" font-weight="700">Fourchette de prix</text>
+    <rect x="202" y="321" width="136" height="22" rx="3" class="control"/>
+    <text x="208" y="336" font-size="11">Sélectionner</text>
+    <path d="M324 329 l7 0 -3.5 5 z" fill="#303030"/>
+    <rect x="49" y="354" width="136" height="22" rx="4" fill="#ffffff" class="outline"/>
+    <text x="117" y="369" font-size="11" font-weight="700" text-anchor="middle">Réinitialiser</text>
+    <rect x="202" y="354" width="136" height="22" rx="4" fill="#dedede" class="outline"/>
+    <text x="270" y="369" font-size="11" font-weight="700" text-anchor="middle">Appliquer</text>
+  </g>
+  <g id="cartes-menus">
+    <g id="menu-1">
+      <rect x="38" y="403" width="312" height="100" rx="8" fill="#ffffff" class="outline"/>
+      <rect x="46" y="413" width="84" height="80" rx="4" fill="#fafafa" class="outline"/>
+      <path d="M46 413 L130 493 M130 413 L46 493" class="outline" fill="none"/>
+      <text x="240" y="430" text-anchor="middle" font-size="14" font-weight="700">Menu Entreprise Classique</text>
+      <text x="155" y="453" font-size="12">Min. 10 pers</text>
+      <text x="319" y="453" font-size="12" text-anchor="end">28 €/pers</text>
+      <rect x="163" y="471" width="146" height="22" rx="6" fill="#dedede" class="outline"/>
+      <text x="236" y="486" text-anchor="middle" font-size="12" font-weight="700">Voir le détail</text>
+    </g>
+    <g id="menu-2">
+      <rect x="38" y="521" width="312" height="100" rx="8" fill="#ffffff" class="outline"/>
+      <rect x="46" y="531" width="84" height="80" rx="4" fill="#fafafa" class="outline"/>
+      <path d="M46 531 L130 611 M130 531 L46 611" class="outline" fill="none"/>
+      <text x="240" y="548" text-anchor="middle" font-size="14" font-weight="700">Menu Végétarien Gourmand</text>
+      <text x="155" y="571" font-size="12">Min. 15 pers</text>
+      <text x="319" y="571" font-size="12" text-anchor="end">32 €/pers</text>
+      <rect x="163" y="589" width="146" height="22" rx="6" fill="#dedede" class="outline"/>
+      <text x="236" y="604" text-anchor="middle" font-size="12" font-weight="700">Voir le détail</text>
+    </g>
+    <g id="menu-3">
+      <rect x="38" y="639" width="312" height="100" rx="8" fill="#ffffff" class="outline"/>
+      <rect x="46" y="649" width="84" height="80" rx="4" fill="#fafafa" class="outline"/>
+      <path d="M46 649 L130 729 M130 649 L46 729" class="outline" fill="none"/>
+      <text x="240" y="666" text-anchor="middle" font-size="14" font-weight="700">Menu Mariage Végan</text>
+      <text x="155" y="689" font-size="12">Min. 30 pers</text>
+      <text x="319" y="689" font-size="12" text-anchor="end">45 €/pers</text>
+      <rect x="163" y="707" width="146" height="22" rx="6" fill="#dedede" class="outline"/>
+      <text x="236" y="722" text-anchor="middle" font-size="12" font-weight="700">Voir le détail</text>
+    </g>
+  </g>
+  <g id="footer">
+    <rect x="8" y="792" width="390" height="112" fill="#e4e4e4"/>
+    <path d="M8 792 H398" class="outline"/>
+    <text x="20" y="810" font-size="12" font-weight="700">Horaires</text>
+    <g class="bar">
+      <rect x="20" y="836" width="147" height="7"/>
+      <rect x="20" y="854" width="138" height="7"/>
+      <rect x="20" y="872" width="76" height="7"/>
+    </g>
+    <text x="382" y="844" font-size="12" font-weight="700" text-anchor="end">Mentions légales</text>
+    <text x="382" y="862" font-size="12" font-weight="700" text-anchor="end">Conditions Générales de Vente</text>
+  </g>
+  <rect x="8" y="8" width="390" height="896" rx="6" fill="none" stroke="#303030" stroke-width="2"/>
+</svg>

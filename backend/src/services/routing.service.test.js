@@ -78,7 +78,7 @@ describe("RoutingService", () => {
       call += 1;
 
       if (call === 1) {
-        assert.match(String(url), /geocode\/search/);
+        assert.match(String(url), /\/pelias\/v1\/search\?/);
         assert.match(String(url), /text=/);
         return jsonResponse(200, {
           features: [
@@ -94,7 +94,10 @@ describe("RoutingService", () => {
         });
       }
 
-      assert.match(String(url), /directions\/driving-car/);
+      assert.match(
+        String(url),
+        /\/openrouteservice\/v2\/directions\/driving-car\/json$/,
+      );
       assert.equal(options.method, "POST");
       const body = JSON.parse(options.body);
       assert.equal(body.units, "m");

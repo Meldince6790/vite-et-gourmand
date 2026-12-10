@@ -1,8 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
+import PasswordRules from "../components/PasswordRules";
 import useAuth from "../hooks/useAuth";
 import authService from "../services/auth.service";
+import {
+  MESSAGE_MOT_DE_PASSE_NON_CONFORME,
+  MESSAGE_MOT_DE_PASSE_TROP_LONG,
+  estMotDePasseValide,
+  tailleUtf8,
+} from "../utils/password";
 import "../styles/pages.css";
 
 const FORM_INSCRIPTION_INITIAL = {
@@ -21,23 +28,6 @@ function estTexteRenseigne(value) {
 
 function estEmailValide(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-}
-
-function tailleUtf8(password) {
-  return new TextEncoder().encode(password).length;
-}
-
-function estMotDePasseValide(password) {
-  return (
-    typeof password === "string" &&
-    password.length >= 12 &&
-    password.length <= 255 &&
-    tailleUtf8(password) <= 72 &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password)
-  );
 }
 
 function validerInscription(form) {
@@ -62,11 +52,11 @@ function validerInscription(form) {
   }
 
   if (tailleUtf8(form.password) > 72) {
-    return "Votre mot de passe est trop long. Veuillez le raccourcir.";
+    return MESSAGE_MOT_DE_PASSE_TROP_LONG;
   }
 
   if (!estMotDePasseValide(form.password)) {
-    return "Le mot de passe ne respecte pas les règles de sécurité.";
+    return MESSAGE_MOT_DE_PASSE_NON_CONFORME;
   }
 
   if (!estTexteRenseigne(form.confirmation)) {
@@ -82,6 +72,7 @@ function validerInscription(form) {
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   const [onglet, setOnglet] = useState("connexion");
@@ -94,7 +85,8 @@ function Login() {
   );
 
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  // Message transmis après une réinitialisation du mot de passe
+  const [success, setSuccess] = useState(location.state?.message || "");
 
   function changerOnglet(nouvelOnglet) {
     setOnglet(nouvelOnglet);
@@ -229,6 +221,10 @@ function Login() {
             </div>
 
             <button type="submit">Se connecter</button>
+
+            <Link to="/mot-de-passe-oublie" className="auth-forgot">
+              Mot de passe oublié ?
+            </Link>
           </form>
         )}
 
@@ -320,16 +316,7 @@ function Login() {
               />
             </div>
 
-            <div className="auth-password-rules">
-              <p>Règles mot de passe :</p>
-              <ul>
-                <li>Min. 12 caractères</li>
-                <li>Min. 1 majuscule</li>
-                <li>Min. 1 minuscule</li>
-                <li>Min. 1 chiffre</li>
-                <li>Min. 1 caractère spécial</li>
-              </ul>
-            </div>
+            <PasswordRules />
 
             <button type="submit">Créer mon compte</button>
 

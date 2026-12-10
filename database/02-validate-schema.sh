@@ -12,6 +12,7 @@ REQUIRED_TABLES=(
   allergene
   horaire
   role
+  jeton_reinitialisation
 )
 
 echo "Validating MariaDB schema for database '${MYSQL_DATABASE}'…"

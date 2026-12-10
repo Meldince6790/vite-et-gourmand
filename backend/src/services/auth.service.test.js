@@ -136,6 +136,7 @@ describe("authService.login", () => {
       utilisateur_id: 3,
       role_id: 1,
       email: ACTIVE_CLIENT.email,
+      version_session: 0,
     });
     assert.equal(result.telephone, "0622222222");
     assert.equal(result.ville, "Bordeaux");
@@ -144,6 +145,23 @@ describe("authService.login", () => {
     assert.equal(result.actif, 1);
   });
 
+
+  it("inclut la version de session du compte dans le JWT", async () => {
+    mock.method(database, "query", async () => [
+      [{ ...ACTIVE_CLIENT, version_session: 4 }],
+    ]);
+    mock.method(bcrypt, "compare", async () => true);
+
+    let jwtPayload;
+    mock.method(jwt, "sign", (payload) => {
+      jwtPayload = payload;
+      return "client-token";
+    });
+
+    await authService.login(ACTIVE_CLIENT.email, "PlainPassword1!");
+
+    assert.equal(jwtPayload.version_session, 4);
+  });
 
   it("rejects with Identifiants incorrects. for an unknown email", async () => {
     mock.method(database, "query", async () => [[]]);

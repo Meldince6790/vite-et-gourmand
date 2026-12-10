@@ -23,11 +23,16 @@ function estEmailValide(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
+function tailleUtf8(password) {
+  return new TextEncoder().encode(password).length;
+}
+
 function estMotDePasseValide(password) {
   return (
     typeof password === "string" &&
-    password.length >= 10 &&
+    password.length >= 12 &&
     password.length <= 255 &&
+    tailleUtf8(password) <= 72 &&
     /[A-Z]/.test(password) &&
     /[a-z]/.test(password) &&
     /\d/.test(password) &&
@@ -54,6 +59,10 @@ function validerInscription(form) {
 
   if (!estTexteRenseigne(form.password)) {
     return "Le mot de passe est obligatoire.";
+  }
+
+  if (tailleUtf8(form.password) > 72) {
+    return "Votre mot de passe est trop long. Veuillez le raccourcir.";
   }
 
   if (!estMotDePasseValide(form.password)) {
@@ -102,10 +111,6 @@ function Login() {
       ...prev,
       [name]: value,
     }));
-  }
-
-  function handleForgotPassword(event) {
-    event.preventDefault();
   }
 
   async function handleLoginSubmit(event) {
@@ -224,14 +229,6 @@ function Login() {
             </div>
 
             <button type="submit">Se connecter</button>
-
-            <a
-              href="#mot-de-passe-oublie"
-              className="auth-forgot"
-              onClick={handleForgotPassword}
-            >
-              Mot de passe oublié ?
-            </a>
           </form>
         )}
 
@@ -326,11 +323,11 @@ function Login() {
             <div className="auth-password-rules">
               <p>Règles mot de passe :</p>
               <ul>
-                <li>min. 10 caractères</li>
-                <li>majuscule</li>
-                <li>minuscule</li>
-                <li>chiffre</li>
-                <li>caractère spécial</li>
+                <li>Min. 12 caractères</li>
+                <li>Min. 1 majuscule</li>
+                <li>Min. 1 minuscule</li>
+                <li>Min. 1 chiffre</li>
+                <li>Min. 1 caractère spécial</li>
               </ul>
             </div>
 

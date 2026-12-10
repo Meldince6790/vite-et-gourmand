@@ -116,7 +116,9 @@ class EmailService {
 
   async sendContactEmail({ nom, email, message }) {
     if (!this.contactTo) {
-      throw new Error("CONTACT_TO est obligatoire pour le formulaire de contact.");
+      throw new Error(
+        "CONTACT_TO est obligatoire pour le formulaire de contact.",
+      );
     }
 
     const content = templates.contactNotification({ nom, email, message });

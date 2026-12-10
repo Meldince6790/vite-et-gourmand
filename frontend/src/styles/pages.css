@@ -817,21 +817,6 @@
   background-color: var(--primary-color-dark);
 }
 
-.auth-forgot {
-  align-self: flex-start;
-  margin-top: 0.15rem;
-  color: var(--text-color);
-  font-size: 0.95rem;
-  font-weight: 400;
-  text-decoration: none;
-}
-
-.auth-forgot:hover,
-.auth-forgot:focus-visible {
-  color: var(--primary-color-dark);
-  text-decoration: underline;
-}
-
 .auth-welcome-note {
   margin: 0.15rem 0 0;
   text-align: center;
@@ -885,7 +870,6 @@
     padding: 0.7rem 1.25rem;
   }
 
-  .auth-forgot,
   .auth-welcome-note {
     font-size: 0.88rem;
   }

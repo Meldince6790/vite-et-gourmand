@@ -171,6 +171,86 @@ describe("utilisateurService.createUtilisateur", () => {
     assert.equal(welcomeCalls.length, 0);
   });
 
+  it("rejette un mot de passe conforme de 11 caractères", async () => {
+    await assert.rejects(
+      () =>
+        utilisateurService.createUtilisateur(
+          validClient({ password: "Abcd1234!ab" }),
+        ),
+      { message: "Le mot de passe ne respecte pas les règles de sécurité." },
+    );
+    assert.equal(createdPayload, null);
+    assert.equal(hashCalls.length, 0);
+  });
+
+  it("accepte un mot de passe conforme de 12 caractères", async () => {
+    const id = await utilisateurService.createUtilisateur(
+      validClient({ password: "Abcd1234!abc" }),
+    );
+
+    assert.equal(id, 42);
+    assert.equal(hashCalls[0].password, "Abcd1234!abc");
+    assert.equal(hashCalls[0].rounds, 10);
+    assert.equal(createdPayload.password, "hashed-password");
+  });
+
+  it("accepte un mot de passe de 72 octets", async () => {
+    const password = `Aa1!${"a".repeat(68)}`;
+
+    assert.equal(Buffer.byteLength(password, "utf8"), 72);
+
+    const id = await utilisateurService.createUtilisateur(
+      validClient({ password }),
+    );
+
+    assert.equal(id, 42);
+    assert.equal(hashCalls[0].password, password);
+    assert.equal(hashCalls[0].rounds, 10);
+  });
+
+  it("rejette un mot de passe de 73 octets", async () => {
+    const password = `Aa1!${"a".repeat(69)}`;
+
+    assert.equal(Buffer.byteLength(password, "utf8"), 73);
+
+    await assert.rejects(
+      () => utilisateurService.createUtilisateur(validClient({ password })),
+      {
+        message: "Votre mot de passe est trop long. Veuillez le raccourcir.",
+      },
+    );
+    assert.equal(createdPayload, null);
+    assert.equal(hashCalls.length, 0);
+  });
+
+  it("rejette un mot de passe multioctet qui dépasse 72 octets", async () => {
+    const password = `Aa1!${"é".repeat(34)}b`;
+
+    assert.equal(password.length, 39);
+    assert.equal(Buffer.byteLength(password, "utf8"), 73);
+
+    await assert.rejects(
+      () => utilisateurService.createUtilisateur(validClient({ password })),
+      {
+        message: "Votre mot de passe est trop long. Veuillez le raccourcir.",
+      },
+    );
+    assert.equal(createdPayload, null);
+    assert.equal(hashCalls.length, 0);
+  });
+
+  it("rejette un mot de passe de 12 caractères sans caractère spécial", async () => {
+    await assert.rejects(
+      () =>
+        utilisateurService.createUtilisateur(
+          validClient({ password: "MotDePasse12" }),
+        ),
+      { message: "Le mot de passe ne respecte pas les règles de sécurité." },
+    );
+    assert.equal(createdPayload, null);
+    assert.equal(hashCalls.length, 0);
+  });
+
   it("rejette si l'email est déjà utilisé sans envoyer d'e-mail", async () => {
     mock.restoreAll();
     mock.method(Utilisateur, "findByEmail", async () => ({
@@ -256,5 +336,45 @@ describe("utilisateurService.createEmploye", () => {
 
     assert.equal(id, 99);
     assert.equal(welcomeCalls.length, 0);
+  });
+
+  it("rejette un mot de passe conforme de 11 caractères", async () => {
+    await assert.rejects(
+      () =>
+        utilisateurService.createEmploye({
+          email: "employe@example.com",
+          password: "Abcd1234!ab",
+        }),
+      { message: "Le mot de passe ne respecte pas les règles de sécurité." },
+    );
+  });
+
+  it("accepte un mot de passe conforme de 12 caractères", async () => {
+    const id = await utilisateurService.createEmploye({
+      email: "employe@example.com",
+      password: "Abcd1234!abc",
+      nom: "Martin",
+      prenom: "Julie",
+    });
+
+    assert.equal(id, 99);
+    assert.equal(welcomeCalls.length, 0);
+  });
+
+  it("rejette un mot de passe de 73 octets", async () => {
+    const password = `Aa1!${"a".repeat(69)}`;
+
+    assert.equal(Buffer.byteLength(password, "utf8"), 73);
+
+    await assert.rejects(
+      () =>
+        utilisateurService.createEmploye({
+          email: "employe@example.com",
+          password,
+        }),
+      {
+        message: "Votre mot de passe est trop long. Veuillez le raccourcir.",
+      },
+    );
   });
 });

@@ -38,7 +38,7 @@ services:
       CONTACT_TO: ${CONTACT_TO:?Set CONTACT_TO in the root .env file}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       ORS_API_KEY: ${ORS_API_KEY:-}
-      ORS_BASE_URL: ${ORS_BASE_URL:-https://api.openrouteservice.org}
+      ORS_BASE_URL: ${ORS_BASE_URL:-https://api.heigit.org}
       ORS_TIMEOUT_MS: ${ORS_TIMEOUT_MS:-8000}
       CATERER_ADDRESS: ${CATERER_ADDRESS:-1 rue du Traiteur, 33000 Bordeaux, France}
       CATERER_LATITUDE: ${CATERER_LATITUDE:-44.8378}

@@ -156,6 +156,29 @@ describe("authService.login", () => {
     );
   });
 
+  it("accepte la connexion d'un compte existant dont le mot de passe a 10 caractères", async () => {
+    mock.method(database, "query", async () => [[ACTIVE_CLIENT]]);
+
+    const motDePasseExistant = "Ancien1!ab";
+    let motDePasseCompare;
+
+    mock.method(bcrypt, "compare", async (password) => {
+      motDePasseCompare = password;
+      return true;
+    });
+    mock.method(jwt, "sign", () => "client-token");
+
+    const result = await authService.login(
+      ACTIVE_CLIENT.email,
+      motDePasseExistant,
+    );
+
+    assert.equal(motDePasseExistant.length, 10);
+    assert.equal(motDePasseCompare, motDePasseExistant);
+    assert.equal(result.token, "client-token");
+    assert.equal(result.utilisateur_id, ACTIVE_CLIENT.utilisateur_id);
+  });
+
   it("rejects with Identifiants incorrects. for an active user with a wrong password", async () => {
     mock.method(database, "query", async () => [[ACTIVE_EMPLOYEE]]);
     mock.method(bcrypt, "compare", async () => false);

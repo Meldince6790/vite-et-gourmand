@@ -2,11 +2,19 @@ const bcrypt = require("bcrypt");
 const Utilisateur = require("../models/utilisateur.model");
 const emailServiceModule = require("./email.service");
 
+const MESSAGE_MOT_DE_PASSE_TROP_LONG =
+  "Votre mot de passe est trop long. Veuillez le raccourcir.";
+
+function depasseLimiteBcrypt(password) {
+  return Buffer.byteLength(password, "utf8") > 72;
+}
+
 function validatePassword(password) {
   return (
     typeof password === "string" &&
-    password.length >= 10 &&
+    password.length >= 12 &&
     password.length <= 255 &&
+    !depasseLimiteBcrypt(password) &&
     /[A-Z]/.test(password) &&
     /[a-z]/.test(password) &&
     /\d/.test(password) &&
@@ -65,6 +73,10 @@ function createUtilisateurService({
         throw new Error("Cette adresse e-mail est déjà utilisée.");
       }
 
+      if (depasseLimiteBcrypt(utilisateur.password)) {
+        throw new Error(MESSAGE_MOT_DE_PASSE_TROP_LONG);
+      }
+
       if (!validatePassword(utilisateur.password)) {
         throw new Error(
           "Le mot de passe ne respecte pas les règles de sécurité.",
@@ -118,6 +130,13 @@ function createUtilisateurService({
 
       if (utilisateurExistant) {
         throw new Error("Cette adresse e-mail est déjà utilisée.");
+      }
+
+      if (
+        typeof utilisateur.password === "string" &&
+        depasseLimiteBcrypt(utilisateur.password)
+      ) {
+        throw new Error(MESSAGE_MOT_DE_PASSE_TROP_LONG);
       }
 
       if (!validatePassword(utilisateur.password)) {

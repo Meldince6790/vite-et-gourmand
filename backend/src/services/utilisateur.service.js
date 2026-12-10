@@ -1,26 +1,13 @@
 const bcrypt = require("bcrypt");
 const Utilisateur = require("../models/utilisateur.model");
 const emailServiceModule = require("./email.service");
-
-const MESSAGE_MOT_DE_PASSE_TROP_LONG =
-  "Votre mot de passe est trop long. Veuillez le raccourcir.";
-
-function depasseLimiteBcrypt(password) {
-  return Buffer.byteLength(password, "utf8") > 72;
-}
-
-function validatePassword(password) {
-  return (
-    typeof password === "string" &&
-    password.length >= 12 &&
-    password.length <= 255 &&
-    !depasseLimiteBcrypt(password) &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password)
-  );
-}
+const {
+  BCRYPT_COST,
+  MESSAGE_MOT_DE_PASSE_TROP_LONG,
+  MESSAGE_MOT_DE_PASSE_NON_CONFORME,
+  depasseLimiteBcrypt,
+  validatePassword,
+} = require("../utils/passwordPolicy");
 
 function requireText(value, message) {
   if (typeof value !== "string" || value.trim() === "") {
@@ -78,12 +65,10 @@ function createUtilisateurService({
       }
 
       if (!validatePassword(utilisateur.password)) {
-        throw new Error(
-          "Le mot de passe ne respecte pas les règles de sécurité.",
-        );
+        throw new Error(MESSAGE_MOT_DE_PASSE_NON_CONFORME);
       }
 
-      const passwordHash = await bcrypt.hash(utilisateur.password, 10);
+      const passwordHash = await bcrypt.hash(utilisateur.password, BCRYPT_COST);
 
       // role_id du body volontairement ignoré : compte client uniquement
       const client = {
@@ -140,12 +125,10 @@ function createUtilisateurService({
       }
 
       if (!validatePassword(utilisateur.password)) {
-        throw new Error(
-          "Le mot de passe ne respecte pas les règles de sécurité.",
-        );
+        throw new Error(MESSAGE_MOT_DE_PASSE_NON_CONFORME);
       }
 
-      const passwordHash = await bcrypt.hash(utilisateur.password, 10);
+      const passwordHash = await bcrypt.hash(utilisateur.password, BCRYPT_COST);
 
       const employe = {
         email: utilisateur.email,

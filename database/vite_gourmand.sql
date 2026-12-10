@@ -122,6 +122,23 @@ INSERT INTO `horaire` (`horaire_id`, `jour`, `heure_ouverture`, `heure_fermeture
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `jeton_reinitialisation`
+-- (seule l'empreinte SHA-256 du jeton est stockée ;
+--  date_invalidation est renseignée quand le jeton est utilisé ou remplacé)
+--
+
+CREATE TABLE `jeton_reinitialisation` (
+  `jeton_reinitialisation_id` int(11) NOT NULL,
+  `utilisateur_id` int(11) NOT NULL,
+  `empreinte_jeton` char(64) NOT NULL,
+  `date_creation` datetime NOT NULL DEFAULT current_timestamp(),
+  `date_expiration` datetime NOT NULL,
+  `date_invalidation` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `menu`
 --
 
@@ -300,7 +317,8 @@ CREATE TABLE `utilisateur` (
   `pays` varchar(50) DEFAULT NULL,
   `adresse_postale` varchar(255) DEFAULT NULL,
   `role_id` int(11) NOT NULL,
-  `actif` tinyint(1) NOT NULL DEFAULT 1
+  `actif` tinyint(1) NOT NULL DEFAULT 1,
+  `version_session` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -342,6 +360,14 @@ ALTER TABLE `commande`
 --
 ALTER TABLE `horaire`
   ADD PRIMARY KEY (`horaire_id`);
+
+--
+-- Index pour la table `jeton_reinitialisation`
+--
+ALTER TABLE `jeton_reinitialisation`
+  ADD PRIMARY KEY (`jeton_reinitialisation_id`),
+  ADD UNIQUE KEY `empreinte_jeton` (`empreinte_jeton`),
+  ADD KEY `utilisateur_id` (`utilisateur_id`);
 
 --
 -- Index pour la table `menu`
@@ -425,6 +451,12 @@ ALTER TABLE `horaire`
   MODIFY `horaire_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
+-- AUTO_INCREMENT pour la table `jeton_reinitialisation`
+--
+ALTER TABLE `jeton_reinitialisation`
+  MODIFY `jeton_reinitialisation_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT pour la table `menu`
 --
 ALTER TABLE `menu`
@@ -477,6 +509,12 @@ ALTER TABLE `avis`
 ALTER TABLE `commande`
   ADD CONSTRAINT `commande_ibfk_1` FOREIGN KEY (`utilisateur_id`) REFERENCES `utilisateur` (`utilisateur_id`),
   ADD CONSTRAINT `commande_ibfk_2` FOREIGN KEY (`menu_id`) REFERENCES `menu` (`menu_id`);
+
+--
+-- Contraintes pour la table `jeton_reinitialisation`
+--
+ALTER TABLE `jeton_reinitialisation`
+  ADD CONSTRAINT `fk_jeton_reinitialisation_utilisateur` FOREIGN KEY (`utilisateur_id`) REFERENCES `utilisateur` (`utilisateur_id`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `menu`

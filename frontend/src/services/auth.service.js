@@ -55,6 +55,49 @@ const authService = {
 
     return result;
   },
+
+  async forgotPassword(email) {
+    const response = await fetch(`${API_URL}/auth/mot-de-passe-oublie`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.message || "Impossible d'envoyer la demande pour le moment.",
+      );
+    }
+
+    return result;
+  },
+
+  async resetPassword(token, password) {
+    const response = await fetch(
+      `${API_URL}/auth/reinitialisation-mot-de-passe`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ token, password }),
+      },
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.message || "Impossible de modifier le mot de passe.",
+      );
+    }
+
+    return result;
+  },
 };
 
 export default authService;

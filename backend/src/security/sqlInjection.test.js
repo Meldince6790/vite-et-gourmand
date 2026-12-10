@@ -38,6 +38,7 @@ const MODELS = {
   regime: require("../models/regime.model"),
   utilisateur: require("../models/utilisateur.model"),
   avis: require("../models/avis.model"),
+  jetonReinitialisation: require("../models/jetonReinitialisation.model"),
 };
 
 const PAYLOADS = [

@@ -34,6 +34,7 @@ const authService = {
         utilisateur_id: utilisateur.utilisateur_id,
         role_id: utilisateur.role_id,
         email: utilisateur.email,
+        version_session: utilisateur.version_session ?? 0,
       },
       process.env.JWT_SECRET,
       {

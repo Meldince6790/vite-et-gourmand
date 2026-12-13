@@ -6,7 +6,7 @@ Ce document présente l'analyse fonctionnelle de l'application **Vite & Gourmand
 
 Son objectif est de définir les besoins fonctionnels du projet en identifiant les différents acteurs, leurs responsabilités ainsi que les principales fonctionnalités attendues.
 
-Cette analyse est indépendante des choix techniques qui seront réalisés lors des phases de conception et de développement.
+Elle décrit ce que l'application permet de faire. Les mécanismes techniques sont présentés dans la documentation technique.
 
 ---
 
@@ -29,6 +29,7 @@ L'application a pour objectif de :
 - faciliter la prise de commande en ligne ;
 - assurer le suivi des commandes ;
 - permettre aux clients de déposer un avis après une prestation ;
+- permettre à une personne qui possède déjà un compte de se connecter, et de choisir un nouveau mot de passe si elle l'a oublié ;
 - fournir au personnel les outils nécessaires à la gestion quotidienne de l'activité.
 
 ---
@@ -39,7 +40,7 @@ L'application distingue trois catégories d'acteurs.
 
 ## 3.1 Visiteur
 
-Le visiteur accède librement au site sans être authentifié.
+Le visiteur consulte le site sans se connecter. Se connecter signifie indiquer l'adresse e-mail et le mot de passe d'un compte déjà créé.
 
 Il peut notamment :
 
@@ -57,7 +58,7 @@ Il peut notamment :
 
 ## 3.2 Client
 
-Le client est un utilisateur authentifié.
+Le client dispose d'un compte et s'est connecté.
 
 Il peut :
 
@@ -66,7 +67,7 @@ Il peut :
 - passer une commande ;
 - suivre ses commandes ;
 - modifier une commande uniquement lorsqu'elle est au statut « En attente » ;
-- annuler une commande selon les règles métier prévues ;
+- annuler une commande uniquement lorsqu'elle est au statut « En attente » ;
 - déposer un avis après une commande au statut « Terminée ».
 
 ---
@@ -95,19 +96,38 @@ L'administrateur possède l'ensemble des droits de l'employé.
 
 Il peut également :
 
-- gérer les comptes du personnel ;
-- consulter les statistiques de l'application ;
-- administrer les fonctionnalités réservées à la direction.
+- créer un compte employé ;
+- activer ou désactiver un compte employé ;
+- consulter les statistiques d'activité, c'est-à-dire le nombre de commandes et le chiffre d'affaires.
+
+L'application ne permet pas de créer un autre administrateur, ni de changer le rôle d'un compte existant. Le rôle est le type de compte : client, employé ou administrateur.
+
+---
+
+## 3.4 Accès au compte
+
+Cette possibilité concerne toute personne qui possède déjà un compte : client, employé ou administrateur.
+
+La connexion se fait avec l'adresse e-mail et le mot de passe.
+
+Si la personne a oublié son mot de passe, elle peut, depuis la page de connexion, demander un lien envoyé par e-mail. Ce lien sert à choisir un nouveau mot de passe. Il reste valable 30 minutes et ne peut être utilisé qu'une seule fois. Ensuite, il faut faire une nouvelle demande.
+
+Après cette demande, le message affiché est le même dans tous les cas : adresse inconnue, compte désactivé ou compte utilisable. Le site ne révèle donc pas si un compte existe.
+
+À la création d'un compte comme au choix d'un nouveau mot de passe, le mot de passe doit contenir au moins 12 caractères, dont une majuscule, une minuscule, un chiffre et un caractère spécial, par exemple un signe de ponctuation. Un mot de passe trop long est refusé.
+
+Lorsque le mot de passe a été changé, la personne se reconnecte. Les connexions déjà ouvertes avec l'ancien mot de passe ne fonctionnent plus.
 
 ---
 
 # 4. Décisions de conception
 
-À ce stade du projet, les décisions suivantes ont été retenues :
+Les décisions suivantes ont été retenues :
 
 - Les acteurs sont répartis en trois catégories : Visiteur, Client et Entreprise.
 - Le personnel de l'entreprise est composé de deux profils : Employé et Administrateur.
-- L'administrateur hérite des droits de l'employé et dispose de privilèges supplémentaires.
-- Les aspects techniques (architecture, bases de données, authentification, etc.) feront l'objet de documents de conception dédiés.
+- L'administrateur dispose des mêmes possibilités que l'employé, ainsi que de la gestion des comptes employés et des statistiques.
+- Toute personne disposant d'un compte peut demander un nouveau mot de passe depuis la page de connexion.
+- Le détail technique est décrit dans les documents techniques du projet.
 
 ---

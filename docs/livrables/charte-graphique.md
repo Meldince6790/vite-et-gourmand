@@ -1,325 +1,257 @@
-# Charte graphique - Vite & Gourmand
+# Charte graphique — Vite & Gourmand
 
-## 1. Présentation de l'identité visuelle
+Vite & Gourmand est un traiteur à Bordeaux. Le site présente les menus, permet de les comparer et donne accès à un compte pour les commander. Cette charte décrit l’apparence de l’application : couleurs, typographies, photographies, navigation, composants et adaptation aux écrans.
 
-L'identité visuelle de **Vite & Gourmand** a été pensée afin de refléter les valeurs d'une entreprise de traiteur :
+## 1. Identité visuelle
 
-- qualité des prestations ;
-- professionnalisme ;
-- simplicité ;
-- accessibilité ;
-- convivialité.
+Le vert, le beige et le blanc organisent les pages. Le vert marque l’en-tête et les actions. Le beige sert de fond. Les photographies de buffets et de plats occupent une large place, à côté ou au-dessus des textes.
 
-L'objectif est de proposer une interface claire permettant aux utilisateurs de naviguer facilement entre les différentes fonctionnalités de l'application.
+Playfair Display porte les grands titres. Poppins porte le texte courant, la navigation et certains titres plus courts. Chaque page aligne un en-tête, un contenu centré, puis un pied de page. Les cartes et les boutons ont des coins arrondis. Des marges régulières séparent les blocs.
 
-Le choix graphique privilégie une approche sobre et élégante afin de mettre en valeur les menus et les prestations proposées.
+![Page d’accueil : barre verte avec le nom du site, titre et texte de présentation à gauche, photographie de buffet à droite, puis une carte d’avis](./images/charte-graphique/accueil-ordinateur.png)
 
----
+*L’accueil réunit la barre verte, le texte de présentation et la photographie de buffet.*
 
-## 2. Principes graphiques
+## 2. Palette de couleurs
 
-L'interface repose sur plusieurs principes :
+La planche rassemble les teintes. Les tableaux en donnent les références et les usages.
 
-### Simplicité
+![Planche des couleurs : pastilles d’identité, références et exemples de messages](./images/charte-graphique/palette-couleurs.png)
 
-L'organisation visuelle privilégie une présentation claire des informations afin de faciliter la compréhension des différents contenus.
+| Couleur | Référence | Usage |
+| --- | --- | --- |
+| Vert principal | `#2E7D32` | En-tête, boutons, titres mis en avant |
+| Vert foncé | `#1B5E20` | Survol des boutons principaux, texte des confirmations |
+| Beige | `#F5F0E6` | Fond des pages et des cartes de menu sur grand écran |
+| Or | `#C9A227` | Étoiles des avis |
+| Crème | `#FFF8E1` | Lien de navigation de la page en cours, et lien survolé |
+| Blanc | `#FFFFFF` | Cartes, pied de page, texte posé sur le vert |
+| Texte principal | `#333333` | Paragraphes, listes et libellés |
+| Texte secondaire | `#666666` | Aides et messages discrets |
+| Bordure douce | `#E5E0D6` | Champs du compte, trait au-dessus du pied de page |
+| Bordure de champ | `#CCCCCC` | Filtres du catalogue et autres champs |
+| Consignes | `#555555` | Liste affichée sous les champs d’inscription |
 
-### Lisibilité
+Sur un écran étroit, les cartes de menu passent sur fond blanc. Le beige reste le fond de la page.
 
-Les éléments graphiques sont conçus pour assurer une lecture confortable :
+| Message | Texte | Fond | Où il apparaît |
+| --- | --- | --- | --- |
+| Erreur de compte | `#B71C1C` | `#FFEBEE` | Bandeau sur la connexion et l’inscription |
+| Erreur de commande | `#8A2B2B` | `#F8E8E8` | Bandeau de la page de commande. Sous un champ de livraison, le même texte apparaît sans ce fond. |
+| Confirmation | `#1B5E20` | `#E8F5E9` | Bandeau de réussite sur les écrans de compte |
+| Stock épuisé | `#AA3333` | fond de la carte | Mention « Indisponible (stock épuisé) » sur un menu |
 
-- contrastes suffisants ;
-- hiérarchisation des informations ;
-- espaces entre les composants.
+## 3. Typographie et hiérarchie visuelle
 
-### Cohérence
+Deux familles se complètent. Playfair Display, à empattements, habille les principaux titres. Poppins, sans empattement, accompagne les textes, la navigation et les éléments interactifs. Poppins sert aussi à certains titres : le nom du site et le titre des résultats « Menus ».
 
-Les composants de l'application utilisent des styles communs afin de conserver une identité homogène :
+Le titre « Catalogue des menus » apparaît en Playfair Display, en gris foncé `#333333`. Le titre « Menus », en Poppins gras et en vert, introduit la liste des résultats.
 
-- boutons ;
-- cartes de menus ;
-- formulaires ;
-- éléments de navigation.
+![Planche typographique : quatre titres en Playfair Display et cinq échantillons en Poppins, avec leur rôle, leur taille et leur graisse](./images/charte-graphique/planche-typographique.png)
 
-### Professionnalisme
+*Les neuf échantillons reprennent des textes affichés dans l’application.*
 
-Le design cherche à correspondre à l'image d'une entreprise de traiteur en privilégiant une présentation moderne et épurée.
+La graisse 400 est celle du texte courant, 600 celle des titres et des boutons, 700 celle des textes les plus appuyés. Si la police prévue n’est pas disponible, les titres basculent vers Georgia ou Times New Roman, et les textes vers Arial ou Helvetica.
 
----
+Les tailles du tableau sont celles de la fenêtre ordinateur indiquée dans la section 9.
 
-## 3. Palette de couleurs
+| Rôle | Police | Graisse | Taille |
+| --- | --- | --- | --- |
+| Titre de l’accueil | Playfair Display | 600 | 40,3 px |
+| Titre du catalogue | Playfair Display | 600 | 41,6 px |
+| Titre de la page de connexion | Playfair Display | 600 | 28 px |
+| Titre de carte | Playfair Display | 600 | 19,2 px |
+| Nom du site | Poppins | 700 | 21,6 px |
+| Titre des résultats « Menus » | Poppins | 700 | 21,6 px |
+| Paragraphe d’accueil | Poppins | 400 | 17,6 px |
+| Bouton principal | Poppins | 600 | 16 px |
+| Libellé de formulaire | Poppins | 600 | 15,2 px |
+| Texte secondaire | Poppins | 400 | 16 px |
 
-La palette graphique de **Vite & Gourmand** repose sur des couleurs sobres et chaleureuses afin de conserver une interface professionnelle, lisible et cohérente avec l'univers du traiteur.
+Les titres d’accueil et de carte sont verts. « Mon compte » est noir, sur la carte blanche.
 
-Les couleurs utilisées ont pour objectifs :
+Sur la vue smartphone de la section 9, le titre d’accueil passe à 28 px, le titre du catalogue à 29,6 px, « Mon compte » à 24,8 px, le nom du site à 18,4 px et le titre de carte à 16,8 px. Le titre « Menus » n’y est pas affiché.
 
-- mettre en avant les informations importantes ;
-- assurer une bonne lisibilité des contenus ;
-- renforcer l'identité visuelle de l'application ;
-- créer une ambiance associée à la qualité et à la convivialité.
+## 4. Univers photographique
 
-La palette est organisée autour de plusieurs catégories :
+Les photographies présentent les prestations avant le texte.
 
-### Couleur principale
+![Planche photographique : buffet de l’accueil, Menu Entreprise Classique, filet de poulet sauce forestière et bandeau du catalogue](./images/charte-graphique/planche-photographique.png)
 
-La couleur principale utilisée est un vert profond (`#2E7D32`), avec une variante plus sombre (`#1B5E20`) pour les états de survol et les liens secondaires.
+Les vues mêlent buffets et assiettes dressées. Les tons sont chauds. Les rouges, les verts, les dorés et les crèmes des aliments se répondent d’une image à l’autre. Les cadrages sont pris de dessus ou de trois quarts. Les photographies d’ambiance montrent un ensemble. Les photographies de plats isolent une assiette.
 
-Elle est principalement utilisée pour les éléments structurants de l'interface :
+Dans les pages, le cadre change selon l’emplacement. À l’accueil, le buffet occupe une grande zone dont la hauteur est limitée. Dans le catalogue, la photographie forme un bandeau très horizontal. Sur une carte de menu, elle tient dans un cadre plus bas, qui ne montre qu’une partie du plat. La planche présente ces photographies sans ce recadrage.
 
-- barre de navigation ;
-- boutons principaux ;
-- éléments d'action importants.
+## 5. Navigation et structure des pages
 
-Cette couleur apporte une identité visuelle sobre et professionnelle tout en rappelant les notions de naturel et de qualité.
+Chaque page aligne un en-tête, une zone de contenu et un pied de page. Le contenu est centré et limité à 1 200 pixels de large.
 
-### Couleur secondaire
+### 5.1. En-tête
 
-La couleur secondaire est un beige clair (`#F5F0E6`).
+L’en-tête est un bandeau vert. À gauche, le nom du site ramène à l’accueil. À droite, les liens du visiteur tiennent sur une ligne : Accueil, Menus, Contact, Connexion. Le texte est blanc, en Poppins, graisse 600. La page en cours et le survol passent au crème. L’espace entre les liens est d’environ 24 pixels.
 
-Elle permet d'apporter une touche chaleureuse à l'interface et est utilisée pour :
+![En-tête : nom Vite & Gourmand à gauche, liens Accueil, Menus, Contact et Connexion à droite, sur fond vert](./images/charte-graphique/en-tete-ordinateur.png)
 
-- certaines zones visuelles secondaires ;
-- les éléments de présentation ;
-- les espaces nécessitant une différenciation légère avec le fond général.
+*Visiteur non connecté.*
 
-### Couleur d'accentuation
+Au clavier, le nom du site reçoit un contour blanc. Les liens reçoivent un contour crème. Lorsqu’une personne est connectée, le lien Connexion laisse place à un bouton « Bonjour » suivi du prénom. Le menu qui s’ouvre alors n’est pas illustré ici.
 
-Une couleur dorée (`#c9a227`) est utilisée comme couleur d'accent sur les fonds clairs.
+### 5.2. Menu sur smartphone
 
-Sur le fond primaire (en-tête / navigation), l'accent lisible est un crème clair (`#FFF8E1`) afin de conserver un contraste suffisant.
+Les liens horizontaux laissent place à un bouton carré, à droite du nom. Il porte trois traits blancs. Fermé, seul ce bouton est visible. Ouvert, une liste verticale s’affiche sous le bandeau, toujours sur le vert : Accueil, Menus, Contact, Connexion. Le même bouton referme la liste.
 
-### Couleurs neutres
+![En-tête étroit : nom du site à gauche et bouton à trois traits à droite](./images/charte-graphique/navigation-smartphone.png)
 
-Les couleurs neutres garantissent une bonne lisibilité des informations.
+*Menu fermé.*
 
-Elles comprennent :
+![Même en-tête avec Accueil, Menus, Contact et Connexion empilés sous le bandeau](./images/charte-graphique/menu-mobile-ouvert.png)
 
-- un gris foncé (`#333333`) utilisé pour les textes ;
-- un beige de page (`#F5F0E6`) utilisé comme couleur de fond générale ;
-- un blanc (`#FFFFFF`) pour les surfaces (cartes, pied de page).
+*Menu ouvert.*
 
-Le choix final privilégie une approche minimaliste afin de conserver une interface claire et de laisser les informations principales, notamment les menus proposés, rester au centre de l'expérience utilisateur.
+### 5.3. Pied de page
 
----
+Le pied de page est une surface blanche, séparée du beige par un fin trait. Trois groupes s’y répartissent : les horaires, les mentions légales et les conditions générales de vente. Le lien Contact reste dans l’en-tête.
 
-## 4. Typographie
+![Pied de page : horaires à gauche, Mentions légales au centre, Conditions Générales de Vente à droite](./images/charte-graphique/pied-de-page.png)
 
-L'application **Vite & Gourmand** utilise la police **Arial**, une police sans-serif largement disponible permettant d'assurer une bonne lisibilité sur les différents environnements d'utilisation.
+*Sur grand écran, les trois groupes sont côte à côte.*
 
-Le choix de cette typographie répond à plusieurs objectifs :
+Le titre « Horaires » et les deux liens sont en graisse 700. Les horaires eux-mêmes sont en texte courant. Au survol ou au clavier, un lien passe au vert foncé et se souligne. Si les horaires ne sont pas disponibles, le pied de page affiche « Horaires indisponibles pour le moment. »
 
-- garantir une lecture confortable des informations ;
-- conserver une interface simple et professionnelle ;
-- assurer une bonne compatibilité avec les navigateurs.
+## 6. Boutons et éléments interactifs
 
-La hiérarchisation des contenus repose principalement sur :
+Un bouton principal est vert, avec un texte blanc en Poppins, graisse 600. Les coins sont arrondis de 8 pixels. La marge intérieure est d’environ 13 pixels en hauteur et 24 pixels sur les côtés.
 
-- la taille des éléments textuels ;
-- l'organisation des titres et des sections ;
-- la mise en avant des informations importantes.
+![Bouton vert à coins arrondis, texte blanc Découvrir nos menus](./images/charte-graphique/bouton-principal.png)
 
-L'utilisation d'une police standard permet de privilégier la stabilité d'affichage et la simplicité de maintenance du projet.
+*État normal de l’action principale.*
 
----
+« Découvrir nos menus », « Appliquer » et « Voir le détail » suivent cette forme. Au survol, et lorsque le bouton principal est atteint au clavier, le fond passe au vert foncé.
 
-## 5. Composants graphiques
+« Réinitialiser » est un bouton. Il a l’apparence d’un texte vert souligné, sans fond ni contour. Il est placé à gauche d’« Appliquer ». Au survol, son texte passe au vert foncé.
 
-### 5.1 Barre de navigation
+![Texte vert souligné Réinitialiser, à côté du bouton vert Appliquer](./images/charte-graphique/boutons-filtres.png)
 
-La barre de navigation constitue l'élément principal permettant aux utilisateurs d'accéder aux différentes sections de l'application.
+*Action discrète à gauche, action principale à droite.*
 
-Elle repose sur une organisation horizontale des liens afin de faciliter l'accès aux fonctionnalités principales.
+D’autres actions secondaires ont un contour vert, un fond transparent et le même arrondi de 8 pixels. Au survol ou au clavier, leur fond devient beige et leur texte vert foncé.
 
-Les choix graphiques appliqués sont :
+Les boutons « Se connecter » et « Créer mon compte » reprennent l’apparence des boutons principaux. Leur comportement visuel diffère toutefois lors de la navigation au clavier et lorsqu’ils sont désactivés.
 
-- liens affichés en blanc afin d'assurer un contraste avec la couleur principale de l'interface ;
-- utilisation d'une graisse de texte renforcée (`font-weight: bold`) pour améliorer la visibilité ;
-- mise en avant de l'élément actif grâce à l'accent crème (`#FFF8E1`) sur fond primaire ;
-- ajout d'un effet de survol permettant d'améliorer le retour visuel lors de l'interaction.
+| État | Bouton principal | Bouton de validation du compte |
+| --- | --- | --- |
+| Normal | Fond vert, texte blanc | Fond vert, texte blanc |
+| Survol | Fond vert foncé | Fond vert foncé |
+| Clavier | Fond vert foncé | Fond inchangé |
+| Désactivé | Pas d’atténuation | Opacité de 70 % |
 
-### 5.2 Menu utilisateur
+Les onglets Connexion et Inscription sont des pastilles très arrondies. L’onglet actif est vert à texte blanc. L’onglet inactif est vert pâle `#E8F5E9`, avec un contour vert clair `#A5D6A7` et un texte vert foncé.
 
-Le menu utilisateur permet d'accéder aux fonctionnalités liées au compte connecté.
+## 7. Cartes de menus
 
-Il est présenté sous la forme d'un menu déroulant comprenant :
+Sur un grand écran, une prestation tient dans une carte verticale. Le fond est beige. La carte est posée sur le panneau blanc de la liste. Elle n’a pas de contour. Les coins sont arrondis de 10 pixels. L’espace intérieur est d’environ 18 pixels, et les blocs sont séparés d’environ 11 pixels.
 
-- une ouverture au survol ;
-- une zone dédiée aux actions utilisateur ;
-- des éléments interactifs avec effets visuels.
+![Carte du Menu Entreprise Classique : titre, thème, régime, photographie, description, minimum de personnes, prix, stock et bouton Voir le détail](./images/charte-graphique/carte-menu.png)
 
-Le menu utilise :
+*Carte verticale du Menu Entreprise Classique.*
 
-- un fond clair ;
-- des coins arrondis ;
-- une ombre portée permettant de le différencier du reste de l'interface ;
-- une mise en évidence des actions lors du survol.
+La carte organise les informations autour de trois niveaux de lecture. Le titre, en Playfair Display et en vert, ainsi que le thème et le régime alimentaire, identifient la prestation. La photographie et la description présentent le menu. Cette photographie mesure 140 pixels de hauteur et ses coins sont arrondis de 6 pixels. Le nombre minimal de personnes, le prix et la disponibilité précèdent le bouton « Voir le détail », placé en bas de la carte, sur toute la largeur utile.
 
-Ces choix permettent de conserver une navigation simple tout en maintenant une cohérence visuelle avec l'identité graphique générale de l'application.
+La mention « Indisponible (stock épuisé) » apparaît en rouge, en graisse 600. Si aucune photographie n’est disponible, le cadre montre « Photo non disponible », en gris, sur un fond clair. La carte étroite, plus courte, est montrée dans la section 9.
 
-### 5.3 Boutons et éléments d'action
+## 8. Formulaires
 
-Les boutons de l'application suivent une présentation uniforme afin de conserver une cohérence entre les différentes pages.
+Les formulaires de compte tiennent dans une carte blanche, large d’au plus 420 pixels, centrée sur le beige. Le titre « Mon compte » est en Playfair Display. Deux onglets séparent la connexion de l’inscription. Un seul formulaire est visible à la fois.
 
-Les règles appliquées sont :
+Le libellé est à gauche du champ, en Poppins, graisse 600. Le champ a un fond blanc, le contour de la bordure douce et des coins arrondis de 6 pixels. Le bouton de validation est centré sous les champs.
 
-- utilisation de la couleur principale (`#2E7D32`) comme couleur d'action principale ;
-- texte blanc afin de garantir un contraste suffisant ;
-- angles légèrement arrondis afin d'apporter une apparence plus moderne ;
-- changement de couleur vers l'accent crème (`#FFF8E1`) lors du survol sur fond primaire.
+![Formulaire de connexion : onglet Connexion actif, champs E-mail et Mot de passe, bouton Se connecter, lien Mot de passe oublié](./images/charte-graphique/connexion-ordinateur.png)
 
-Ces éléments permettent d'identifier rapidement les actions disponibles pour l'utilisateur.
+*Carte de connexion, avec le pied de page encore visible en dessous.*
 
----
+L’inscription reprend la même carte et les mêmes rangées. Les champs demandent le nom, le prénom, le téléphone, l’adresse, l’e-mail, le mot de passe et sa confirmation.
 
-### 5.4 Cartes de présentation
+![Formulaire d’inscription : onglet Inscription actif, bandeau d’erreur, champs, liste de consignes et bouton Créer mon compte](./images/charte-graphique/formulaire-inscription.png)
 
-Les informations importantes, notamment les menus proposés, sont présentées sous forme de cartes.
+*Bandeau d’erreur au-dessus des champs.*
 
-Les cartes utilisent :
+L’erreur de compte est un bandeau aux couleurs indiquées dans la section 2. La confirmation utilise le bandeau vert pâle de la même section.
 
-- un fond blanc permettant de se distinguer du fond général ;
-- des espaces internes afin d'améliorer la lisibilité ;
-- des coins arrondis pour conserver une apparence douce et conviviale.
+Sous les champs d’inscription, un intitulé en gras introduit une liste à puces. Cette liste est plus petite que les libellés, dans la couleur des consignes. Elle précède le bouton. Après le bouton, une phrase en gras et centrée reste affichée. Ce n’est pas un bandeau de confirmation.
 
-Ce système de cartes permet de présenter plusieurs éléments de manière claire et structurée.
+## 9. Adaptation aux différents écrans
 
----
+Les pages sur ordinateur sont montrées dans une fenêtre de 1 440 × 900 pixels. Les pages sur smartphone sont montrées dans une fenêtre de 390 × 844 pixels. Certaines captures ne montrent que le haut d’une page, ou un élément recadré. La disposition dépend de la largeur de la fenêtre.
 
-### 5.5 Présentation des menus
+| Largeur de la fenêtre | Disposition |
+| --- | --- |
+| Au-delà de 900 px | Grille de menus sur trois colonnes |
+| De 769 à 900 px compris | Grille de menus sur deux colonnes |
+| 768 px ou moins | Cartes horizontales sur fond blanc, une seule colonne, navigation repliée, accueil empilé, bandeau du catalogue masqué, un seul avis, pied de page réorganisé |
+| 480 px ou moins | Bouton « Découvrir nos menus » masqué |
+| 430 px ou moins | Carte de compte plus compacte, espacements réduits et libellés de taille inférieure |
 
-Les menus sont affichés sous forme d'une grille composée de plusieurs cartes.
+### 9.1. Accueil
 
-Cette organisation permet :
+La photographie passe au-dessus du texte et prend toute la largeur, avec une hauteur limitée. Le titre et le paragraphe restent centrés. Une seule carte d’avis est affichée. Le bouton « Découvrir nos menus » n’apparaît pas.
 
-- de comparer facilement plusieurs prestations ;
-- de présenter les informations essentielles de chaque menu ;
-- de conserver une structure visuelle régulière.
+![Accueil étroit : photographie de buffet en haut, titre, paragraphe, trois arguments, puis une carte d’avis](./images/charte-graphique/accueil-smartphone.png)
 
-Dans la version actuelle de l'application, l'affichage a principalement été pensé pour un usage sur écran bureautique. Une adaptation complète aux différents formats d'écran pourra être intégrée dans une évolution future.
+*Photographie au-dessus du texte, sans le bouton d’accueil.*
 
----
+### 9.2. Catalogue
 
-### 5.6 Formulaires
+Sur grand écran, le titre et le bandeau se partagent la largeur. Les filtres tiennent dans une carte blanche. « Réinitialiser » et « Appliquer » se font face. Le titre « Menus » introduit la grille. Les cartes verticales sont coupées par le bas de la fenêtre.
 
-Les formulaires suivent une organisation verticale afin de faciliter la saisie des informations.
+![Haut du catalogue : titre, bandeau, filtres, puis le début de trois cartes](./images/charte-graphique/menus-ordinateur.png)
 
-Les choix graphiques appliqués sont :
+*Haut de page. La liste continue sous la fenêtre.*
 
-- largeur limitée afin de conserver une zone de saisie confortable ;
-- espacement régulier entre les champs ;
-- labels mis en évidence grâce à une graisse de texte renforcée ;
-- champs avec bordures discrètes et coins arrondis.
+Sur la vue étroite, le bandeau n’est pas affiché. Les filtres restent sur deux colonnes et plusieurs libellés passent à la ligne. Les cartes deviennent horizontales : une vignette à gauche, puis le titre, le minimum, le prix et « Voir le détail ». Le thème, le régime, la description et le stock disponible ne figurent plus dans la carte. La mention de stock épuisé reste visible.
 
-Cette organisation vise à rendre les interactions plus simples et plus lisibles pour les utilisateurs.
+![Haut du catalogue étroit : filtres, puis deux cartes avec vignette, titre, minimum, prix et bouton](./images/charte-graphique/menus-smartphone.png)
 
----
+*Cartes horizontales, sans le bandeau.*
 
-### 5.7 Éléments statistiques
+### 9.3. Connexion
 
-Les zones dédiées aux statistiques utilisent une organisation en colonnes afin de faciliter la comparaison des différents indicateurs.
+La carte reste blanche et centrée. « Mot de passe » passe sur deux lignes. « E-mail » tient sur une seule.
 
-Les graphiques sont disposés dans des conteneurs permettant :
+![Connexion étroite : menu fermé, carte Mon compte, libellé Mot de passe sur deux lignes, pied de page](./images/charte-graphique/connexion-smartphone.png)
 
-- une séparation claire des informations ;
-- une lecture plus confortable des données ;
-- une meilleure organisation de l'espace disponible.
+*La carte occupe presque toute la largeur utile.*
 
-### 5.8 Structure générale de l'interface
+Le pied de page se réorganise aussi. Les horaires restent à gauche. Les mentions légales et les conditions générales de vente passent à droite, l’une sous l’autre.
 
-L'organisation générale de l'application repose sur une structure composée de trois zones principales :
+| Élément | Vue ordinateur | Vue smartphone |
+| --- | --- | --- |
+| Navigation | Quatre liens sur une ligne | Bouton à trois traits, puis liste verticale |
+| Accueil | Texte à gauche, photo à droite, bouton visible | Photo au-dessus du texte, bouton masqué |
+| Avis | Jusqu’à trois cartes côte à côte | Une seule carte |
+| Catalogue | Bandeau, filtres, cartes verticales | Sans bandeau, cartes horizontales |
+| Prix du Menu Entreprise Classique | « 35 € / personne » | « 35€/pers » |
+| Minimum de personnes | « Minimum : 10 personnes » | « Min. 10 pers » |
+| Connexion | Libellés sur une ligne | « Mot de passe » sur deux lignes |
+| Pied de page | Trois colonnes | Horaires à gauche, liens légaux à droite |
 
-- un en-tête ;
-- une zone de contenu principale ;
-- un pied de page.
+## 10. Lisibilité et accessibilité visuelle
 
-### En-tête
+Les rapports ci-dessous comparent une couleur de texte, ou de dessin, à son fond. Ils concernent les couples listés. Ils ne décrivent pas une conformité générale de l’application, ni tous les fonds, toutes les tailles ou tous les états.
 
-L'en-tête utilise la couleur principale de l'identité graphique (`#2E7D32`) afin de créer une zone de navigation facilement identifiable.
+Les WCAG, au niveau AA, distinguent trois seuils utiles ici :
 
-Les choix appliqués sont :
+- texte courant : 4,5:1 ;
+- texte de grande taille, d’environ 24 pixels, ou d’environ 19 pixels en gras : 3:1 ;
+- composant ou dessin qui porte une information : 3:1.
 
-- fond coloré ;
-- texte clair pour assurer un contraste suffisant ;
-- espacement interne permettant une meilleure lisibilité.
+| Association | Couleurs | Rapport |
+| --- | --- | --- |
+| Blanc sur vert principal | `#FFFFFF` sur `#2E7D32` | 5,13:1 |
+| Crème sur vert principal | `#FFF8E1` sur `#2E7D32` | 4,83:1 |
+| Texte principal sur beige | `#333333` sur `#F5F0E6` | 11,12:1 |
+| Vert principal sur beige | `#2E7D32` sur `#F5F0E6` | 4,51:1 |
+| Confirmation sur son fond | `#1B5E20` sur `#E8F5E9` | 7,00:1 |
+| Erreur de compte sur son fond | `#B71C1C` sur `#FFEBEE` | 5,75:1 |
+| Étoiles dorées sur blanc | `#C9A227` sur `#FFFFFF` | 2,42:1 |
 
-### Zone de contenu
-
-La zone principale contient les différents contenus de l'application.
-
-Elle repose sur :
-
-- une largeur maximale de `1200px` afin de conserver une lecture confortable ;
-- un centrage automatique de la zone ;
-- des marges internes permettant d'aérer les informations affichées.
-
-### Pied de page
-
-Le pied de page utilise une surface blanche (`#FFFFFF`) afin de créer une séparation visuelle avec le fond beige de page.
-
-Il permet d'accueillir les informations complémentaires de l'entreprise, notamment :
-
-- les informations légales ;
-- les conditions générales de vente ;
-- les horaires ;
-- les moyens de contact.
-
-Cette organisation permet de conserver une structure claire et cohérente sur l'ensemble des pages de l'application.
-
----
-
-## 6. Règles d'utilisation
-
-Afin de conserver une cohérence visuelle sur l'ensemble de l'application, plusieurs règles graphiques ont été appliquées.
-
-### Utilisation des couleurs
-
-Les couleurs de la palette doivent être utilisées selon leur rôle défini :
-
-- la couleur principale est réservée aux éléments structurants et aux actions importantes ;
-- la couleur secondaire est utilisée pour les zones de séparation ou d'accompagnement visuel ;
-- la couleur d'accentuation sert à attirer l'attention sur certains éléments interactifs ;
-- les couleurs neutres garantissent la lisibilité des contenus.
-
-Cette organisation permet de conserver une identité visuelle homogène sur toutes les pages.
-
-### Cohérence des composants
-
-Les composants récurrents de l'application doivent conserver une apparence similaire :
-
-- les boutons utilisent la même présentation visuelle ;
-- les cartes de contenu suivent une structure commune ;
-- les formulaires conservent une organisation identique ;
-- les éléments de navigation utilisent les mêmes règles d'affichage.
-
-### Hiérarchisation des informations
-
-L'affichage des informations repose sur une organisation claire :
-
-- les titres permettent d'identifier rapidement les différentes sections ;
-- les contenus principaux sont mis en avant ;
-- les informations secondaires sont présentées de manière plus discrète.
-
-### Simplicité visuelle
-
-L'application privilégie une approche épurée afin de faciliter la compréhension des fonctionnalités.
-
-Les éléments graphiques sont volontairement limités afin de conserver une interface claire, mettant l'accent sur les informations essentielles et les fonctionnalités proposées.
-
----
-
-## 7. Adaptation responsive
-
-L'application a été développée principalement pour un affichage sur écran bureautique.
-
-Les choix d'organisation des composants ont été réalisés afin de proposer une interface claire et fonctionnelle sur ce format d'utilisation.
-
-Dans la version actuelle de l'application, l'adaptation complète aux différents formats d'écran n'a pas encore été finalisée.
-
-Les principaux éléments concernés par cette évolution sont notamment :
-
-- l'organisation des cartes de menus ;
-- la navigation ;
-- la disposition des contenus ;
-- l'adaptation des formulaires.
-
-Cette évolution permettra d'améliorer l'expérience utilisateur sur les supports mobiles et d'assurer une utilisation plus confortable sur un plus grand nombre de formats d'affichage.
+Les associations de texte du tableau atteignent 4,5:1. Le vert sur beige, à 4,51:1, dépasse de peu le seuil du texte courant. Le titre d’accueil, plus grand, dépasse aussi le seuil du texte de grande taille. Les étoiles dorées restent à 2,42:1. Lorsqu’elles portent la note, ce rapport est inférieur au seuil de 3:1 prévu pour un dessin informatif. Leur contraste est donc insuffisant.

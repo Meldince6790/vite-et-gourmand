@@ -5,6 +5,7 @@ title Diagramme de classes — Vite & Gourmand
 left to right direction
 skinparam classAttributeIconSize 0
 skinparam backgroundColor white
+skinparam linetype polyline
 
 
 ' =====================
@@ -22,6 +23,7 @@ class Utilisateur {
     - pays : string
     - adresse_postale : string
     - actif : boolean
+    - version_session : int
 }
 
 class Role {
@@ -29,7 +31,22 @@ class Role {
     - libelle : string
 }
 
+class JetonReinitialisation {
+    - jeton_reinitialisation_id : int
+    - empreinte_jeton : string
+    - date_creation : date
+    - date_expiration : date
+    - date_invalidation : date
+}
+
 Utilisateur "0..*" -- "1" Role : possède
+Utilisateur "1" -- "0..*" JetonReinitialisation : demande
+
+note bottom of JetonReinitialisation
+  Seule l'empreinte du lien est conservée.
+  Le lien expire, ou devient inutilisable
+  après usage ou nouvelle demande.
+end note
 
 ' =====================
 ' Catalogue

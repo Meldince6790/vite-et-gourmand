@@ -44,6 +44,7 @@ rectangle "Vite & Gourmand" {
 
   '--- CLIENT ---
   usecase "Se connecter" as UC6
+  usecase "Réinitialiser son mot de passe" as UC20
   usecase "Gérer son profil" as UC17
   usecase "Estimer frais de livraison" as UC18
   usecase "Passer commande" as UC7
@@ -53,6 +54,11 @@ rectangle "Vite & Gourmand" {
   note right of UC19
   Nécessite une commande
   au statut « Terminée »
+end note
+
+  note right of UC20
+  Lien envoyé par e-mail
+  si le compte est actif
 end note
 
 
@@ -86,14 +92,17 @@ Visiteur --> UC4
 Visiteur --> UC5
 
 Client --> UC6
+Client --> UC20
 Client --> UC17
 Client --> UC7
 Client --> UC8
 Client --> UC19
 
-' Employé et administrateur utilisent aussi la connexion.
+' Employé et administrateur utilisent aussi la connexion
+' et la réinitialisation du mot de passe.
 ' L'administrateur en hérite par généralisation depuis Employe.
 Employe --> UC6
+Employe --> UC20
 Employe --> UC9
 Employe --> UC10
 Employe --> UC11

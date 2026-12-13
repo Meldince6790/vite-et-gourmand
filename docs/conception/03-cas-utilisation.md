@@ -17,16 +17,16 @@ Le système distingue clairement les utilisateurs publics et les utilisateurs in
 ## 2. 👥 Acteurs du système
 
 ### 🧑 Visiteur
-Utilisateur non authentifié pouvant consulter le site et utiliser le formulaire de contact.
+Personne qui consulte le site sans être connectée. Elle peut parcourir le catalogue et utiliser le formulaire de contact.
 
 ### 👤 Client
-Utilisateur authentifié pouvant gérer son profil, passer commande, suivre ses commandes et déposer un avis.
+Personne connectée avec un compte client. Elle peut gérer son profil, passer commande, suivre ses commandes, déposer un avis et retrouver son mot de passe.
 
 ### 🧑‍💼 Employé
-Utilisateur interne chargé du traitement opérationnel des commandes, du catalogue et de la modération des avis.
+Personne du personnel chargée du traitement des commandes, du catalogue et de la modération des avis. Elle peut se connecter et réinitialiser son mot de passe.
 
 ### 🧑‍🍳 Administrateur
-Utilisateur principal du système disposant de droits étendus de gestion, de supervision et d’analyse.
+Personne qui peut faire ce que l’employé peut faire, et qui gère en plus les comptes employés ainsi que les statistiques.
 
 ---
 
@@ -41,7 +41,7 @@ Le visiteur peut accéder aux pages suivantes :
 - Mentions légales  
 - CGV  
 
-Il peut également consulter les horaires d’ouverture affichés dans le pied de page.
+Il peut également consulter les horaires d’ouverture affichés dans le pied de page, ainsi que les avis déjà acceptés par l’entreprise.
 
 ---
 
@@ -112,10 +112,11 @@ Le client peut passer commande.
 - définition du nombre de personnes
 - contrôle de la disponibilité du menu
 - mise à jour du stock lors de la création, de la modification ou de l’annulation
+- estimation des frais de livraison avant la validation
 - validation de commande
 - envoi d’un e-mail de confirmation ou d’annulation selon l’action réalisée
 - modification d’une commande uniquement lorsqu’elle est au statut « En attente »
-- annulation d’une commande selon les règles métier
+- annulation d’une commande uniquement lorsqu’elle est au statut « En attente »
 
 ---
 
@@ -130,10 +131,30 @@ Le client peut passer commande.
 
 ---
 
+### 🔑 Mot de passe oublié
+
+Le client peut retrouver l’accès à son compte s’il a oublié son mot de passe.
+
+Sur le diagramme, ce cas s’appelle « Réinitialiser son mot de passe ». Il est relié au client et à l’employé. L’administrateur y accède aussi, parce qu’il reprend les possibilités de l’employé. Le parcours est décrit ci-dessous. Il est le même pour ces trois profils.
+
+Le visiteur peut ouvrir la page, comme il peut ouvrir la page de connexion. Cette page est publique. Le visiteur n’a toutefois pas encore de compte : son action propre est « Créer un compte ». Le lien de nouveau mot de passe n’est envoyé que si un compte existe déjà et n’est pas désactivé. Le diagramme ne trace donc pas de lien entre le visiteur et ce cas.
+
+#### Parcours
+
+- Depuis la page de connexion, la personne indique l’adresse e-mail du compte.
+- Si le compte existe et n’est pas désactivé, un e-mail apporte un lien pour choisir un nouveau mot de passe. Le message affiché à l’écran est le même dans tous les cas.
+- Le lien reste valable 30 minutes et ne sert qu’une fois. Une nouvelle demande rend les liens précédents inutilisables.
+- Le nouveau mot de passe doit respecter les règles indiquées à l’écran.
+- La personne se reconnecte ensuite. Les connexions déjà ouvertes ne fonctionnent plus.
+
+---
+
 ## 5. 🧑‍💼 Employé
 
 ### 🧑‍💻 Espace employé
-Accès après authentification.
+Accès après connexion.
+
+L’employé peut se connecter et réinitialiser son mot de passe. Le parcours est celui décrit pour le client.
 
 ---
 
@@ -183,14 +204,17 @@ Accès après authentification.
 ## 6. 🧑‍🍳 Administrateur
 
 ### 👨‍💼 Gestion des employés
-- création directe de comptes employés par l’administrateur (email + mot de passe)
-- désactivation de comptes
-- impossibilité de créer un administrateur via l’application
+- création directe de comptes employés par l’administrateur (adresse e-mail et mot de passe)
+- activation ou désactivation d’un compte employé
+- impossibilité de créer un autre administrateur
+- impossibilité de changer le rôle d’un compte existant
 
 ---
 
 ### 🧑‍💼 Supervision employé
-L’administrateur dispose des mêmes droits qu’un employé.
+L’administrateur dispose des mêmes possibilités qu’un employé.
+
+Sur le diagramme, une flèche relie l’administrateur à l’employé. Elle signifie que l’administrateur peut faire ce que l’employé peut faire. La connexion et la réinitialisation du mot de passe en font partie. Le dessin ne répète donc pas un second trait entre l’administrateur et ces deux cas.
 
 ---
 
@@ -208,10 +232,10 @@ L’administrateur dispose des mêmes droits qu’un employé.
 
 ## 7. 🧩 Synthèse fonctionnelle
 
-- Visiteur : catalogue filtrable, détail des menus, avis publiés, horaires, pages légales et formulaire de contact
-- Client : profil, commandes (création, suivi, modification et annulation), dépôt d’avis
-- Employé : gestion du catalogue, des horaires, des commandes, du matériel et modération des avis
-- Administrateur : gestion des employés, supervision opérationnelle, statistiques et chiffre d’affaires
+- Visiteur : catalogue filtrable, détail des menus, avis publiés, horaires, pages légales, formulaire de contact et création de compte
+- Client : connexion, réinitialisation du mot de passe, profil, commandes (création avec estimation des frais, suivi, modification et annulation), dépôt d’avis
+- Employé : connexion, réinitialisation du mot de passe, gestion du catalogue, des horaires, des commandes, du matériel et modération des avis
+- Administrateur : mêmes possibilités que l’employé, plus la gestion des comptes employés, les statistiques et le chiffre d’affaires
 
 ---
 
@@ -219,8 +243,17 @@ L’administrateur dispose des mêmes droits qu’un employé.
 
 ### Note de lecture
 
-Les cas d’utilisation sont représentés à un niveau fonctionnel sans détail technique.
+Le diagramme résume qui peut faire quoi. Il ne décrit pas le fonctionnement interne de l’application.
 
-Le diagramme suivant synthétise les cas d'utilisation décrits ci-dessus.
+Quelques repères suffisent pour le lire :
+
+- Un **acteur** est un rôle de personne. Ici : visiteur, client, employé, administrateur. Ce sont les bonshommes à l’extérieur du rectangle.
+- Un **cas d’utilisation** est une action possible, dessinée dans un ovale. Exemple : « Consulter menus », « Passer commande », « Réinitialiser son mot de passe ».
+- Un **trait simple** relie un acteur aux actions qu’il peut lancer. Le visiteur est ainsi relié à la consultation des menus et à la création de compte.
+- Une **flèche de généralisation**, de l’acteur spécialisé vers l’acteur plus général, signifie « peut aussi faire ce que l’autre peut faire ». Le client peut consulter le site comme le visiteur. L’administrateur peut gérer les commandes, se connecter et réinitialiser son mot de passe comme l’employé. Ces actions ne sont pas redessinées une seconde fois.
+- Une relation **include** signifie qu’une action en contient toujours une autre. « Passer commande » inclut « Estimer frais de livraison » : le client obtient une estimation avant de valider.
+- Une relation **extend** signifie qu’une action peut s’ajouter à une autre, sans être obligatoire. « Filtrer menus » et « Voir détail menu » prolongent « Consulter menus ». On peut consulter le catalogue sans filtrer, puis choisir d’affiner ou d’ouvrir un menu.
+
+Le dessin actuel est le fichier [cas-utilisation.svg](../diagrammes/cas-utilisation.svg).
 
 ![Diagramme de cas d'utilisation - Vite & Gourmand](../diagrammes/cas-utilisation.svg)

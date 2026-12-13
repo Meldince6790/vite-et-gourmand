@@ -2,23 +2,17 @@
 
 ## 1. Introduction
 
-Un **wireframe** (maquette filaire) représente la structure d'un écran : organisation des zones, hiérarchie des informations, navigation, contenus et actions principales.
+Ces documents ont été dessinés avant et pendant la conception, pour décider de l'organisation des écrans avant de les programmer. Ils sont conservés comme témoignage de cette phase. L'application réellement utilisable peut ensuite s'en écarter : ce sont des évolutions du projet, pas des erreurs de dessin.
 
-Il reste volontairement dépourvu d'identité graphique afin de privilégier l'ergonomie et la compréhension des parcours utilisateur.
+Un **wireframe**, ou maquette filaire, montre seulement la structure. Pour l'accueil de Vite & Gourmand, il place le titre, le bouton « Découvrir nos menus », les avis et le pied de page, en gris, sans photo réelle ni couleur de la marque.
 
-Une **maquette haute fidélité** (mockup) applique l'identité visuelle du projet : couleurs, typographie, icônes, photographies et mise en page responsive proche du produit final.
+Une **maquette graphique** reprend la même organisation et y ajoute l'apparence prévue : couleurs, photos des prestations, boutons. La maquette de l'accueil ressemble déjà à une page, mais elle ne permet pas de cliquer pour commander.
 
-Les wireframes basse fidélité servent à :
+La différence tient donc au degré de fini. Le wireframe sert à se mettre d'accord sur les zones et les actions. La maquette sert à se mettre d'accord sur l'aspect. Aucune des deux n'enregistre une commande, n'envoie d'e-mail ni ne calcule des frais : cela relève de l'application actuelle.
 
-- définir l'organisation des écrans ;
-- hiérarchiser les informations ;
-- identifier les composants et les actions principales ;
-- clarifier les parcours utilisateur ;
-- anticiper l'adaptation des interfaces aux différents supports.
+Avant le développement, ces dessins ont servi à choisir six écrans, à prévoir une version pour grand écran et une version pour téléphone, et à vérifier que les parcours principaux étaient compréhensibles.
 
-Le sujet ECF demande la réalisation de wireframes et de mockups pour **3 écrans bureautiques** et **3 écrans mobiles**.
-
-Les six wireframes et les six maquettes haute fidélité correspondantes constituent ce livrable.
+Le sujet ECF demande des wireframes et des maquettes pour **3 écrans d'ordinateur** et **3 écrans de téléphone**. Les six wireframes et les six maquettes correspondantes constituent ce livrable. Les fichiers d'origine n'ont pas été redessinés.
 
 ---
 
@@ -58,7 +52,7 @@ Les fichiers SVG constituent directement les sources éditables des wireframes. 
 | 5   | Mobile  | Catalogue des menus                        | [SVG](../wireframes/wireframe-mobile-menus.svg)            | [PNG](../maquettes/mobile/Mobile%20-%20Menus.png)            |
 | 6   | Mobile  | Authentification (Connexion / Inscription) | [SVG](../wireframes/wireframe-mobile-authentification.svg) | [PNG](../maquettes/mobile/Mobile%20-%20Authentification.png) |
 
-Les six wireframes et leurs maquettes haute fidélité sont réalisés.
+Les six wireframes et leurs maquettes sont réalisés. Chaque écran est détaillé plus bas, avec son dessin filaire puis sa maquette.
 
 ---
 
@@ -77,10 +71,15 @@ Page d'entrée du site présentant l'entreprise Vite & Gourmand et permettant d'
 - Trois cartes d'avis clients avec notation.
 - Footer comprenant les horaires, les mentions légales et les CGV.
 
-### Livrables
+### Illustrations
 
-- Wireframe : [wireframe-desktop-accueil.svg](../wireframes/wireframe-desktop-accueil.svg)
-- Maquette : [Accueil - Desktop.png](../maquettes/desktop/Accueil%20-%20Desktop.png)
+Wireframe : structure de l'accueil sur ordinateur, sans couleurs.
+
+![Wireframe de l'accueil sur ordinateur](../wireframes/wireframe-desktop-accueil.svg)
+
+Maquette : même accueil, avec l'apparence prévue à la conception.
+
+![Maquette de l'accueil sur ordinateur](../maquettes/desktop/Accueil%20-%20Desktop.png)
 
 ---
 
@@ -97,7 +96,7 @@ Présentation du catalogue des menus proposés par l'entreprise et des fonctionn
   - régime alimentaire ;
   - nombre minimum de personnes ;
   - fourchette de prix.
-- Boutons « Réinitialiser » et « Appliquer ».
+- Boutons « Réinitialiser » et « Appliquer ». Le filtre de prix est libellé « Fourchette de prix » sur ce dessin de conception. L'application actuelle demande un prix maximum.
 - Emplacement d'une bannière photographique.
 - Grille de trois cartes de menus.
 - Présentation des informations principales de chaque menu :
@@ -111,10 +110,15 @@ Présentation du catalogue des menus proposés par l'entreprise et des fonctionn
   - stock disponible.
 - Footer commun aux pages desktop.
 
-### Livrables
+### Illustrations
 
-- Wireframe : [wireframe-desktop-menus.svg](../wireframes/wireframe-desktop-menus.svg)
-- Maquette : [Menus - Desktop.png](../maquettes/desktop/Menus%20-%20Desktop.png)
+Wireframe : catalogue sur ordinateur, avec les filtres et une grille de cartes.
+
+![Wireframe du catalogue sur ordinateur](../wireframes/wireframe-desktop-menus.svg)
+
+Maquette : même catalogue, avec photos et couleurs de conception.
+
+![Maquette du catalogue sur ordinateur](../maquettes/desktop/Menus%20-%20Desktop.png)
 
 ---
 
@@ -143,10 +147,15 @@ Formulaire permettant au client de renseigner les informations nécessaires à l
 - Bouton « Valider la commande ».
 - Footer commun aux pages desktop.
 
-### Livrables
+### Illustrations
 
-- Wireframe : [wireframe-desktop-commande.svg](../wireframes/wireframe-desktop-commande.svg)
-- Maquette : [Commande - Desktop.png](../maquettes/desktop/Commande%20-%20Desktop.png)
+Wireframe : formulaire de commande sur ordinateur, avec le récapitulatif à côté.
+
+![Wireframe de la commande sur ordinateur](../wireframes/wireframe-desktop-commande.svg)
+
+Maquette : même formulaire, habillé comme prévu à la conception. Ce dessin ne calcule pas les frais : l'application le fait.
+
+![Maquette de la commande sur ordinateur](../maquettes/desktop/Commande%20-%20Desktop.png)
 
 ---
 
@@ -166,10 +175,15 @@ Adaptation de la page d'accueil aux écrans mobiles, avec une disposition vertic
 
 La navigation principale est accessible depuis le menu hamburger.
 
-### Livrables
+### Illustrations
 
-- Wireframe : [wireframe-mobile-accueil.svg](../wireframes/wireframe-mobile-accueil.svg)
-- Maquette : [Mobile - Accueil.png](../maquettes/mobile/Mobile%20-%20Accueil.png)
+Wireframe : accueil sur téléphone, contenu empilé et menu compact.
+
+![Wireframe de l'accueil sur téléphone](../wireframes/wireframe-mobile-accueil.svg)
+
+Maquette : même accueil mobile, avec l'apparence de conception.
+
+![Maquette de l'accueil sur téléphone](../maquettes/mobile/Mobile%20-%20Accueil.png)
 
 ---
 
@@ -186,7 +200,7 @@ Adaptation du catalogue des menus aux écrans mobiles.
   - régime alimentaire ;
   - nombre minimum de personnes ;
   - fourchette de prix.
-- Boutons « Réinitialiser » et « Appliquer ».
+- Boutons « Réinitialiser » et « Appliquer ». Comme sur ordinateur, le dessin parle d'une fourchette de prix. L'application actuelle demande un prix maximum.
 - Liste verticale des menus.
 - Cartes présentant :
   - emplacement de l'image ;
@@ -198,10 +212,15 @@ Adaptation du catalogue des menus aux écrans mobiles.
 
 La disposition verticale facilite la consultation du catalogue et limite les déplacements horizontaux.
 
-### Livrables
+### Illustrations
 
-- Wireframe : [wireframe-mobile-menus.svg](../wireframes/wireframe-mobile-menus.svg)
-- Maquette : [Mobile - Menus.png](../maquettes/mobile/Mobile%20-%20Menus.png)
+Wireframe : catalogue sur téléphone, filtres puis cartes les unes sous les autres.
+
+![Wireframe du catalogue sur téléphone](../wireframes/wireframe-mobile-menus.svg)
+
+Maquette : même catalogue mobile, avec l'apparence de conception.
+
+![Maquette du catalogue sur téléphone](../maquettes/mobile/Mobile%20-%20Menus.png)
 
 ---
 
@@ -240,70 +259,77 @@ Les deux interfaces sont représentées côte à côte dans un même fichier afi
 - Information relative à l'envoi d'un e-mail de bienvenue.
 - Footer mobile.
 
-Les règles de composition du mot de passe représentées correspondent aux exigences retenues lors de la conception initiale.
+Les règles dessinées ici sont celles de la conception initiale : 10 caractères minimum, avec une majuscule, une minuscule, un chiffre et un caractère spécial. Ce n'est pas une erreur de maquette. L'application actuelle demande 12 caractères minimum pour un nouveau mot de passe, avec les mêmes quatre types de caractères.
 
-### Livrables
+Le lien « Mot de passe oublié ? » était déjà prévu. Les écrans dédiés à cette demande n'ont pas été ajoutés à ces six maquettes. Dans l'application, ce lien ouvre un parcours réel : un e-mail apporte un lien temporaire, puis un second e-mail confirme le changement de mot de passe.
 
-- Wireframe : [wireframe-mobile-authentification.svg](../wireframes/wireframe-mobile-authentification.svg)
-- Maquette : [Mobile - Authentification.png](../maquettes/mobile/Mobile%20-%20Authentification.png)
+### Illustrations
+
+Wireframe : connexion et inscription sur téléphone, côte à côte, avec la règle initiale de 10 caractères.
+
+![Wireframe de l'authentification sur téléphone](../wireframes/wireframe-mobile-authentification.svg)
+
+Maquette : mêmes écrans, avec l'apparence de conception.
+
+![Maquette de l'authentification sur téléphone](../maquettes/mobile/Mobile%20-%20Authentification.png)
 
 ---
 
-## 10. État des fonctionnalités
+## 10. Adaptation aux tailles d'écran
 
-Les wireframes et les maquettes représentent les interfaces et les parcours retenus lors de la conception du projet.
+Une interface adaptée change de disposition selon la largeur de l'écran, sans changer le rôle de la page. Sur l'accueil, la conception prévoit deux colonnes et trois avis sur ordinateur, puis une colonne, une image en pleine largeur et un seul avis sur téléphone. Le menu du haut devient un menu compact, souvent appelé menu hamburger.
 
-Certaines fonctionnalités peuvent évoluer indépendamment de ces documents de conception.
+Les trois wireframes et les trois maquettes d'ordinateur, puis les trois de téléphone, montrent cette intention. Ils ne prouvent pas à eux seuls que chaque téléphone du marché affiche l'application correctement.
 
-### Fonctionnalités implémentées
+L'application actuelle reprend ces intentions : le menu se replie sur un écran étroit, et plusieurs blocs se placent les uns sous les autres. Ce document ne valide pas le rendu sur tous les appareils. Un contrôle visuel reste à faire dans un navigateur, sur un grand écran et sur un écran de téléphone.
+
+---
+
+## 11. État des fonctionnalités
+
+Les wireframes et les maquettes représentent les interfaces et les parcours retenus lors de la conception.
+
+L'application a ensuite été réalisée. Certaines différences sont des évolutions.
+
+### Déjà réalisé, y compris au-delà des six dessins
 
 - Navigation principale.
 - Consultation et filtrage du catalogue des menus.
 - Consultation du détail d'un menu.
-- Inscription et connexion des utilisateurs.
+- Inscription et connexion.
+- Réinitialisation du mot de passe : le lien « Mot de passe oublié ? » ouvre une demande, un e-mail envoie un lien temporaire, puis un e-mail confirme le changement.
+- Nouveau mot de passe d'au moins 12 caractères, au lieu des 10 caractères dessinés à la conception.
 - Création d'une commande.
 - Calcul des frais de livraison.
-- Envoi des notifications par e-mail :
-  - notification du formulaire de contact ;
-  - accusé de réception du formulaire de contact ;
+- E-mails réalisés :
+  - message du formulaire de contact ;
+  - accusé de réception au visiteur ;
   - bienvenue après inscription ;
   - confirmation de commande ;
-  - confirmation d'annulation de commande.
+  - confirmation d'annulation de commande ;
+  - lien pour choisir un nouveau mot de passe ;
+  - confirmation du changement de mot de passe.
 
-Le service de messagerie dispose de deux modes de fonctionnement :
+Le service de messagerie a deux modes. Le mode journal (`log`) inscrit l'e-mail dans les traces du serveur, sans l'envoyer. Le mode Resend l'envoie réellement lorsque la clé du service est configurée.
 
-- `log` : simulation par journalisation ;
-- `resend` : envoi réel des messages via l'API Resend.
+Les e-mails de contact, de bienvenue, de confirmation et d'annulation de commande ont été testés en local avec Resend. Ce document n'ajoute pas un nouveau résultat de test pour les e-mails de mot de passe : leur envoi est implémenté, dans les mêmes deux modes.
 
-Les envois d'e-mails de contact, de bienvenue, de confirmation et d'annulation de commande ont été testés dans l'environnement Docker local avec le fournisseur Resend.
+### Encore non réalisé
 
-### Fonctionnalités à vérifier ou à compléter
-
-- Réinitialisation du mot de passe.
-- Notifications par e-mail lors des autres changements de statut d'une commande.
-- Notification par e-mail lors de la création d'un compte employé.
+- E-mail lors des autres changements de statut d'une commande.
+- E-mail lors de la création d'un compte employé.
 
 ---
 
-## 11. Maquettes haute fidélité
+## 12. Maquettes haute fidélité
 
-Les six maquettes haute fidélité sont disponibles au format PNG dans le répertoire `docs/maquettes/`.
+Les six maquettes sont les fichiers PNG du dossier `docs/maquettes/`. Elles montrent l'apparence envisagée à la conception. Le détail des couleurs, des polices et des composants sera repris dans la charte graphique, dans un travail séparé.
 
-Elles appliquent les éléments de l'identité visuelle du projet :
-
-- palette de couleurs verte et beige ;
-- typographies retenues dans la charte graphique ;
-- iconographie ;
-- photographies illustrant les prestations ;
-- composants graphiques de navigation ;
-- boutons et formulaires ;
-- mise en page adaptée aux supports desktop et mobile.
-
-Les wireframes décrivent la structure fonctionnelle des interfaces, tandis que les maquettes haute fidélité illustrent leur apparence graphique.
+Les wireframes décrivent la structure. Les maquettes illustrent l'aspect prévu. L'application actuelle est la version utilisable.
 
 ---
 
-## 12. Évolution et maintenance
+## 13. Évolution et maintenance
 
 Les documents de conception constituent une référence pour comprendre les choix fonctionnels, ergonomiques et graphiques du projet.
 

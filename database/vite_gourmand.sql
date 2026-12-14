@@ -20,6 +20,11 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `vite_gourmand`
 --
+-- Catalogue de démonstration définitif : 8 menus, 19 plats, 26 associations.
+-- Les données autrefois ajoutées par enrich_catalogue_menus.sql sont intégrées
+-- dans les sections ci-dessous. Ce script d'enrichissement reste réservé aux
+-- bases anciennes encore limitées au catalogue initial de 3 menus.
+--
 
 -- --------------------------------------------------------
 
@@ -40,7 +45,9 @@ INSERT INTO `allergene` (`allergene_id`, `libelle`) VALUES
 (1, 'Gluten'),
 (2, 'Lactose'),
 (3, 'Fruits à coque'),
-(4, 'Crustacés');
+(4, 'Crustacés'),
+(5, 'Œufs'),
+(6, 'Poisson');
 
 -- --------------------------------------------------------
 
@@ -161,7 +168,12 @@ CREATE TABLE `menu` (
 INSERT INTO `menu` (`menu_id`, `titre`, `nombre_personne_minimum`, `prix_par_personne`, `description`, `conditions`, `quantite_restante`, `regime_id`, `theme_id`) VALUES
 (1, 'Menu Entreprise Classique', 10, 35, 'Un menu complet adapté aux repas professionnels et événements d\'entreprise.', 'Commande minimum de 10 personnes.', 50, 1, 2),
 (2, 'Menu Végétarien Gourmand', 8, 32, 'Une sélection végétarienne équilibrée composée de produits frais et de saison.', 'Réservation 72 heures à l\'avance.', 40, 2, 3),
-(3, 'Menu Mariage Végan', 20, 45, 'Une prestation raffinée entièrement végétale pour les grandes occasions.', 'Prévoir une réservation au minimum 15 jours avant la date de réception.', 25, 3, 1);
+(3, 'Menu Mariage Végan', 20, 45, 'Une prestation raffinée entièrement végétale pour les grandes occasions.', 'Prévoir une réservation au minimum 15 jours avant la date de réception.', 25, 3, 1),
+(4, 'Menu Cocktail Dinatoire', 15, 38, 'Formules finger food et pièces cocktail pour séminaires et afterworks.', 'Commande minimum de 15 personnes. Livraison plateau comprise sur Bordeaux.', 60, 1, 2),
+(5, 'Menu Buffet Traditionnel', 20, 36, 'Buffet chaud et froid aux saveurs françaises pour réceptions familiales.', 'Réservation 5 jours à l\'avance. Matériel de service en option.', 45, 1, 3),
+(6, 'Menu Gastronomique Signature', 30, 55, 'Menu assis raffiné pour grandes cérémonies : entrée, plat signature et dessert.', 'Réservation minimum 21 jours. Dégustation possible sur rendez-vous.', 20, 1, 1),
+(7, 'Menu Estival Méditerranéen', 12, 39, 'Saveurs du Sud : gaspacho, paella du traiteur et clafoutis aux fruits.', 'Idéal pour jardins et terrasses. Réservation 4 jours à l\'avance.', 40, 1, 3),
+(8, 'Menu Brunch Festif', 15, 31, 'Brunch végétarien : quiche, tartare de légumes, fruits et clafoutis.', 'Service le week-end uniquement. Commande 3 jours à l\'avance.', 40, 2, 3);
 
 -- --------------------------------------------------------
 
@@ -187,7 +199,24 @@ INSERT INTO `menu_plat` (`menu_id`, `plat_id`) VALUES
 (2, 9),
 (3, 3),
 (3, 5),
-(3, 8);
+(3, 8),
+(4, 10),
+(4, 4),
+(4, 11),
+(4, 12),
+(5, 17),
+(5, 18),
+(5, 19),
+(6, 10),
+(6, 13),
+(6, 12),
+(7, 14),
+(7, 15),
+(7, 16),
+(8, 11),
+(8, 3),
+(8, 9),
+(8, 16);
 
 -- --------------------------------------------------------
 
@@ -214,7 +243,17 @@ INSERT INTO `plat` (`plat_id`, `titre_plat`, `photo`) VALUES
 (6, 'Risotto aux légumes', NULL),
 (7, 'Tarte aux pommes maison', NULL),
 (8, 'Mousse au chocolat végétale', NULL),
-(9, 'Salade de fruits frais', NULL);
+(9, 'Salade de fruits frais', NULL),
+(10, 'Mini bouchées saumon aneth', NULL),
+(11, 'Quiche aux légumes du jardin', NULL),
+(12, 'Paris-Brest praliné', NULL),
+(13, 'Filet de bœuf sauce poivre', NULL),
+(14, 'Gaspacho andalou', NULL),
+(15, 'Paella du traiteur', NULL),
+(16, 'Clafoutis aux cerises', NULL),
+(17, 'Soupe à l\'oignon gratinée', NULL),
+(18, 'Blanquette de veau maison', NULL),
+(19, 'Tarte Tatin', NULL);
 
 -- --------------------------------------------------------
 
@@ -238,7 +277,24 @@ INSERT INTO `plat_allergene` (`plat_id`, `allergene_id`) VALUES
 (6, 2),
 (7, 1),
 (7, 2),
-(8, 1);
+(8, 1),
+(10, 6),
+(10, 1),
+(11, 1),
+(11, 2),
+(11, 5),
+(12, 1),
+(12, 2),
+(12, 3),
+(15, 4),
+(16, 1),
+(16, 5),
+(16, 2),
+(17, 1),
+(17, 2),
+(18, 2),
+(19, 1),
+(19, 2);
 
 -- --------------------------------------------------------
 
@@ -430,7 +486,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT pour la table `allergene`
 --
 ALTER TABLE `allergene`
-  MODIFY `allergene_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `allergene_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT pour la table `avis`
@@ -460,13 +516,13 @@ ALTER TABLE `jeton_reinitialisation`
 -- AUTO_INCREMENT pour la table `menu`
 --
 ALTER TABLE `menu`
-  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `menu_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT pour la table `plat`
 --
 ALTER TABLE `plat`
-  MODIFY `plat_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `plat_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT pour la table `regime`

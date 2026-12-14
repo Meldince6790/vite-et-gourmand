@@ -1618,3 +1618,64 @@
     text-align: center;
   }
 }
+
+.ca-filtre {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.ca-filtre-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ca-filtre-champ label {
+  font-weight: 600;
+}
+
+.ca-filtre-champ input,
+.ca-filtre-champ select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  background-color: #fff;
+}
+
+.ca-filtre-champ input[aria-invalid="true"] {
+  border-color: #b71c1c;
+}
+
+.ca-filtre-aide,
+.ca-filtre-statut {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.ca-filtre-erreur {
+  margin: 0;
+  color: #b71c1c;
+}
+
+.ca-filtre-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ca-filtre .button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .ca-filtre-actions .button,
+  .ca-filtre-actions .button-secondary {
+    width: 100%;
+  }
+}

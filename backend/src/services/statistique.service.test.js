@@ -550,3 +550,196 @@ describe("StatistiqueService.recalculerStatistiques", () => {
     assert.equal(typeof StatistiqueModel.deleteMany, "function");
   });
 });
+
+describe("getChiffreAffairesFiltre", () => {
+  function serviceAvecResultat(resultat) {
+    let pipeline;
+
+    const StatistiqueModel = {
+      aggregate: async (etapes) => {
+        pipeline = etapes;
+        return resultat;
+      },
+    };
+
+    return {
+      service: createStatistiqueService({ StatistiqueModel }),
+      lirePipeline: () => pipeline,
+    };
+  }
+
+  it("interroge toutes les périodes lorsqu'aucun filtre n'est fourni", async () => {
+    const { service, lirePipeline } = serviceAvecResultat([]);
+
+    const resultat = await service.getChiffreAffairesFiltre({});
+
+    assert.deepEqual(resultat, []);
+    assert.deepEqual(lirePipeline()[0].$match, {});
+  });
+
+  it("filtre sur le menu sans restreindre la période", async () => {
+    const { service, lirePipeline } = serviceAvecResultat([
+      { menu: "Menu Végétarien Gourmand", chiffre_affaires: 110 },
+    ]);
+
+    await service.getChiffreAffairesFiltre({ menu_id: "2" });
+
+    assert.deepEqual(lirePipeline()[0].$match, { menu_id: 2 });
+  });
+
+  it("applique une période inclusive, y compris sur un seul mois", async () => {
+    const { service, lirePipeline } = serviceAvecResultat([]);
+
+    await service.getChiffreAffairesFiltre({
+      menu_id: "7",
+      periode_debut: "2026-07",
+      periode_fin: "2026-07",
+    });
+
+    assert.deepEqual(lirePipeline()[0].$match, {
+      menu_id: 7,
+      periode: { $gte: "2026-07", $lte: "2026-07" },
+    });
+  });
+
+  it("conserve un chiffre d'affaires égal à zéro", async () => {
+    const { service } = serviceAvecResultat([
+      { menu: "Menu Estival", chiffre_affaires: 0 },
+    ]);
+
+    const resultat = await service.getChiffreAffairesFiltre({
+      periode_debut: "2026-01",
+      periode_fin: "2026-12",
+    });
+
+    assert.equal(resultat.length, 1);
+    assert.equal(resultat[0].chiffre_affaires, 0);
+  });
+
+  it("refuse une période incomplète avant l'agrégation", async () => {
+    let appels = 0;
+    const StatistiqueModel = {
+      aggregate: async () => {
+        appels += 1;
+        return [];
+      },
+    };
+    const service = createStatistiqueService({ StatistiqueModel });
+
+    await assert.rejects(
+      () => service.getChiffreAffairesFiltre({ periode_fin: "2026-07" }),
+      (error) => {
+        assert.equal(error.statusCode, 400);
+        assert.match(error.message, /début et la période de fin/);
+        return true;
+      },
+    );
+    assert.equal(appels, 0);
+  });
+});
+
+describe("paramètres reçus par le parseur Express simple", () => {
+  const express = require("express");
+  const application = express();
+  const parser = application.get("query parser fn");
+
+  function assertQuery(requete, attendu) {
+    const recu = parser(requete);
+
+    assert.equal(Object.getPrototypeOf(recu), null);
+    assert.deepEqual(Object.keys(recu), Object.keys(attendu));
+
+    for (const cle of Object.keys(attendu)) {
+      assert.deepEqual(recu[cle], attendu[cle]);
+    }
+
+    return recu;
+  }
+
+  async function refuserSansAgreger(requete) {
+    let appels = 0;
+    const service = createStatistiqueService({
+      StatistiqueModel: {
+        aggregate: async () => {
+          appels += 1;
+          return [{ menu: "Inattendu", chiffre_affaires: 10 }];
+        },
+      },
+    });
+
+    await assert.rejects(
+      () => service.getChiffreAffairesFiltre(parser(requete)),
+      (error) => {
+        assert.equal(error.statusCode, 400);
+        return true;
+      },
+    );
+    assert.equal(appels, 0);
+  }
+
+  it("utilise le parseur simple du projet", () => {
+    assert.equal(application.get("query parser"), "simple");
+  });
+
+  it("refuse un nom contenant des crochets sans lancer l'agrégation", async () => {
+    assertQuery("periode_debut[]=2026-01", {
+      "periode_debut[]": "2026-01",
+    });
+    assertQuery("menu_id[0]=4", { "menu_id[0]": "4" });
+
+    await refuserSansAgreger("periode_debut[]=2026-01");
+    await refuserSansAgreger("menu_id[0]=4");
+    await refuserSansAgreger("filtre[menu_id]=1");
+  });
+
+  it("refuse un paramètre répété sans lancer l'agrégation", async () => {
+    assertQuery("menu_id=1&menu_id=2", {
+      menu_id: ["1", "2"],
+    });
+    assertQuery("periode_debut=2026-01&periode_debut=2026-02", {
+      periode_debut: ["2026-01", "2026-02"],
+    });
+
+    await refuserSansAgreger("menu_id=1&menu_id=2");
+    await refuserSansAgreger("periode_debut=2026-01&periode_debut=2026-02");
+  });
+
+  it("refuse les espaces autour d'une période sans lancer l'agrégation", async () => {
+    assertQuery("periode_debut=%202026-07&periode_fin=2026-07%20", {
+      periode_debut: " 2026-07",
+      periode_fin: "2026-07 ",
+    });
+
+    await refuserSansAgreger(
+      "periode_debut=%202026-07&periode_fin=2026-07%20",
+    );
+  });
+
+  it("refuse un menu hors INT signé ou hors précision sans lancer l'agrégation", async () => {
+    const imprecis = "9007199254740993";
+
+    assert.notEqual(String(Number(imprecis)), imprecis);
+    await refuserSansAgreger("menu_id=2147483648");
+    await refuserSansAgreger(`menu_id=${imprecis}`);
+  });
+
+  it("transmet la borne INT maximale sans en changer la valeur", async () => {
+    let pipeline;
+    const service = createStatistiqueService({
+      StatistiqueModel: {
+        aggregate: async (etapes) => {
+          pipeline = etapes;
+          return [];
+        },
+      },
+    });
+    const identifiant = "2147483647";
+
+    await service.getChiffreAffairesFiltre(parser(`menu_id=${identifiant}`));
+
+    const menuId = pipeline[0].$match.menu_id;
+
+    assert.equal(menuId, 2147483647);
+    assert.equal(String(menuId), identifiant);
+  });
+});

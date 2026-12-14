@@ -458,6 +458,8 @@ Le chiffre d’affaires n’est compté que pour les statuts **Livrée**, **En a
 
 La mise à jour a lieu après la validation MariaDB. Si MongoDB échoue, la commande n’est pas annulée : l’erreur est journalisée. `npm run stats:resync` dans `backend/` reconstruit les totaux depuis MariaDB.
 
+`GET /statistiques/chiffre-affaires/filtre` est réservé à l’administrateur. Sans paramètre, il regroupe tout le chiffre d’affaires par menu. Les seuls noms acceptés sont `menu_id`, `periode_debut` et `periode_fin`. Le parseur de requêtes reste celui d’Express, `simple` : une clé qui contient des crochets est un nom littéral, et un paramètre répété devient un tableau. Ces deux formes, comme un nom inattendu, un tableau ou un objet, répondent HTTP 400. Aucune agrégation n’est lancée. `menu_id`, lorsqu’il est présent, doit être un entier strictement positif, sans perte de précision, compris entre 1 et 2147483647, borne du INT signé de MariaDB. La conversion n’est faite qu’après ce contrôle. Une période porte sur `periode`, donc sur le mois de `date_commande`, au format strict `AAAA-MM`, sans espace avant ou après. Les deux bornes sont obligatoires ensemble et inclusives. Un mois égal à l’autre est accepté. Un format incorrect, un mois hors de 01 à 12, une seule borne ou un début postérieur à la fin répondent aussi HTTP 400, avec un message en français. Une recherche valide sans document répond HTTP 200 et `[]`. Un total à 0 € est renvoyé tel quel. Le total annuel et les séries des graphiques ne passent pas par ce filtre.
+
 La connexion utilise `MONGO_URI`, avec un utilisateur applicatif.
 
 ---
@@ -663,7 +665,7 @@ Avant une ouverture au public, il reste notamment HTTPS et un nom de domaine, un
 
 Les tests d’intégration ne doivent pas être lancés contre la base qui contient les données de l’application.
 
-Les fichiers unitaires couvrent notamment les prix et les statuts, les commandes, l’itinéraire, les statistiques, les avis, la connexion, les e-mails, les menus, les comptes, le compte actif, les messages d’erreur, les injections SQL, la réinitialisation et les limites de débit.
+Les fichiers unitaires couvrent notamment les prix et les statuts, les commandes, l’itinéraire, les statistiques, la validation des filtres de chiffre d’affaires, les avis, la connexion, les e-mails, les menus, les comptes, le compte actif, les messages d’erreur, les injections SQL, la réinitialisation et les limites de débit.
 
 ### Essais manuels déjà réalisés sur localhost
 

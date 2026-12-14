@@ -11,14 +11,14 @@ Il est cohérent avec le `README.md` et `docs/livrables/documentation-technique.
 
 La pré-production permet d’exécuter l’application complète dans des conditions proches d’un déploiement réel : images de production, secrets externalisés, bases authentifiées, sondes de santé et redémarrage automatique des conteneurs.
 
-Elle s’exécute localement via Docker Compose. Aucune URL publique ni certificat TLS n’est configuré dans le dépôt à ce stade.
+Elle s’exécute localement via Docker Compose. Cette pile locale ne configure ni certificat TLS ni reverse proxy HTTPS. Le nom public `viteetgourmand.ooguy.com` est documenté dans le dépôt, dans le [déploiement en production](./deploiement-production.md). Il n’est pas une adresse de cette pile locale. Les adresses `localhost` de ce document restent celles de la préproduction.
 
 ### Objectifs recherchés
 
 - Valider le fonctionnement de la stack (frontend, API, MariaDB, MongoDB) sans mode développement embarqué dans les images.
 - Vérifier l’injection des variables d’environnement et le refus de démarrage lorsque les secrets critiques manquent.
 - Contrôler l’ordre de démarrage (bases saines avant le backend).
-- Disposer d’un socle reproductible pour un futur déploiement (VPS ou autre).
+- Disposer d’un socle reproductible. Ce socle a servi au déploiement public du 14 décembre 2026, documenté à part. Il ne le remplace pas : la production ajoute Caddy, le HTTPS et une publication des ports limitée à l’hôte.
 
 ### Différences avec un environnement de développement
 
@@ -207,7 +207,7 @@ MariaDB et MongoDB ne sont **pas** exposés hors du réseau Compose.
 ### Endpoint `/health`
 
 - Route : `GET /health`
-- Réponse : `{"status":"ok"}` (HTTP 200)
+- Réponse : `{"status":"ok"}`. Le code HTTP 200 se constate avec la commande de la section 7, qui affiche ce nombre. Le corps seul ne l’affiche pas.
 - Sans accès base de données ni effet métier
 - Utilisée par le healthcheck du service `backend`
 
@@ -243,10 +243,10 @@ Vérifications réalisables sur la stack actuelle :
 | Contrôle | Méthode indicative | Résultat attendu |
 |----------|--------------------|------------------|
 | Démarrage complet | `docker compose up --build -d` | Quatre services Up ; mysql / mongo / backend healthy |
-| Frontend | Navigateur ou `GET http://localhost:5173/` | HTTP 200, HTML de production |
-| SPA (rafraîchissement) | `GET /menus`, `/login`, etc. | HTTP 200 (`index.html` via nginx) |
-| Backend / API | `GET http://localhost:3000/` ou `/menus` | Réponse API |
-| Health | `GET http://localhost:3000/health` | `{"status":"ok"}` |
+| Frontend | `curl -sS -o /dev/null -w "%{http_code}\n" http://localhost:5173/` | Le nombre affiché est `200` |
+| SPA (rafraîchissement) | La même commande sur `http://localhost:5173/menus` | Le nombre affiché est `200`, page `index.html` servie par nginx |
+| Backend / API | `curl -sS -o /dev/null -w "%{http_code}\n" http://localhost:3000/menus` | Le nombre affiché est `200` |
+| Health | `curl -sS -o /dev/null -w "%{http_code}\n" http://localhost:3000/health`, puis `curl -fsS http://localhost:3000/health` | `200`, puis le corps `{"status":"ok"}` |
 | MariaDB | `docker compose exec mysql …` | Connexion avec l’utilisateur applicatif ; schéma initialisé |
 | MongoDB | `docker compose exec mongo mongosh …` (auth) | `ping` OK ; backend journalise la connexion Mongo au démarrage |
 
@@ -258,29 +258,32 @@ Exécutés hors Compose, sur le poste de développement :
 
 | Suite | Résultat constaté |
 |-------|-------------------|
-| Backend (`cd backend && npm test`) | 236 / 236 |
-| Frontend mappings images (`cd frontend && npm test`) | 9 / 9 |
+| Backend (`cd backend && npm test`) | 236 / 236, relevé historique de cette préproduction, antérieur au 14 décembre 2026 |
+| Frontend mappings images (`cd frontend && npm test`) | 9 / 9, même époque. La campagne du 14 décembre 2026 compte 26 tests frontend |
 
-Ces suites ne remplacent pas les contrôles manuels (catalogue, images, parcours navigateur) ni un futur plan de validation post-déploiement AWS.
+Ces totaux ne sont pas ceux de la dernière campagne. Le 14 décembre 2026 : 462 tests backend, 26 tests frontend, construction du frontend et ESLint réussis. Les 21 tests d’intégration MariaDB, réussis lors d’une campagne antérieure, n’ont pas été relancés ce jour-là. Le détail et les essais sur AWS sont dans le [déploiement en production](./deploiement-production.md).
+
+Ces suites ne remplacent pas les contrôles manuels du catalogue, des images et des parcours.
 
 ---
 
-## 8. Limites avant mise en production réelle
+## 8. Limites de la préproduction locale
 
-Éléments **non présents** dans le dépôt et restant à mettre en place pour une exposition Internet :
+Cette section décrit la pile lancée sur le poste de développement. Elle ne décrit pas l’instance AWS.
 
-| Élément | État actuel |
-|---------|-------------|
-| HTTPS / certificat TLS | Non configuré pour une exposition publique |
-| Nom de domaine public | Non configuré (accès local `localhost`) |
-| CI/CD | Non présent dans le dépôt |
-| Sauvegardes automatiques des volumes | Non automatisées |
-| Supervision / monitoring externalisé | Non mis en place (healthchecks Compose uniquement) |
-| Publication publique | Application **non déployée** en ligne (pas d’URL publique opérationnelle documentée) |
-| Infrastructure AWS EC2 | Préparation possible (Ubuntu, Docker / Compose, dépôt cloné, réseau initial) — **distincte** d’un déploiement applicatif public réussi |
-| Tests de production / perf en ligne | Non réalisés / non documentés ici |
+Le 14 décembre 2026, une installation publique a été mise en service à l’adresse [https://viteetgourmand.ooguy.com](https://viteetgourmand.ooguy.com). Elle reprend les images et les services de cette préproduction, puis ajoute Caddy, le HTTPS et une écoute locale des ports 5173 et 3000. La validation locale ne remplace pas les contrôles faits sur cette instance, et l’inverse non plus : un essai sur AWS ne rejoue pas à lui seul les tests d’intégration.
 
-Les URL `http://localhost:5173` et `http://localhost:3000` sont réservées au poste de développement ; elles ne conviennent pas aux navigateurs des visiteurs d’un site public. Ces points relèvent d’une étape de déploiement ultérieure, distincte de la pré-production locale décrite ici.
+| Élément | Préproduction locale | Production du 14 décembre 2026 |
+|---------|----------------------|--------------------------------|
+| HTTPS | Non configuré | Assuré par Caddy sur l’hôte |
+| Nom de domaine | `localhost` | `viteetgourmand.ooguy.com` |
+| Ports du site et de l’API | Publiés pour la machine hôte | Limités à `127.0.0.1` par une surcharge non versionnée |
+| CI/CD | Absent du dépôt | Toujours absent |
+| Sauvegardes automatiques | Absentes | Une sauvegarde MariaDB ponctuelle a été faite ; elle n’est pas automatique et n’a pas été restaurée pour essai |
+| Supervision | Sondes Compose uniquement | Même limite, plus la réponse HTTPS de Caddy |
+| Tests de charge | Non documentés | Non documentés |
+
+Les URL `http://localhost:5173` et `http://localhost:3000` restent réservées au poste de développement. Elles ne sont pas les adresses des visiteurs.
 
 ---
 
@@ -288,4 +291,4 @@ Les URL `http://localhost:5173` et `http://localhost:3000` sont réservées au p
 
 L’environnement défini par le `docker-compose.yml` et les Dockerfiles du projet constitue une **pré-production fonctionnelle** : frontend servi en fichiers statiques par nginx, API Express en mode production, bases MariaDB et MongoDB persistantes et authentifiées, secrets externalisés, sondes de santé et démarrage ordonné des services.
 
-Il fournit une base concrète et reproductible pour un futur déploiement réel, une fois ajoutés notamment le HTTPS, un nom de domaine et les pratiques d’exploitation (sauvegardes, supervision, chaîne CI/CD).
+Il a servi de base au déploiement public du 14 décembre 2026. La procédure, les écarts de configuration et les limites encore ouvertes sont dans le [déploiement en production](./deploiement-production.md). Les sauvegardes automatiques, la supervision et une chaîne de déploiement ne font pas partie de cette préproduction locale.

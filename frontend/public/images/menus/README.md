@@ -2,7 +2,7 @@
 
 Mapping applicatif : `frontend/src/data/menuImages.js`.
 
-Catalogue cible : **8 menus** (ids 1–6, 8, 15). Format cible typique des WebP : 1 200 × 750.
+Catalogue cible : **8 menus**, associés par le titre normalisé, pas par l’identifiant SQL. Sur une installation neuve, ces identifiants sont 1 à 8. Les fichiers `menu-08` et `menu-15` gardent d’anciens numéros : ils correspondent à Estival Méditerranéen et Brunch Festif, dont les identifiants neufs sont 7 et 8. Une base ancienne, après retrait manuel de menus, peut encore avoir les identifiants 8 et 15. Format cible typique des WebP : 1 200 × 750.
 
 ## Images dédiées (actives)
 

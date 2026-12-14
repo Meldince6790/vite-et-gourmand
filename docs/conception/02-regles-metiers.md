@@ -318,4 +318,4 @@ Les fonctionnalités principales développées et validées concernent :
 - les statistiques administrateur : volume hors annulées ; chiffre d'affaires uniquement pour Livrée / retour matériel / Terminée (`prix_menu + prix_livraison`), avec resynchronisation possible (`stats:resync`) ;
 - les graphiques et les filtres par menu et période.
 
-La préproduction locale est déjà en place (Docker Compose, Nginx, MariaDB, MongoDB, variables d'environnement et tests de déploiement local). Les évolutions restantes concernent principalement l'exposition publique (déploiement applicatif, HTTPS, domaine), le polish UX et l'industrialisation (CI/CD, supervision, sauvegardes).
+La préproduction locale est en place (Docker Compose, Nginx, MariaDB, MongoDB, variables d'environnement et tests de déploiement local). Le 14 décembre 2026, le site public est en ligne en HTTPS à l'adresse https://viteetgourmand.ooguy.com. Le détail est dans `docs/livrables/deploiement-production.md`. Les évolutions restantes concernent l'industrialisation : CI/CD, supervision et sauvegardes automatiques.

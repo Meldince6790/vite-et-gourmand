@@ -33,7 +33,7 @@ Ce document décrit le fonctionnement implémenté. Il ne présente pas ces choi
 
 Le navigateur ne parle jamais directement à MariaDB, à MongoDB, à OpenRouteService ni à Resend.
 
-La préproduction est l’environnement Docker qui fait tourner le site dans des conditions proches d’une mise en ligne, tout en restant sur la machine locale. Ce n’est pas le site public.
+La préproduction est l’environnement Docker qui fait tourner le site dans des conditions proches d’une mise en ligne, tout en restant sur la machine locale. Depuis le 14 décembre 2026, le site public est [https://viteetgourmand.ooguy.com](https://viteetgourmand.ooguy.com), au commit `04ddbae` de `main`. Son installation est décrite dans le [déploiement en production](./deploiement-production.md). Les adresses locales de ce document restent celles du développement et de la préproduction.
 
 ---
 
@@ -69,7 +69,9 @@ Backend (Express)
     └─► Resend           e-mails, seulement si EMAIL_PROVIDER=resend
 ```
 
-nginx distribue les fichiers du site. Le fichier `frontend/nginx.conf` ne contient pas de transmission vers Express. Le serveur de développement Vite n’en contient pas non plus. Après le chargement des pages, le navigateur appelle l’API à l’adresse `VITE_API_URL`, par exemple le port 3000 en local, tandis que les pages sont servies à part.
+nginx distribue les fichiers du site. Le fichier `frontend/nginx.conf` ne contient pas de transmission vers Express. Le serveur de développement Vite n’en contient pas non plus. Après le chargement des pages, le navigateur appelle l’API à l’adresse `VITE_API_URL`. En local, c’est le port 3000, et les pages sont servies à part.
+
+En production, Caddy est installé sur l’hôte Ubuntu, devant les conteneurs. Il termine le HTTPS et transmet le site à nginx sur `127.0.0.1:5173`. Les requêtes dont l’adresse commence par `/api` sont transmises à Express sur `127.0.0.1:3000`, après retrait de ce préfixe. `VITE_API_URL` vaut alors `https://viteetgourmand.ooguy.com/api`. `TRUST_PROXY=1` indique à Express qu’un seul reverse proxy se trouve devant lui. Le fichier de surcharge des ports n’est pas versionné. Le Caddyfile et les commandes sont dans le [déploiement en production](./deploiement-production.md).
 
 En mode `log`, aucun e-mail ne quitte le serveur : le contenu autorisé est seulement écrit dans le journal.
 
@@ -417,19 +419,19 @@ Le premier démarrage d’un volume vierge enchaîne quatre opérations :
 
 `enrich_catalogue_menus.sql` n’est plus monté. Il reste le moyen d’amener une base ancienne, encore à 3 menus, vers ce catalogue, sans recréer le volume. Il est idempotent.
 
-Sur une installation neuve, les identifiants suivent l’ordre d’insertion : menus 1 à 8, plats 1 à 19, allergènes 1 à 6. Les trois premiers menus et les neuf premiers plats sont ceux du jeu d’origine. Cocktail Dinatoire et Brunch Festif ont quatre plats ; les six autres en ont trois. Des recettes sont partagées par `menu_plat`. Les photographies sont associées par le titre, dans `menuImages.js` et `platImages.js`, pas par ces numéros. Une base plus ancienne, réduite ensuite par les scripts manuels, peut encore porter les identifiants 1 à 6, 8 et 15 : ce ne sont pas ceux d’une installation neuve.
+Sur une installation neuve, les identifiants suivent l’ordre d’insertion : menus 1 à 8, plats 1 à 19, allergènes 1 à 6. Les trois premiers menus et les neuf premiers plats sont ceux du jeu d’origine. Cocktail Dinatoire et Brunch Festif ont quatre plats ; les six autres en ont trois. Des recettes sont partagées par `menu_plat`. Les photographies du catalogue public sont choisies dans le navigateur, par `menuImages.js` et `platImages.js`. Le détail est plus bas. Une base plus ancienne, réduite ensuite par les scripts manuels, peut encore porter les identifiants 1 à 6, 8 et 15 : ce ne sont pas ceux d’une installation neuve.
 
 Les scripts Shell de cette séquence peuvent être exécutés ou chargés par sourcing. Leur corps est un sous-shell : `set -euo pipefail` ne modifie pas l’entrypoint MariaDB. Le marqueur est posé avant l’import. Il n’est retiré que si le contrôle du catalogue réussit. La sonde de santé échoue tant qu’il est présent, y compris si MariaDB accepte de nouveau les connexions. Elle ne vérifie pas en permanence le nombre de menus. Un redémarrage après un échec ne rejoue pas l’initialisation, parce que le répertoire de données existe déjà.
 
 Sur un volume déjà existant, ces scripts ne sont pas rejoués. Une base déjà à jour se conserve telle quelle. Pour un catalogue resté à 3 menus : `database/apply-enrich-catalogue.sh`. Pour un état intermédiaire : `preview_catalogue_*.sql` puis `migrate_catalogue_*.sql`, qui ne doivent pas être montés dans `docker-entrypoint-initdb.d`. Une initialisation interrompue se diagnostique dans les journaux, puis se reprend après sauvegarde, sans effacer le volume. Supprimer ce volume n’est envisagé que dans un environnement jetable, une fois confirmé qu’aucune donnée n’est à conserver. `docker compose down -v` supprime aussi les autres volumes : ce n’est pas une mise à jour ordinaire.
 
-Le jeu initial contient trois commandes historiques (`CMD-2026-001` Terminée, `CMD-2026-002` En préparation, `CMD-2026-003` Annulée). Des commandes ajoutées ensuite en local, par exemple `insert_commandes_demo.sql`, ne font pas partie de l’initialisation standard. Sur une base locale ainsi complétée, un `stats:resync` peut produire un volume et un chiffre d’affaires de démonstration, qui ne sont pas des chiffres de production.
+Le jeu initial contient trois commandes historiques (`CMD-2026-001` Terminée, `CMD-2026-002` En préparation, `CMD-2026-003` Annulée). Des commandes ajoutées ensuite en local, par exemple `insert_commandes_demo.sql`, ne font pas partie de l’initialisation standard. Ce script et `preview_commandes_demo.sql` visent encore le menu 15, identifiant de l’ancien catalogue. Sur une installation neuve, le Brunch Festif a l’identifiant 8. Ils ne doivent pas être exécutés sans vérification. Sur une base locale ainsi complétée, un `stats:resync` peut produire un volume et un chiffre d’affaires de démonstration, qui ne sont pas des chiffres d’une activité commerciale.
 
-Les images du catalogue sont 8 WebP de menus, 19 WebP de plats et 1 placeholder SVG, sous `frontend/public/images/`. Le choix est fait dans le navigateur, par `menuImages.js` et `platImages.js`.
+Les images du catalogue sont 8 WebP de menus, 19 WebP de plats et 1 placeholder SVG, sous `frontend/public/images/`. Le choix est fait dans le navigateur.
 
-Pour un menu, le titre est normalisé : `œ` devient `oe`, les accents sont retirés, puis le texte est mis en minuscules. Si ce titre figure parmi les huit menus du catalogue, le WebP correspondant est utilisé. Sinon, le secours est `/images/plats/plat-placeholder.svg`. L’identifiant, le thème et le régime ne choisissent pas le fichier. Les noms `menu-08-estival-mediterraneen.webp` et `menu-15-brunch-festif.webp` conservent d’anciens numéros de fichier. Sur une installation neuve, ces menus ont les identifiants SQL 7 et 8.
+Pour un menu, `getMenuImageSrc` ne lit pas l’identifiant, le thème ni le régime. Le titre est normalisé : `œ` devient `oe`, les accents sont retirés, puis le texte est mis en minuscules. S’il figure dans `MENU_IMAGES_BY_TITLE`, le WebP correspondant est utilisé. Sinon, le secours est `/images/plats/plat-placeholder.svg`. Les noms `menu-08-estival-mediterraneen.webp` et `menu-15-brunch-festif.webp` conservent d’anciens numéros de fichier. Sur une installation neuve, ces menus ont les identifiants SQL 7 et 8.
 
-Pour un plat, une valeur `plat.photo` qui est une adresse `http`, un chemin commençant par `/` ou une image `data:` est utilisée telle quelle. Une autre chaîne non vide est lue comme un JPEG en base64. Une valeur vide, absente, ou qui n’est pas du texte, est ignorée. Le jeu initial laisse cette colonne vide, et l’interface employé ne la remplit pas : le catalogue public passe alors au titre normalisé, parmi les 19 plats. Si le titre ne correspond pas, les identifiants 1 à 9 retrouvent encore les neuf photographies d’origine. Tout le reste reçoit le même placeholder. Une photographie d’un autre plat n’est pas réutilisée à sa place.
+Pour un plat, `getPlatImageSrc` consulte d’abord `plat.photo`, et seulement si cette valeur est une chaîne. Après retrait des espaces, une chaîne vide est ignorée. Une adresse `http://` ou `https://`, un chemin qui commence par `/`, ou une image `data:` est utilisée telle quelle. Une autre chaîne non vide est lue comme un JPEG en base64. Une valeur absente, ou qui n’est pas du texte, est ignorée. Le jeu initial laisse cette colonne vide, et l’interface employé ne la remplit pas. Le catalogue passe alors au titre normalisé, dans `PLAT_IMAGES_BY_TITLE`, parmi les 19 plats. Si le titre ne correspond pas, les identifiants 1 à 9 retrouvent encore les neuf photographies d’origine, par `PLAT_IMAGES_BY_ID`. Tout le reste reçoit le même placeholder. Une photographie d’un autre plat n’est pas réutilisée à sa place.
 
 Les scripts `alter_commande_*.sql` et `update_plats_menu_vegan.sql` sont historiques : leur résultat est déjà dans le schéma actuel.
 
@@ -507,14 +509,14 @@ La création de commande est limitée à 30 demandes en 15 minutes.
 | Itinéraire | `POST /openrouteservice/v2/directions/driving-car/json` |
 | Clé | `ORS_API_KEY`, envoyée dans l’en-tête `Authorization`, jamais au navigateur |
 | Délai maximal | `ORS_TIMEOUT_MS`, 8 000 millisecondes dans l’exemple |
-| Point de départ | `CATERER_LATITUDE`, `CATERER_LONGITUDE`, `CATERER_ADDRESS` |
+| Point de départ hors Bordeaux | Coordonnées `CATERER_LATITUDE` et `CATERER_LONGITUDE`. `CATERER_ADDRESS` est une étiquette, elle n’est pas géocodée |
 
 Le géocodage cherche en France et ne garde qu’un résultat. Il exige une précision de type adresse, rue, lieu ou numéro. Une adresse vide, introuvable ou trop vague produit une erreur 400. Une clé absente, des coordonnées du siège inutilisables, un refus du service, une panne ou un dépassement du délai produisent une erreur 503, avec un message qui invite à réessayer.
 
 | Situation | Tarif |
 |-----------|--------|
-| Adresse reconnue dans la commune de Bordeaux | Gratuite : distance et prix à 0, sans appel d’itinéraire |
-| Hors Bordeaux | `5 + 0,59 × distance_km`, distance routière arrondie au centième de kilomètre, prix arrondi au centime |
+| Lieu reconnu à Bordeaux | Après normalisation, la localité, la municipalité ou le comté vaut « bordeaux », et le pays est la France ou le code pays est vide. Distance et prix à 0, sans appel d’itinéraire |
+| Hors de ce cas | Itinéraire depuis les coordonnées du siège, puis `5 + 0,59 × distance_km`. Distance routière arrondie au centième de kilomètre, prix arrondi au centime |
 
 À la création ou à la modification d’une commande, un changement d’adresse fait recalculer la distance et les frais. Les montants envoyés par le navigateur sont ignorés.
 
@@ -581,7 +583,7 @@ Ces réglages ne sont pas revendiqués comme déjà validés sur un domaine publ
 
 CORS (Cross-Origin Resource Sharing) est la règle qui autorise le navigateur du site à appeler l’API lorsque les deux n’ont pas exactement la même adresse.
 
-Un reverse proxy est un intermédiaire placé devant une application : il reçoit les visites, puis les lui transmet. nginx n’a pas ce rôle ici. Il distribue les fichiers du site, et le navigateur appelle l’API directement. `TRUST_PROXY` indique si Express doit croire l’adresse annoncée par un tel intermédiaire. Il est désactivé par défaut. La valeur `1` convient à un seul reverse proxy, si cette configuration est ajoutée plus tard.
+Un reverse proxy est un intermédiaire placé devant une application : il reçoit les visites, puis les lui transmet. Dans les conteneurs, nginx n’a pas ce rôle : il distribue les fichiers du site. En local, le navigateur appelle l’API directement, et `TRUST_PROXY` reste à `0`. En production, Caddy tient ce rôle. `TRUST_PROXY=1` convient à ce seul intermédiaire. Express peut alors lire l’adresse annoncée par Caddy, notamment pour les limites de débit.
 
 Le JWT est conservé dans `localStorage`. C’est un fonctionnement courant pour ce type de site. Un script malveillant exécuté dans la page pourrait le lire : la protection repose aussi sur l’absence de faille de ce type.
 
@@ -599,7 +601,8 @@ Autres limites connues :
 - les jetons expirés ou déjà utilisés ne sont pas purgés automatiquement ;
 - l’ordre des verrous réduit le risque d’interblocage pour la réinitialisation, sans le rendre impossible dans tous les cas ;
 - la déconnexion d’un seul navigateur ne révoque pas les autres sessions ;
-- HTTPS, un domaine public, les sauvegardes automatiques et la configuration de production de Resend restent des travaux d’exploitation.
+- le site public du 14 décembre 2026 est servi en HTTPS par Caddy, sur `https://viteetgourmand.ooguy.com` ;
+- les sauvegardes automatiques, la supervision et un pipeline de déploiement ne sont pas en place. La sauvegarde MariaDB réalisée avant la migration du catalogue n’a pas été restaurée pour essai. Le détail est dans le [déploiement en production](./deploiement-production.md).
 
 ---
 
@@ -618,7 +621,7 @@ Quatre services : `frontend`, `backend`, `mysql` (`mariadb:10.11`), `mongo` (`mo
 |---------|--------|
 | **Réseau** | Bridge `vite-gourmand` |
 | **Volumes** | `mysql_data`, `mongo_data` |
-| **Init MariaDB** | Schéma, contrôle, enrichissement du catalogue, contrôle du catalogue, sur un volume vierge |
+| **Init MariaDB** | Marqueur, schéma et catalogue définitif, contrôle du schéma, contrôle du catalogue, sur un volume vierge. L’enrichissement n’est plus monté |
 | **Init MongoDB** | Utilisateur applicatif autorisé à lire et écrire |
 | **Ports hôte** | Frontend **5173**, backend **3000**. Les bases ne sont pas publiées. |
 | **Dépendances** | Le backend attend des bases saines. Le frontend attend que le conteneur du backend ait démarré, sans attendre sa sonde de santé. |
@@ -626,7 +629,7 @@ Quatre services : `frontend`, `backend`, `mysql` (`mariadb:10.11`), `mongo` (`mo
 
 Un fichier Compose local qui publierait les ports des bases pour un outil de bureau est ignoré par Git. Il ne fait pas partie de l’installation du dépôt.
 
-`VITE_API_URL` est fixé au moment de la construction du frontend : le changer demande une nouvelle image. `FRONTEND_URL` sert aux liens des e-mails et doit désigner l’adresse réellement ouverte par les personnes.
+`VITE_API_URL` est fixé au moment de la construction du frontend : le changer demande une nouvelle image. `FRONTEND_URL` sert aux liens des e-mails et doit désigner l’adresse réellement ouverte par les personnes. En production, un fichier `docker-compose.override.yml` non versionné limite l’écoute de 5173 et de 3000 à `127.0.0.1`. Les bases restent non publiées.
 
 ---
 
@@ -647,7 +650,7 @@ L’environnement Docker actuel construit les images comme pour une mise en serv
 | Secrets | Variables critiques obligatoires, renseignées dans le fichier `.env` à la racine du projet pour la configuration locale prévue |
 | Réseau | Services isolés sur `vite-gourmand` |
 
-Avant une ouverture au public, il reste notamment HTTPS et un nom de domaine, une chaîne de déploiement, des sauvegardes automatiques, ainsi que les clés et le domaine d’envoi de production. L’application n’est pas publiée : pas d’adresse publique opérationnelle ni de certificat de production documenté ici. Les adresses `localhost` restent celles de l’environnement local. Hors de cet environnement, la construction d’un lien de réinitialisation exige déjà `https` dans `FRONTEND_URL`.
+Cette section décrit la préproduction locale. Le site public du 14 décembre 2026 est une autre installation : HTTPS, nom de domaine et envoi Resend y sont en service. Il reste, y compris en production, une chaîne de déploiement, des sauvegardes automatiques et une supervision. Les adresses `localhost` restent celles de l’environnement local. Hors de cet environnement, la construction d’un lien de réinitialisation exige déjà `https` dans `FRONTEND_URL`. La procédure publique est dans le [déploiement en production](./deploiement-production.md).
 
 ---
 
@@ -657,15 +660,17 @@ Avant une ouverture au public, il reste notamment HTTPS et un nom de domaine, un
 
 | Type | Ce qu’il vérifie | Résultat |
 |------|------------------|----------|
-| **Test unitaire** | Une règle isolée, avec des remplaçants à la place de la base ou des services externes. Commande : `npm test` dans `backend/`. | **431** réussis, **0** échec. Exécutés le 13 décembre 2026. |
-| **Test frontend** | Correspondance des images du catalogue. Commande : `npm test` dans `frontend/`. | **9** réussis, **0** échec. Exécutés le 13 décembre 2026. |
-| **Test d’intégration** | La réinitialisation sur une MariaDB 10.11 dédiée, séparée de la base de l’application. Commande : `npm run test:integration`. | **21** réussis lors de la campagne précédente. Non relancés : ils suppriment et reconstruisent une base dédiée. |
-| **Test de concurrence** | Plusieurs demandes en même temps pour le même compte. Ces scénarios font partie des 21 tests d’intégration. | Inclus dans les 21 de la campagne précédente. |
-| **Essai manuel** | Parcours réalisé dans le navigateur, sur localhost, par le développeur. | Parcours listés ci-dessous. Non rejoués le 13 décembre 2026. |
+| **Test unitaire** | Une règle isolée, avec des remplaçants à la place de la base ou des services externes. Commande : `npm test` dans `backend/`. | **462** réussis, **0** échec, le 14 décembre 2026. Le 13 décembre 2026 : **431** réussis. |
+| **Test frontend** | Règles isolées du frontend, dont les images du catalogue et les filtres du chiffre d’affaires. Commande : `npm test` dans `frontend/`. | **26** réussis, **0** échec, le 14 décembre 2026. Le 13 décembre 2026 : **9** réussis, limités alors aux images. |
+| **Test d’intégration** | La réinitialisation sur une MariaDB 10.11 dédiée, séparée de la base de l’application. Commande : `npm run test:integration`. | **21** réussis lors d’une campagne antérieure. Non relancés le 14 décembre 2026 : ils suppriment et reconstruisent une base dédiée. |
+| **Test de concurrence** | Plusieurs demandes en même temps pour le même compte. Ces scénarios font partie des 21 tests d’intégration. | Inclus dans les 21 de la campagne antérieure, pas dans les 488 tests unitaires du 14 décembre. |
+| **Construction et ESLint** | `npm run build` dans `frontend/`, puis ESLint sur les fichiers frontend concernés par la dernière correction. | Réussis le 14 décembre 2026. |
+| **Essai manuel local** | Parcours réalisé dans le navigateur, sur localhost, par le développeur. | Parcours de réinitialisation listés ci-dessous. Non rejoués le 13 décembre 2026. |
+| **Essai manuel public** | Parcours réalisé le 14 décembre 2026 sur le site HTTPS. | Liste dans le [déploiement en production](./deploiement-production.md). La création complète d’une nouvelle commande n’y est pas revendiquée. |
 
 Les tests d’intégration ne doivent pas être lancés contre la base qui contient les données de l’application.
 
-Les fichiers unitaires couvrent notamment les prix et les statuts, les commandes, l’itinéraire, les statistiques, la validation des filtres de chiffre d’affaires, les avis, la connexion, les e-mails, les menus, les comptes, le compte actif, les messages d’erreur, les injections SQL, la réinitialisation et les limites de débit.
+Les fichiers unitaires couvrent notamment les prix et les statuts, les commandes, l’itinéraire, les statistiques, la validation des filtres de chiffre d’affaires, les avis, la connexion, les e-mails, les menus, les comptes, le compte actif, les messages d’erreur, les injections SQL, la réinitialisation et les limites de débit. Ces campagnes automatisées ont été exécutées sur le poste de développement. Elles ne sont pas les validations fonctionnelles faites ensuite dans le navigateur sur le site public.
 
 ### Essais manuels déjà réalisés sur localhost
 
@@ -711,9 +716,9 @@ Référence rapide. Les notions indispensables sont expliquées lors de leur pre
 | Conteneur | Image en cours d’exécution. | Le conteneur `backend` fait tourner l’API. |
 | Volume Docker | Espace durable, conservé après l’arrêt du conteneur. | `mysql_data` conserve les comptes et les commandes. |
 | Opération idempotente | Opération que l’on peut relancer sans dupliquer le résultat. | L’enrichissement du catalogue ne recrée pas les menus déjà présents. |
-| Reverse proxy | Intermédiaire qui reçoit les visites et les transmet à l’application. | Non utilisé pour l’API : nginx sert seulement les fichiers du site. |
+| Reverse proxy | Intermédiaire qui reçoit les visites et les transmet à l’application. | En local, nginx sert seulement les fichiers du site. En production, Caddy reçoit le HTTPS et transmet le site à nginx et `/api` à Express. |
 | Sonde de santé | Question simple pour savoir si un service répond. | `GET /health` répond que le backend est vivant. |
-| Préproduction | Environnement proche d’une mise en ligne, utilisé avant l’ouverture au public. | Docker Compose en local. Le site n’est pas publié. |
+| Préproduction | Environnement proche d’une mise en ligne, sur la machine locale. | Docker Compose. Distinct du site public `https://viteetgourmand.ooguy.com`. |
 | JWT | Jeton signé qui évite de renvoyer le mot de passe à chaque demande. | Il contient le compte, le rôle et `version_session`. |
 | Hachage | Calcul qui ne permet pas de retrouver directement le texte d’origine. | Le mot de passe est conservé avec bcrypt, pas en clair. |
 | CORS | Autorisation donnée au navigateur d’appeler une adresse différente de celle de la page. | Le site servi par nginx peut appeler l’API sur son port. |
@@ -724,4 +729,4 @@ Référence rapide. Les notions indispensables sont expliquées lors de leur pre
 
 Vite & Gourmand sépare les pages, l’API et les données. MariaDB porte les informations métier, y compris les comptes, leur numéro de session et les empreintes de réinitialisation. MongoDB porte les totaux. La page de commande affiche une estimation. Les prix enregistrés, la livraison, le stock, les avis et les rôles sont décidés par le serveur.
 
-La réinitialisation ajoute un lien temporaire, à usage unique, et retire les sessions déjà ouvertes du compte concerné. Les protections décrites réduisent des risques précis. Elles restent liées à la configuration réelle : HTTPS, domaine d’envoi, sauvegardes et supervision ne sont pas encore ceux d’un service public.
+La réinitialisation ajoute un lien temporaire, à usage unique, et retire les sessions déjà ouvertes du compte concerné. Les protections décrites réduisent des risques précis. Le site public du 14 décembre 2026 utilise HTTPS et un domaine d’envoi vérifié. Les sauvegardes automatiques et la supervision ne sont pas celles d’un service exploité en continu. Le détail est dans le [déploiement en production](./deploiement-production.md).

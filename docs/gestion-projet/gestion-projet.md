@@ -246,7 +246,7 @@ Cette phase s'appuie notamment sur :
 
 Le détail de cette configuration figure dans `docs/livrables/preproduction.md`.
 
-La mise en production publique (hébergement cloud, HTTPS, CI/CD, supervision, sauvegardes) reste une évolution ultérieure.
+Au moment de la rédaction de cette section, la mise en production publique restait une évolution ultérieure. Cette situation a changé le 14 décembre 2026 : le site est en ligne. Le récit de cette mise en ligne est à la section 10. La chaîne d’intégration continue, les sauvegardes automatiques et la supervision restent, eux, à faire.
 
 ---
 
@@ -273,11 +273,18 @@ Certaines évolutions ont été traitées progressivement après les livraisons 
 - la préproduction Docker locale (images de production, bases authentifiées, secrets externalisés) ;
 - le durcissement sécurité (rate limiting étendu, recontrôle des comptes actifs, ports DB non publiés).
 
-**Restent à réaliser pour une mise en production publique :**
+**Réalisé le 14 décembre 2026 :**
 
-- le déploiement applicatif public (une préparation d’instance AWS EC2 / Docker ne vaut pas encore une mise en ligne) ;
-- HTTPS / nom de domaine ;
-- CI/CD, sauvegardes automatisées et supervision externalisée.
+- le déploiement applicatif public sur une instance AWS EC2, commit `04ddbae` de `main` ;
+- le HTTPS et le nom `https://viteetgourmand.ooguy.com`.
+
+**Restent à réaliser, sans les déclarer terminés :**
+
+- CI/CD et déploiement automatisé ;
+- sauvegardes automatisées et essai de restauration ;
+- supervision et alertes ;
+- confirmation de la restriction SSH, de la persistance du swap après redémarrage, et de la stabilité de l’adresse IPv4 ;
+- investigation du refus Gmail `550 5.7.1`.
 
 Cette démarche de priorisation a permis de garantir la stabilité et la cohérence du projet tout en respectant les contraintes de temps imposées par l'ECF.
 
@@ -332,4 +339,39 @@ Les contraintes rencontrées ont conduit à effectuer certains choix de priorisa
 
 Les évolutions futures identifiées permettront notamment d'améliorer l'expérience utilisateur, d'enrichir les fonctionnalités existantes et de finaliser certains éléments complémentaires.
 
-Ce projet constitue ainsi une expérience complète de conception et de réalisation d'une application web, de l'analyse initiale jusqu'à la préparation du rendu final.
+Ce projet constitue ainsi une expérience complète de conception et de réalisation d'une application web, de l'analyse initiale jusqu'à la mise en ligne du 14 décembre 2026.
+
+---
+
+## 10. Mise en ligne du 14 décembre 2026
+
+Le site public est [https://viteetgourmand.ooguy.com](https://viteetgourmand.ooguy.com). La version déployée est le commit `04ddbae` de `main`, fusion de la Pull Request #27. La procédure, l’architecture et les limites sont dans `docs/livrables/deploiement-production.md`.
+
+L’infrastructure est une instance EC2 unique, en `eu-north-1`, de type `t3.small`, sous Ubuntu Server 24.04 LTS. Ce n’est pas une installation hautement disponible. Caddy, sur l’hôte, termine le HTTPS. Docker Compose exécute le frontend, l’API, MariaDB et MongoDB.
+
+### Cycle de correction
+
+Les dernières évolutions ont suivi le même cycle : branche dédiée, Pull Request vers `developpement` ou vers `main` selon le cas, validation, fusion, puis redéploiement depuis `main` lorsque la version devait être publique.
+
+| Pull Request | Objectif constaté dans l’historique Git |
+|--------------|-----------------------------------------|
+| #23 | Intégration dans `main` de la réinitialisation du mot de passe, du renforcement des mots de passe, et de la mise à jour de la conception, des maquettes, de la charte, du README et de la documentation technique |
+| #24 | Fiabiliser l’initialisation MariaDB et intégrer le catalogue complet dès le premier démarrage |
+| #25 | Reprendre ce correctif dans `main` via `developpement` |
+| #26 | Fiabiliser les filtres du chiffre d’affaires et leur ergonomie |
+| #27 | Reprendre ce correctif dans `main`. C’est le commit déployé |
+
+### Incidents traités avant ou pendant la mise en ligne
+
+Ils sont détaillés dans la documentation de déploiement. En résumé :
+
+- l’initialisation MariaDB s’interrompait sous Linux et laissait un catalogue de 3 menus. Les scripts ont été isolés, le catalogue complet a été placé dans le SQL initial, et un marqueur bloque la sonde tant que l’initialisation n’est pas terminée. Sur AWS, le volume existant a été conservé, sauvegardé, puis enrichi ;
+- un conteneur backend est resté sur une image précédente après reconstruction. La recréation forcée et la comparaison des identifiants d’image ont corrigé l’écart. La cause interne de cet écart n’est pas établie ;
+- une clé HeiGIT saisie en double provoquait un HTTP 403. La saisie a été corrigée sans afficher la clé ;
+- Resend acceptait les messages, Gmail les refusait avec `550 5.7.1`. La réception a été confirmée sur une boîte Proton. La cause du refus Gmail reste ouverte ;
+- MongoDB n’avait pas de statistiques tant que `stats:resync` n’avait pas reconstruit les totaux à partir des trois commandes de démonstration ;
+- les filtres du chiffre d’affaires ne signalaient pas une recherche vide. La validation et l’interface ont été corrigées, puis vérifiées après redéploiement.
+
+### Ce qui n’est pas déclaré terminé
+
+Le déploiement manuel a réussi. Il ne faut pas en conclure que l’exploitation est industrialisée. Restent ouverts : la chaîne de déploiement, les sauvegardes automatiques, un essai de restauration, la supervision, la délivrabilité Gmail, la persistance du swap après redémarrage, et la stabilité de l’adresse IPv4 si l’instance est arrêtée. Aucune campagne de tests de charge n’est documentée. La création complète d’une nouvelle commande dans le navigateur public n’est pas au nombre des parcours confirmés.

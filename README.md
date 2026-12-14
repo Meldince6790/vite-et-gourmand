@@ -6,7 +6,7 @@ Le projet est réalisé dans le cadre de l’évaluation en cours de formation d
 
 Quatre profils utilisent l’application. Le visiteur consulte le site et peut créer un compte. Le client commande et suit ses prestations. L’employé gère l’activité. L’administrateur ajoute la gestion des comptes employés et les statistiques.
 
-L’application dispose d’une préproduction locale, lancée avec Docker Compose. Aucune version publique n’est en service : pas d’adresse publique opérationnelle ni de certificat de production.
+L’application dispose d’une préproduction locale, lancée avec Docker Compose. Depuis le 14 décembre 2026, une version publique est aussi en service : [https://viteetgourmand.ooguy.com](https://viteetgourmand.ooguy.com). Elle correspond au commit `04ddbae` de `main`. Le déploiement est décrit dans la [documentation de production](./docs/livrables/deploiement-production.md). Les adresses `localhost` de ce README restent celles du poste de développement.
 
 ![Page d’accueil sur ordinateur : bandeau vert Vite & Gourmand, titre de présentation, photographie d’un buffet et carte d’avis](./docs/livrables/images/charte-graphique/accueil-ordinateur.png)
 
@@ -94,6 +94,8 @@ flowchart TD
 
 Les conteneurs du site et de l’API ne montent pas le code source. Une modification du code demande une reconstruction de l’image. Le réseau Docker se nomme `vite-gourmand`.
 
+Ce schéma décrit la préproduction locale. En production, Caddy est installé sur l’hôte. Le navigateur n’ouvre pas les ports 5173 et 3000 : il passe par `https://viteetgourmand.ooguy.com`, et les appels d’API utilisent le préfixe `/api`. Le détail est dans le [déploiement](./docs/livrables/deploiement-production.md).
+
 ## 4. Installation avec Docker
 
 Ce parcours suffit pour découvrir l’application. Le développement fichier par fichier est décrit à la section 5.
@@ -110,10 +112,10 @@ Node.js n’est pas nécessaire pour ce parcours. Il sert au développement hors
 ```bash
 git clone https://github.com/Meldince6790/vite-et-gourmand.git
 cd vite-et-gourmand
-git checkout developpement
+git checkout main
 ```
 
-`main` est la branche stable. Le clone récupère d’abord la branche par défaut du dépôt, aujourd’hui `main`. `developpement` est la branche d’intégration : c’est elle qui contient la version décrite dans ce document. Lorsque cette version aura été fusionnée dans `main`, le `git checkout` ci-dessus ne sera plus utile pour obtenir la version stable.
+`main` est la branche stable. Le clone récupère d’abord cette branche. C’est elle qui porte la version publique du 14 décembre 2026, au commit `04ddbae`. `developpement` reste la branche d’intégration : on ne la récupère que pour poursuivre un travail qui n’est pas encore dans `main`.
 
 ### 4.3 Configuration initiale
 
@@ -361,13 +363,15 @@ Lorsque les totaux MongoDB doivent être reconstruits à partir de MariaDB, par 
 docker compose exec backend npm run stats:resync
 ```
 
-La pile Docker doit être démarrée. La commande lit les commandes dans MariaDB et réécrit les documents statistiques. Elle modifie MongoDB. Elle ne fait pas partie du premier démarrage.
+La pile Docker doit être démarrée. La commande lit les commandes non annulées dans MariaDB. Elle peut créer un document statistique, le mettre à jour, ou remettre à zéro un document qui ne correspond plus à aucune de ces commandes. Elle ne les supprime pas. L’initialisation MongoDB ne la lance pas : après une installation neuve, on l’exécute une fois les commandes MariaDB vérifiées. On ne la relance pas à chaque redémarrage. Sur la production du 14 décembre 2026, ce premier passage a produit des totaux de démonstration, détaillés dans le [déploiement](./docs/livrables/deploiement-production.md).
 
 Hors Docker, la même commande npm se lance dans `backend/`. Le script lit alors `backend/.env`. Les deux bases doivent être joignables depuis ce processus.
 
 ## 8. Comptes de démonstration
 
-Ces comptes sont créés par `database/vite_gourmand.sql` lors du premier démarrage du volume MariaDB. Les mots de passe ne figurent dans le dépôt que sous forme d’empreinte bcrypt. Ils ne sont pas publiés ici.
+Ces comptes sont ceux du jeu SQL. `database/vite_gourmand.sql` les crée lors du premier démarrage d’un volume MariaDB vide. Les mots de passe ne figurent dans le dépôt que sous forme d’empreinte bcrypt. Ils ne sont pas publiés ici.
+
+Les comptes réellement utilisés pour la démonstration publique sont configurés sur le serveur. Leurs adresses et leurs mots de passe restent dans un document privé, hors du dépôt. Le tableau suivant ne les remplace pas.
 
 | Profil | Adresse | Ce que le compte permet |
 |--------|---------|-------------------------|
@@ -404,11 +408,11 @@ Les résultats ci-dessous proviennent des campagnes déjà établies.
 
 | Type | Répertoire | Commande | Périmètre | Dernier résultat établi |
 |------|------------|----------|-----------|-------------------------|
-| Unitaire backend | `backend/` | `npm test` | Règles isolées, avec des remplaçants à la place des bases et des services externes | 431 réussites, le 13 décembre 2026 |
-| Frontend | `frontend/` | `npm test` | Correspondance des images du catalogue. Ces tests ne couvrent pas les composants ni les parcours | 9 réussites, le 13 décembre 2026 |
-| Intégration MariaDB | `backend/` | `npm run test:integration` | Réinitialisation du mot de passe sur une base dédiée | 21 réussites, lors d’une campagne antérieure |
+| Unitaire backend | `backend/` | `npm test` | Règles isolées, avec des remplaçants à la place des bases et des services externes | 462 réussites, 0 échec, le 14 décembre 2026. Le 13 décembre 2026 : 431 réussites |
+| Frontend | `frontend/` | `npm test` | Règles isolées du frontend, dont les images du catalogue et les filtres du chiffre d’affaires. Ces tests ne couvrent pas les composants dans un navigateur | 26 réussites, 0 échec, le 14 décembre 2026. Le 13 décembre 2026 : 9 réussites |
+| Intégration MariaDB | `backend/` | `npm run test:integration` | Réinitialisation du mot de passe sur une base dédiée | 21 réussites, lors d’une campagne antérieure. Non relancés le 14 décembre 2026 |
 
-Le complément, dont les essais manuels, est dans la [documentation technique](./docs/livrables/documentation-technique.md).
+Le même jour, la construction du frontend a réussi, ainsi qu’ESLint sur les fichiers frontend concernés par la dernière correction. Ces campagnes automatisées ont été exécutées sur le poste de développement. Les 21 tests d’intégration ne s’additionnent pas aux 488 tests unitaires : ils viennent d’une autre campagne. Les validations fonctionnelles faites ensuite sur le site public sont distinctes. Elles sont dans le [déploiement](./docs/livrables/deploiement-production.md). Le détail technique est dans la [documentation technique](./docs/livrables/documentation-technique.md).
 
 ## 11. Structure du projet
 
@@ -455,6 +459,7 @@ vite-et-gourmand/
 | Documentation technique | [documentation-technique.md](./docs/livrables/documentation-technique.md) |
 | Manuel utilisateur | [manuel-utilisateur.md](./docs/livrables/manuel-utilisateur.md) |
 | Préproduction | [preproduction.md](./docs/livrables/preproduction.md) |
+| Déploiement en production | [deploiement-production.md](./docs/livrables/deploiement-production.md) |
 | Gestion de projet | [gestion-projet.md](./docs/gestion-projet/gestion-projet.md) |
 
 Diagrammes exportés :
@@ -469,8 +474,8 @@ Diagrammes exportés :
 
 | Branche | Rôle |
 |---------|------|
-| `main` | Version stable. C’est aujourd’hui la branche par défaut du dépôt |
-| `developpement` | Intégration des évolutions. Version décrite par ce document |
+| `main` | Version stable, déployée en production. Branche par défaut du dépôt |
+| `developpement` | Intégration des évolutions, avant fusion dans `main` |
 | `feature/*` | Évolution isolée, lorsque ce découpage est utilisé |
 
 Le déroulement du projet est décrit dans la [gestion de projet](./docs/gestion-projet/gestion-projet.md).

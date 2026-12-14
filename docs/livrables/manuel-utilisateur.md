@@ -27,17 +27,23 @@ ENRICH_CONFIRM=y ./database/apply-enrich-catalogue.sh
 
 Cet enrichissement est idempotent et ne modifie pas les comptes utilisateurs ni les commandes existantes. Sur un volume déjà à un état intermédiaire (ex. 8 menus / 24 plats), utiliser les scripts de migration manuels (`preview_catalogue_*.sql` / `migrate_catalogue_*.sql`) décrits dans le README — **ne pas** utiliser `docker compose down -v` comme mise à jour ordinaire.
 
-Les photographies du catalogue public sont des fichiers WebP (et un placeholder SVG) versionnés sous `frontend/public/images/`, résolus par `menuImages.js` et `platImages.js`. Ce n’est **pas** une fonctionnalité d’upload depuis l’interface employé.
+Les photographies du catalogue public sont des fichiers WebP, et un placeholder SVG, versionnés sous `frontend/public/images/`. Pour un menu, le fichier suit le titre normalisé, pas l’identifiant. Pour un plat, une photo déjà enregistrée comme adresse, chemin ou image `data:` est utilisée d’abord. Sinon le titre est utilisé, puis, pour les neuf premiers plats seulement, l’identifiant. Le mécanisme est détaillé dans la [documentation technique](./documentation-technique.md). Ce n’est **pas** une fonctionnalité d’upload depuis l’interface employé.
 
 ### Commandes de démonstration
 
-Le seed SQL initial contient **trois** commandes historiques (`CMD-2026-001` Terminée, `CMD-2026-002` En préparation, `CMD-2026-003` Annulée). Une base locale peut en contenir davantage si un script optionnel (ex. `database/insert_commandes_demo.sql`) a été exécuté manuellement : ces ajouts ne font **pas** partie de l’initialisation Docker standard ni d’un déploiement futur tant qu’ils n’y sont pas rejoués. Les statistiques MongoDB associées (volume, CA) dépendent de l’état réel de la base et d’une éventuelle resynchronisation (`stats:resync`) ; ce ne sont pas des chiffres de production.
+Le seed SQL initial contient **trois** commandes historiques (`CMD-2026-001` Terminée, `CMD-2026-002` En préparation, `CMD-2026-003` Annulée). Une base locale peut en contenir davantage si un script optionnel (ex. `database/insert_commandes_demo.sql`) a été exécuté manuellement. Ces ajouts ne font **pas** partie de l’initialisation Docker. Ce script vise encore des identifiants de l’ancien catalogue, notamment le menu 15 : il ne doit pas être rejoué sur le catalogue actuel sans vérification. Les statistiques MongoDB associées (volume, CA) dépendent de l’état réel de la base et d’une éventuelle resynchronisation (`stats:resync`) ; ce ne sont pas des chiffres d’une activité commerciale. Sur le site public, le chiffre d’affaires de démonstration constaté le 14 décembre 2026 est décrit dans le [déploiement](./deploiement-production.md).
 
 ---
 
 ## 2. Accès à l'application
 
 L'application est accessible depuis un navigateur web.
+
+Le site public de démonstration, en service depuis le 14 décembre 2026, est :
+
+https://viteetgourmand.ooguy.com
+
+Il présente le catalogue et les parcours de l'application. Les données affichées, notamment les commandes et le chiffre d'affaires, sont des données fictives de démonstration. Ce ne sont pas des chiffres d'une activité commerciale.
 
 En environnement local, les adresses utilisées sont :
 
@@ -73,6 +79,16 @@ La connexion nécessite :
 - un mot de passe valide.
 
 Après authentification, l'utilisateur est redirigé vers les fonctionnalités correspondant à son rôle.
+
+---
+
+## 2.2 Mot de passe oublié
+
+Depuis la page de connexion, le lien « Mot de passe oublié ? » ouvre un formulaire. L'utilisateur y saisit l'adresse e-mail du compte. Si la demande est acceptée, un message invite à consulter la boîte de réception.
+
+Le lien reçu ouvre la page de choix d'un nouveau mot de passe. Le nouveau mot de passe et sa confirmation doivent respecter les règles affichées : au moins 12 caractères, une majuscule, une minuscule, un chiffre et un autre caractère. Après l'enregistrement, les sessions déjà ouvertes de ce compte ne fonctionnent plus. Il faut se reconnecter avec le nouveau mot de passe.
+
+Le lien est temporaire et à usage unique. Une adresse inconnue ne révèle pas si un compte existe. Ce parcours a été réalisé sur le site public avec le compte client de démonstration. Les adresses de ces comptes ne sont pas publiées dans ce manuel.
 
 ---
 
@@ -468,15 +484,17 @@ Afin de permettre la découverte des différentes fonctionnalités de l'applicat
 
 Chaque compte permet de tester un parcours utilisateur différent selon le rôle associé.
 
-Ces comptes sont présents après import du fichier `database/vite_gourmand.sql` (premier démarrage du volume MariaDB). Les mots de passe sont stockés **uniquement sous forme de hash bcrypt** dans ce fichier SQL.
+Les adresses ci-dessous sont celles du jeu SQL. Elles existent après import du fichier `database/vite_gourmand.sql`, au premier démarrage d'un volume MariaDB vide. Les mots de passe sont stockés **uniquement sous forme de hash bcrypt** dans ce fichier. Ils ne sont pas publiés.
+
+Les comptes utilisés pour la démonstration sur le site public sont configurés sur le serveur. Leurs adresses et leurs mots de passe restent dans un document privé, hors de ce manuel. Le tableau du jeu SQL ne les remplace pas.
 
 **Sécurité :**
 
 - ne jamais publier ni versionner de mots de passe de démonstration en clair ;
-- ces comptes sont réservés à un environnement **local / de préproduction contrôlée** ;
-- avant tout déploiement public, changer ou désactiver ces comptes et utiliser des secrets forts distincts.
+- le jeu SQL sert à un environnement local ou à une installation neuve ;
+- les identifiants remis au jury ne se recopient pas dans le dépôt.
 
-Les e-mails de démonstration issus du seed sont :
+Les e-mails du jeu SQL sont :
 
 ---
 

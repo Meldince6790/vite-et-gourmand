@@ -446,6 +446,8 @@ Les statistiques permettent notamment de suivre :
 
 Ces indicateurs reflètent le suivi métier des commandes. Il n’existe pas de module de paiement bancaire : le chiffre d’affaires affiché n’est pas une preuve d’encaissement bancaire.
 
+Le calcul situé sous le total annuel est distinct des graphiques, qui restent globaux. Il peut porter sur tous les menus ou sur un menu, avec ou sans période. Une période se saisit au format AAAA-MM, par exemple 2026-07, sans espace avant ou après. Le navigateur peut proposer un sélecteur de mois et l’afficher dans sa langue : la valeur envoyée reste AAAA-MM. Les deux bornes sont nécessaires ensemble, le mois de début peut être le même que le mois de fin, et un début postérieur à la fin est refusé. Si aucune statistique ne correspond, le message « Aucune donnée disponible pour les critères sélectionnés. » s’affiche. Un chiffre d’affaires égal à 0 € reste visible. Le bouton Réinitialiser efface les filtres et le résultat de ce calcul, sans modifier le total annuel ni les graphiques.
+
 Ces informations permettent d'aider à l'analyse de l'activité et à la prise de décision.
 
 ---

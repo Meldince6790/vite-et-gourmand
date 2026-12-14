@@ -1,4 +1,7 @@
 const statistiqueService = require("../services/statistique.service");
+const {
+  validerFiltresChiffreAffaires,
+} = require("../services/chiffreAffairesFiltre");
 
 const statistiqueController = {
   async getStatistiques(req, res) {
@@ -104,12 +107,16 @@ const statistiqueController = {
   // Chiffre d'affaires avec filtres combinés
   async getChiffreAffairesFiltre(req, res) {
     try {
-      const chiffreAffaires = await statistiqueService.getChiffreAffairesFiltre(
-        req.query,
-      );
+      const filtres = validerFiltresChiffreAffaires(req.query);
+      const chiffreAffaires =
+        await statistiqueService.getChiffreAffairesFiltre(filtres);
 
       res.status(200).json(chiffreAffaires);
     } catch (error) {
+      if (error.statusCode === 400) {
+        return res.status(400).json({ message: error.message });
+      }
+
       console.error("Erreur récupération CA filtré :", error);
 
       res.status(500).json({

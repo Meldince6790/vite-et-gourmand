@@ -1,5 +1,9 @@
 const Statistique = require("../models/statistique.model");
 const Commande = require("../domain/Commande");
+const {
+  menuIdPourFiltre,
+  validerFiltresChiffreAffaires,
+} = require("./chiffreAffairesFiltre");
 
 function calculerPeriode(dateCommande) {
   const date = new Date(dateCommande);
@@ -407,16 +411,17 @@ function createStatistiqueService({
 
     // Chiffre d'affaires avec filtres menu et période
     async getChiffreAffairesFiltre(filters = {}) {
+      const filtres = validerFiltresChiffreAffaires(filters);
       const match = {};
 
-      if (filters.menu_id) {
-        match.menu_id = Number(filters.menu_id);
+      if (filtres.menu_id !== undefined) {
+        match.menu_id = menuIdPourFiltre(filtres.menu_id);
       }
 
-      if (filters.periode_debut && filters.periode_fin) {
+      if (filtres.periode_debut && filtres.periode_fin) {
         match.periode = {
-          $gte: filters.periode_debut,
-          $lte: filters.periode_fin,
+          $gte: filtres.periode_debut,
+          $lte: filtres.periode_fin,
         };
       }
 

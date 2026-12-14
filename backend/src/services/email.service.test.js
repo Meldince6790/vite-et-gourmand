@@ -269,3 +269,78 @@ describe("EmailService helpers métier", () => {
     assert.equal(cancellation.ok, true);
   });
 });
+
+describe("EmailService réinitialisation du mot de passe", () => {
+  const TOKEN = "a".repeat(64);
+  const LIEN = `http://localhost:5173/reinitialiser-mot-de-passe#token=${TOKEN}`;
+
+  it("le mode log ne journalise jamais le lien ni le jeton", async () => {
+    const logs = [];
+    const service = new EmailService({
+      provider: "log",
+      logger: { info: (...args) => logs.push(args) },
+      idGenerator: () => "log-reset",
+    });
+
+    // Prénom court : sans masquage, le lien entrerait dans l'aperçu de 80 caractères
+    const result = await service.sendPasswordResetEmail({
+      to: "claire@example.com",
+      prenom: "Al",
+      lien: LIEN,
+      dureeMinutes: 30,
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(logs.length, 1);
+    assert.equal(logs[0][1].to, "claire@example.com");
+    assert.equal(logs[0][1].preview, "[contenu masqué]");
+    assert.equal(JSON.stringify(logs).includes(TOKEN), false);
+  });
+
+  it("envoie le lien complet au fournisseur Resend", async () => {
+    const calls = [];
+    const service = new EmailService({
+      provider: "resend",
+      apiKey: "re_test",
+      from: "Vite & Gourmand <onboarding@resend.dev>",
+      resendClient: {
+        emails: {
+          send: async (payload) => {
+            calls.push(payload);
+            return { data: { id: "re_1" }, error: null };
+          },
+        },
+      },
+    });
+
+    await service.sendPasswordResetEmail({
+      to: "claire@example.com",
+      prenom: "Claire",
+      lien: LIEN,
+      dureeMinutes: 30,
+    });
+
+    assert.equal(calls.length, 1);
+    assert.ok(calls[0].text.includes(LIEN));
+    assert.ok(calls[0].html.includes(LIEN));
+    assert.equal(calls[0].sensitive, undefined);
+  });
+
+  it("sendPasswordChangedEmail fonctionne en mode log et reste journalisable", async () => {
+    const logs = [];
+    const service = new EmailService({
+      provider: "log",
+      logger: { info: (...args) => logs.push(args) },
+      idGenerator: () => "log-changed",
+    });
+
+    const result = await service.sendPasswordChangedEmail({
+      to: "claire@example.com",
+      prenom: "Claire",
+    });
+
+    assert.equal(result.ok, true);
+    assert.match(logs[0][1].subject, /mot de passe a été modifié/);
+    assert.notEqual(logs[0][1].preview, "[contenu masqué]");
+  });
+});

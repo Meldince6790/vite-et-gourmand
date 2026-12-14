@@ -1,11 +1,6 @@
 const Commande = require("../domain/Commande");
 
-const PRECISE_LAYERS = new Set([
-  "address",
-  "street",
-  "venue",
-  "housenumber",
-]);
+const PRECISE_LAYERS = new Set(["address", "street", "venue", "housenumber"]);
 
 function createHttpError(message, statusCode) {
   const error = new Error(message);
@@ -24,7 +19,7 @@ function normalizeLabel(value) {
 class RoutingService {
   constructor({
     apiKey = process.env.ORS_API_KEY,
-    baseUrl = process.env.ORS_BASE_URL || "https://api.openrouteservice.org",
+    baseUrl = process.env.ORS_BASE_URL || "https://api.heigit.org",
     catererLatitude = process.env.CATERER_LATITUDE,
     catererLongitude = process.env.CATERER_LONGITUDE,
     catererAddress = process.env.CATERER_ADDRESS,
@@ -146,7 +141,7 @@ class RoutingService {
       throw createHttpError("L'adresse de livraison est obligatoire.", 400);
     }
 
-    const url = new URL(`${this.baseUrl}/geocode/search`);
+    const url = new URL(`${this.baseUrl}/pelias/v1/search`);
     url.searchParams.set("text", trimmed);
     url.searchParams.set("boundary.country", "FR");
     url.searchParams.set("size", "1");
@@ -232,7 +227,8 @@ class RoutingService {
       );
     }
 
-    const url = `${this.baseUrl}/v2/directions/driving-car/json`;
+    const url = `${this.baseUrl}/openrouteservice/v2/directions/driving-car/json`;
+
     const payload = await this.requestJson(url, {
       method: "POST",
       headers: {
@@ -276,6 +272,7 @@ class RoutingService {
       this.getCatererOrigin(),
       geocoded,
     );
+
     const prixLivraison = this.Commande.calculerPrixLivraison(distanceKm);
 
     return {

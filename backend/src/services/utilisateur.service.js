@@ -1,18 +1,13 @@
 const bcrypt = require("bcrypt");
 const Utilisateur = require("../models/utilisateur.model");
 const emailServiceModule = require("./email.service");
-
-function validatePassword(password) {
-  return (
-    typeof password === "string" &&
-    password.length >= 10 &&
-    password.length <= 255 &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password)
-  );
-}
+const {
+  BCRYPT_COST,
+  MESSAGE_MOT_DE_PASSE_TROP_LONG,
+  MESSAGE_MOT_DE_PASSE_NON_CONFORME,
+  depasseLimiteBcrypt,
+  validatePassword,
+} = require("../utils/passwordPolicy");
 
 function requireText(value, message) {
   if (typeof value !== "string" || value.trim() === "") {
@@ -65,13 +60,15 @@ function createUtilisateurService({
         throw new Error("Cette adresse e-mail est déjà utilisée.");
       }
 
-      if (!validatePassword(utilisateur.password)) {
-        throw new Error(
-          "Le mot de passe ne respecte pas les règles de sécurité.",
-        );
+      if (depasseLimiteBcrypt(utilisateur.password)) {
+        throw new Error(MESSAGE_MOT_DE_PASSE_TROP_LONG);
       }
 
-      const passwordHash = await bcrypt.hash(utilisateur.password, 10);
+      if (!validatePassword(utilisateur.password)) {
+        throw new Error(MESSAGE_MOT_DE_PASSE_NON_CONFORME);
+      }
+
+      const passwordHash = await bcrypt.hash(utilisateur.password, BCRYPT_COST);
 
       // role_id du body volontairement ignoré : compte client uniquement
       const client = {
@@ -120,13 +117,18 @@ function createUtilisateurService({
         throw new Error("Cette adresse e-mail est déjà utilisée.");
       }
 
-      if (!validatePassword(utilisateur.password)) {
-        throw new Error(
-          "Le mot de passe ne respecte pas les règles de sécurité.",
-        );
+      if (
+        typeof utilisateur.password === "string" &&
+        depasseLimiteBcrypt(utilisateur.password)
+      ) {
+        throw new Error(MESSAGE_MOT_DE_PASSE_TROP_LONG);
       }
 
-      const passwordHash = await bcrypt.hash(utilisateur.password, 10);
+      if (!validatePassword(utilisateur.password)) {
+        throw new Error(MESSAGE_MOT_DE_PASSE_NON_CONFORME);
+      }
+
+      const passwordHash = await bcrypt.hash(utilisateur.password, BCRYPT_COST);
 
       const employe = {
         email: utilisateur.email,

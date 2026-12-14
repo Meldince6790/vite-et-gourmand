@@ -112,6 +112,7 @@ const utilisateurController = {
         "L'adresse e-mail est obligatoire.",
         "Le mot de passe est obligatoire.",
         "Le mot de passe ne respecte pas les règles de sécurité.",
+        "Votre mot de passe est trop long. Veuillez le raccourcir.",
       ]);
 
       if (erreursValidation.has(error.message)) {
@@ -146,7 +147,8 @@ const utilisateurController = {
 
       if (
         error.message ===
-        "Le mot de passe ne respecte pas les règles de sécurité."
+          "Le mot de passe ne respecte pas les règles de sécurité." ||
+        error.message === "Votre mot de passe est trop long. Veuillez le raccourcir."
       ) {
         return res.status(400).json({
           message: error.message,

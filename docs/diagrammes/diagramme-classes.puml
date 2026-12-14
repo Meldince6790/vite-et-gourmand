@@ -4,6 +4,9 @@ title Diagramme de classes — Vite & Gourmand
 
 left to right direction
 skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam linetype polyline
+
 
 ' =====================
 ' Utilisateurs
@@ -20,6 +23,7 @@ class Utilisateur {
     - pays : string
     - adresse_postale : string
     - actif : boolean
+    - version_session : int
 }
 
 class Role {
@@ -27,7 +31,22 @@ class Role {
     - libelle : string
 }
 
+class JetonReinitialisation {
+    - jeton_reinitialisation_id : int
+    - empreinte_jeton : string
+    - date_creation : date
+    - date_expiration : date
+    - date_invalidation : date
+}
+
 Utilisateur "0..*" -- "1" Role : possède
+Utilisateur "1" -- "0..*" JetonReinitialisation : demande
+
+note bottom of JetonReinitialisation
+  Seule l'empreinte du lien est conservée.
+  Le lien expire, ou devient inutilisable
+  après usage ou nouvelle demande.
+end note
 
 ' =====================
 ' Catalogue
@@ -37,7 +56,7 @@ class Menu {
     - menu_id : int
     - titre : string
     - nombre_personne_minimum : int
-    - prix_par_personne : decimal
+    - prix_par_personne : double
     - description : string
     - conditions : string
     - quantite_restante : int
@@ -75,9 +94,9 @@ class Commande {
     - date_prestation : date
     - heure_livraison : string
     - adresse_livraison : string
-    - prix_menu : decimal
+    - prix_menu : double
     - nombre_personne : int
-    - prix_livraison : decimal
+    - prix_livraison : double
     - distance_km : decimal
     - informations_complementaires : string
     - statut : string
@@ -114,7 +133,7 @@ class Statistique <<MongoDB>> {
     - menu_id : int
     - nom_menu : string
     - nombre_commandes : int
-    - chiffre_affaires : decimal
+    - chiffre_affaires : number
     - periode : string
 }
 
@@ -125,9 +144,9 @@ class Statistique <<MongoDB>> {
 Utilisateur "1" -- "0..*" Commande : effectue
 Commande "0..*" -- "1" Menu : concerne
 Utilisateur "1" -- "0..*" Avis : publie
-Menu "0..*" -- "1" Theme : propose
-Menu "0..*" -- "1" Regime : adapte
-Menu "1..*" -- "0..*" Plat : propose
+Menu "0..*" -- "1" Theme : appartient à
+Menu "0..*" -- "1" Regime : est adapté à
+Menu "0..*" -- "0..*" Plat : propose
 Plat "0..*" -- "0..*" Allergene : contient
 Statistique ..> Menu : référence logique
 

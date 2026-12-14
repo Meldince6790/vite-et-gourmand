@@ -169,10 +169,70 @@ function orderCancellation({ prenom, commande }) {
   return { subject, text, html };
 }
 
+function salutation(prenom) {
+  return prenom ? `Bonjour ${prenom},` : "Bonjour,";
+}
+
+function passwordReset({ prenom, lien, dureeMinutes }) {
+  const subject = "Réinitialisation de votre mot de passe";
+  const text = [
+    salutation(prenom),
+    "",
+    "Vous avez demandé à réinitialiser le mot de passe de votre compte Vite & Gourmand.",
+    `Ce lien est valable ${dureeMinutes} minutes et ne peut être utilisé qu'une seule fois :`,
+    lien,
+    "",
+    "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.",
+    "",
+    "L'équipe Vite & Gourmand",
+  ].join("\n");
+
+  const html = wrapHtml(
+    "Réinitialisation du mot de passe",
+    `
+      <p>${escapeHtml(salutation(prenom))}</p>
+      <p>Vous avez demandé à réinitialiser le mot de passe de votre compte Vite &amp; Gourmand.</p>
+      <p><a href="${escapeHtml(lien)}" style="color: #2f5d50; font-weight: bold;">Choisir un nouveau mot de passe</a></p>
+      <p>Ce lien est valable ${escapeHtml(dureeMinutes)} minutes et ne peut être utilisé qu'une seule fois.</p>
+      <p>Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.</p>
+    `,
+  );
+
+  return { subject, text, html };
+}
+
+function passwordChanged({ prenom }) {
+  const subject = "Votre mot de passe a été modifié";
+  const text = [
+    salutation(prenom),
+    "",
+    "Le mot de passe de votre compte Vite & Gourmand vient d'être modifié.",
+    "Par sécurité, vous avez été déconnecté de tous vos appareils.",
+    "",
+    "Si vous n'êtes pas à l'origine de cette modification, contactez-nous immédiatement.",
+    "",
+    "L'équipe Vite & Gourmand",
+  ].join("\n");
+
+  const html = wrapHtml(
+    "Mot de passe modifié",
+    `
+      <p>${escapeHtml(salutation(prenom))}</p>
+      <p>Le mot de passe de votre compte Vite &amp; Gourmand vient d'être modifié.</p>
+      <p>Par sécurité, vous avez été déconnecté de tous vos appareils.</p>
+      <p>Si vous n'êtes pas à l'origine de cette modification, contactez-nous immédiatement.</p>
+    `,
+  );
+
+  return { subject, text, html };
+}
+
 module.exports = {
   contactNotification,
   contactAcknowledgement,
   welcome,
   orderConfirmation,
   orderCancellation,
+  passwordReset,
+  passwordChanged,
 };

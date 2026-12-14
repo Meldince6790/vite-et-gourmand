@@ -62,4 +62,72 @@ describe("loadActiveUserFromToken", () => {
       email: "employe@example.com",
     });
   });
+
+  it("retourne null si le JWT a été émis avant une réinitialisation du mot de passe", async () => {
+    const result = await loadActiveUserFromToken(
+      { utilisateur_id: 3, version_session: 0 },
+      {
+        findById: async () => ({
+          utilisateur_id: 3,
+          role_id: 1,
+          email: "client@example.com",
+          actif: 1,
+          version_session: 1,
+        }),
+      },
+    );
+
+    assert.equal(result, null);
+  });
+
+  it("refuse un ancien JWT sans version_session après une réinitialisation", async () => {
+    const result = await loadActiveUserFromToken(
+      { utilisateur_id: 3 },
+      {
+        findById: async () => ({
+          utilisateur_id: 3,
+          role_id: 1,
+          email: "client@example.com",
+          actif: 1,
+          version_session: 1,
+        }),
+      },
+    );
+
+    assert.equal(result, null);
+  });
+
+  it("accepte un JWT émis avant l'ajout de version_session si aucune réinitialisation n'a eu lieu", async () => {
+    const result = await loadActiveUserFromToken(
+      { utilisateur_id: 3 },
+      {
+        findById: async () => ({
+          utilisateur_id: 3,
+          role_id: 1,
+          email: "client@example.com",
+          actif: 1,
+          version_session: 0,
+        }),
+      },
+    );
+
+    assert.equal(result.utilisateur_id, 3);
+  });
+
+  it("accepte un JWT dont la version correspond à celle du compte", async () => {
+    const result = await loadActiveUserFromToken(
+      { utilisateur_id: 3, version_session: 2 },
+      {
+        findById: async () => ({
+          utilisateur_id: 3,
+          role_id: 1,
+          email: "client@example.com",
+          actif: 1,
+          version_session: 2,
+        }),
+      },
+    );
+
+    assert.equal(result.utilisateur_id, 3);
+  });
 });

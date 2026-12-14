@@ -13,3 +13,5 @@ backend/.env.resync-local
 id_rsa
 id_ed25519
 id_ecdsa
+# Dépendances Node.js
+node_modules/

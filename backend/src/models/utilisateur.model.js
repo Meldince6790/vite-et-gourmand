@@ -45,6 +45,46 @@ const Utilisateur = {
     return rows[0];
   },
 
+  // Informations nécessaires pour valider un JWT (non exposées par l'API)
+  async findSessionById(id) {
+    const [rows] = await database.query(
+      `
+        SELECT
+          utilisateur_id,
+          email,
+          role_id,
+          actif,
+          version_session
+        FROM utilisateur
+        WHERE utilisateur_id = ?
+      `,
+      [id],
+    );
+
+    return rows[0];
+  },
+
+  // Premier verrou de la réinitialisation du mot de passe : toutes les
+  // opérations sur les jetons d'un utilisateur sont ainsi sérialisées.
+  async findByIdForUpdate(id, connection = null) {
+    const db = connection ?? database;
+    const [rows] = await db.query(
+      `
+        SELECT
+          utilisateur_id,
+          email,
+          prenom,
+          actif
+        FROM utilisateur
+        WHERE utilisateur_id = ?
+        FOR UPDATE
+      `,
+      [id],
+    );
+
+    return rows[0];
+  },
+
   async findByEmail(email) {
     const [rows] = await database.query(
       `
@@ -127,6 +167,23 @@ const Utilisateur = {
         WHERE utilisateur_id = ?
       `,
       [actif, id],
+    );
+
+    return result.affectedRows > 0;
+  },
+
+  // Incrémenter version_session rend invalides tous les JWT déjà émis
+  async updatePassword(id, passwordHash, connection = null) {
+    const db = connection ?? database;
+    const [result] = await db.query(
+      `
+        UPDATE utilisateur
+        SET
+          password = ?,
+          version_session = version_session + 1
+        WHERE utilisateur_id = ?
+      `,
+      [passwordHash, id],
     );
 
     return result.affectedRows > 0;

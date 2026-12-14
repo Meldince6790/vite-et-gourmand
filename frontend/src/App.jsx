@@ -25,6 +25,8 @@ import AdminChiffreAffaires from "./pages/AdminChiffreAffaires.jsx";
 import MesCommandes from "./pages/MesCommandes.jsx";
 
 import Login from "./pages/Login.jsx";
+import MotDePasseOublie from "./pages/MotDePasseOublie.jsx";
+import ReinitialiserMotDePasse from "./pages/ReinitialiserMotDePasse.jsx";
 import Contact from "./pages/Contact.jsx";
 import MentionsLegales from "./pages/MentionsLegales.jsx";
 import CGV from "./pages/CGV.jsx";
@@ -157,6 +159,13 @@ function App() {
         />
 
         <Route path="/login" element={<Login />} />
+
+        <Route path="/mot-de-passe-oublie" element={<MotDePasseOublie />} />
+
+        <Route
+          path="/reinitialiser-mot-de-passe"
+          element={<ReinitialiserMotDePasse />}
+        />
 
         <Route path="/contact" element={<Contact />} />
 

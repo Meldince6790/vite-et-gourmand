@@ -2,6 +2,7 @@ const { Resend } = require("resend");
 const templates = require("./email.templates");
 
 const PREVIEW_MAX_LENGTH = 80;
+const SENSITIVE_PREVIEW = "[contenu masqué]";
 
 function truncatePreview(text, maxLength = PREVIEW_MAX_LENGTH) {
   const normalized = String(text ?? "")
@@ -51,7 +52,9 @@ class EmailService {
     return this.resendClient;
   }
 
-  async sendMail({ to, subject, html, text, replyTo } = {}) {
+  // sensitive : le contenu (ex. lien de réinitialisation) ne doit jamais
+  // apparaître dans les journaux.
+  async sendMail({ to, subject, html, text, replyTo, sensitive = false } = {}) {
     if (!to) {
       throw new Error("Le destinataire de l'e-mail est obligatoire.");
     }
@@ -64,7 +67,9 @@ class EmailService {
       this.logger.info("[email:log]", {
         to,
         subject,
-        preview: truncatePreview(text || html || ""),
+        preview: sensitive
+          ? SENSITIVE_PREVIEW
+          : truncatePreview(text || html || ""),
       });
 
       return {
@@ -116,7 +121,9 @@ class EmailService {
 
   async sendContactEmail({ nom, email, message }) {
     if (!this.contactTo) {
-      throw new Error("CONTACT_TO est obligatoire pour le formulaire de contact.");
+      throw new Error(
+        "CONTACT_TO est obligatoire pour le formulaire de contact.",
+      );
     }
 
     const content = templates.contactNotification({ nom, email, message });
@@ -165,6 +172,29 @@ class EmailService {
 
   async sendOrderCancellationEmail({ to, prenom, commande }) {
     const content = templates.orderCancellation({ prenom, commande });
+
+    return this.sendMail({
+      to,
+      subject: content.subject,
+      text: content.text,
+      html: content.html,
+    });
+  }
+
+  async sendPasswordResetEmail({ to, prenom, lien, dureeMinutes }) {
+    const content = templates.passwordReset({ prenom, lien, dureeMinutes });
+
+    return this.sendMail({
+      to,
+      subject: content.subject,
+      text: content.text,
+      html: content.html,
+      sensitive: true,
+    });
+  }
+
+  async sendPasswordChangedEmail({ to, prenom }) {
+    const content = templates.passwordChanged({ prenom });
 
     return this.sendMail({
       to,

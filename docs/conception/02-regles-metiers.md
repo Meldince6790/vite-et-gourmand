@@ -12,6 +12,10 @@ Il permet de faire le lien entre :
 
 Chaque règle précise son origine, son emplacement d'implémentation et son état d'avancement.
 
+La colonne « Règle métier » dit ce que l'application autorise, interdit ou garantit. Lorsqu'une règle a besoin d'être comprise sans connaissance informatique, un encadré précise ensuite la garantie, la raison de cette règle, et le renvoi technique utile. Le fonctionnement interne (protection du mot de passe, jeton de connexion, verrous, transactions) est développé dans la documentation technique.
+
+Dans les tableaux, **Front** désigne les pages du site, **Back** le serveur qui applique les règles, et **BDD** la base où sont enregistrées les informations de l'entreprise. **MongoDB** ne sert qu'aux statistiques. Une personne **authentifiée** est une personne connectée avec un compte.
+
 ---
 
 # Légende
@@ -50,10 +54,25 @@ Chaque règle précise son origine, son emplacement d'implémentation et son ét
 | RM-001 | 📋 Cahier des charges | Front + Back   | 🧪 Testée | Un visiteur peut créer un compte client.                                      |
 | RM-002 | 📋 Cahier des charges | Front + Back   | 🧪 Testée | Les informations obligatoires d'inscription sont contrôlées.                  |
 | RM-003 | ⚙️ Conception         | Back + BDD     | 🧪 Testée | L'adresse e-mail d'un utilisateur doit être unique.                           |
-| RM-004 | 📋 Cahier des charges | Front + Back   | 🧪 Testée | Les règles de sécurité du mot de passe sont appliquées.                       |
+| RM-004 | 📋 Cahier des charges | Front + Back   | 🧪 Testée | À la création d'un compte client, à la création d'un compte employé et lors du choix d'un nouveau mot de passe, le mot de passe contient au moins 12 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial. Un mot de passe trop long pour être protégé en entier est refusé. |
 | RM-005 | 📋 Cahier des charges | Front + Back   | 🧪 Testée | Un utilisateur peut se connecter avec son adresse e-mail et son mot de passe. |
-| RM-006 | 🔒 Bonne pratique     | Back           | 🧪 Testée | L'authentification utilise un système sécurisé basé sur un jeton JWT.         |
+| RM-006 | 🔒 Bonne pratique     | Back           | 🧪 Testée | Après la connexion, l'application reconnaît la personne grâce à un jeton de session sécurisé (JWT). Le détail est dans la documentation technique. |
 | RM-007 | 🔒 Bonne pratique     | Back           | 🧪 Testée | Les accès aux fonctionnalités sont contrôlés selon le rôle utilisateur.       |
+| RM-064 | ⚙️ Conception         | Back           | 🧪 Testée | Une personne peut encore se connecter avec le mot de passe choisi auparavant, même s'il ne respecte pas les règles demandées pour un nouveau mot de passe. |
+
+#### Détail de la règle RM-004
+
+**Ce que l'application garantit.** Le mot de passe nouveau doit respecter les cinq conditions de la règle. Il est aussi refusé s'il dépasse 72 octets UTF-8. Un octet est une unité de mémoire. La plupart des lettres en occupent un. Une lettre accentuée ou certains signes peuvent en occuper plusieurs : le mot de passe peut donc être trop long avant d'atteindre un très grand nombre de caractères.
+
+**Pourquoi.** Un mot de passe trop simple est facile à deviner. La limite de 72 octets existe parce que le procédé qui conserve le mot de passe ignore ce qui la dépasse. La fin ne serait pas vraiment protégée. L'application refuse ce cas au lieu d'enregistrer un mot de passe tronqué.
+
+**Précision technique.** Le contrôle est fait sur les pages concernées et sur le serveur. Le procédé de conservation est décrit dans la documentation technique.
+
+#### Détail de la règle RM-064
+
+**Ce que l'application garantit.** La personne peut encore se connecter avec le mot de passe choisi auparavant. La connexion vérifie que le mot de passe saisi correspond à la version protégée conservée pour ce compte. Elle ne contrôle pas à nouveau la longueur ni les types de caractères.
+
+**Pourquoi.** Le renforcement des règles ne doit pas bloquer les comptes déjà créés. Les nouvelles exigences s'appliquent quand un mot de passe est créé ou remplacé, notamment lors d'une réinitialisation (RM-004).
 
 ---
 
@@ -65,6 +84,13 @@ Chaque règle précise son origine, son emplacement d'implémentation et son ét
 | RM-009 | 🔒 Bonne pratique | Back           | 🧪 Testée | Les routes protégées nécessitent une authentification valide.                                |
 | RM-010 | 🔒 Bonne pratique | Back           | 🧪 Testée | Un client ne peut pas accéder aux fonctionnalités réservées aux employés ou administrateurs. |
 | RM-011 | 🔒 Bonne pratique | Back           | 🧪 Testée | Un employé ne peut pas accéder aux fonctionnalités réservées aux administrateurs.            |
+| RM-072 | ⚙️ Conception     | Back           | 🧪 Testée | L'administrateur peut créer un compte employé, puis activer ou désactiver un compte employé. Il ne peut pas créer un autre administrateur, ni changer le rôle d'un compte existant. |
+
+#### Détail de la règle RM-072
+
+**Ce que l'application garantit.** Le compte créé par l'administrateur est toujours un compte employé. Seul un compte employé peut être activé ou désactivé depuis cet écran. Le rôle d'un compte (client, employé ou administrateur) n'est pas modifiable dans l'application.
+
+**Pourquoi.** La direction ajoute ou retire l'accès du personnel sans pouvoir multiplier les comptes de direction ni transformer un client en employé depuis l'écran.
 
 ---
 
@@ -136,6 +162,10 @@ Le détail d'un menu affiche :
 | RM-047 | ⚙️ Conception         | Back           | 🧪 Testée | Le prix total d'une commande correspond à la somme du prix du menu (après remise éventuelle) et des frais de livraison.                                                                                     |
 | RM-048 | ⚙️ Conception         | Back           | 🧪 Testée | Un e-mail de confirmation est envoyé après la création réussie d'une commande ; un e-mail d'annulation est envoyé après annulation.                                                                         |
 
+#### Lecture de la règle RM-025
+
+À Bordeaux, la livraison ne coûte rien. Ailleurs, le prix est de 5 € plus 0,59 € par kilomètre de route depuis le siège du traiteur. La distance est calculée par le serveur, à l'aide d'un service d'itinéraire. Si l'adresse est introuvable ou si ce service ne répond pas, la commande n'est pas enregistrée avec des frais à 0 € : un message d'erreur est affiché. Les montants envoyés par la page ne sont pas repris tels quels.
+
 ---
 
 # 6. Gestion des statistiques MongoDB
@@ -147,6 +177,10 @@ Le détail d'un menu affiche :
 | RM-029 | 📋 Cahier des charges | Back + MongoDB         | 🧪 Testée | Le nombre de commandes par menu peut être calculé.                                       |
 | RM-030 | 📋 Cahier des charges | Front + Back + MongoDB | 🧪 Testée | Les statistiques peuvent être affichées sous forme graphique pour l'administrateur.      |
 | RM-031 | 📋 Cahier des charges | Front + Back + MongoDB | 🧪 Testée | L'administrateur peut comparer les performances des menus.                               |
+
+#### Lecture des règles RM-028 et RM-036
+
+Le nombre de commandes augmente lorsqu'une commande est créée, et diminue si elle est annulée. Le chiffre d'affaires n'entre dans les statistiques que lorsque la commande est livrée, en attente du retour de matériel, ou terminée. Il est ajouté à l'entrée dans l'un de ces statuts, retiré à la sortie, et ajusté si le montant change alors que la commande est déjà comptée. Une opération de recalcul peut reconstruire ces totaux à partir des commandes enregistrées. Ces chiffres suivent l'avancement des commandes. Ils ne prouvent pas un encaissement bancaire.
 
 ---
 
@@ -192,7 +226,11 @@ Le détail d'un menu affiche :
 | RM-054 | 📋 Cahier des charges | Front + Back   | 🧪 Testée | Un visiteur peut envoyer un message via le formulaire de contact (nom, e-mail et message obligatoires).                                     |
 | RM-055 | ⚙️ Conception         | Back           | 🧪 Testée | L'envoi du message de contact vers l'adresse configurée est bloquant ; l'accusé de réception au visiteur est tenté sans bloquer la réponse. |
 | RM-056 | ⚙️ Conception         | Back           | 🧪 Testée | Un e-mail de bienvenue est envoyé après l'inscription d'un client (envoi non bloquant).                                                     |
-| RM-057 | ⚙️ Conception         | Back           | 🧪 Testée | Les e-mails transactionnels (contact, bienvenue, confirmation et annulation de commande) sont gérés par un service dédié (`log` ou Resend). |
+| RM-057 | ⚙️ Conception         | Back           | 🧪 Testée | Les e-mails automatiques sont envoyés par un service dédié : contact, accusé de réception, bienvenue, confirmation et annulation de commande, lien de nouveau mot de passe, confirmation du changement de mot de passe. |
+
+#### Lecture de la règle RM-057
+
+Deux modes existent. Le mode journal (`log`) inscrit l'e-mail dans les traces du serveur, sans l'envoyer sur internet. C'est le mode utilisé en local. Le mode Resend envoie réellement le message lorsque la clé du service est configurée. Il n'existe pas d'e-mail pour les autres changements de statut d'une commande, ni lors de la création d'un compte employé.
 
 ---
 
@@ -206,6 +244,56 @@ Le détail d'un menu affiche :
 
 ---
 
+# 12. Réinitialisation du mot de passe
+
+La réinitialisation permet à une personne qui possède déjà un compte de choisir un nouveau mot de passe si elle l'a oublié. Le nouveau mot de passe suit la règle RM-004.
+
+| ID     | Origine           | Implémentation | Statut    | Règle métier                                                                                                                                 |
+| ------ | ----------------- | -------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| RM-065 | ⚙️ Conception     | Front + Back   | 🧪 Testée | Un client, un employé ou un administrateur peut demander un nouveau mot de passe depuis la page de connexion, sans être déjà connecté.       |
+| RM-066 | 🔒 Bonne pratique | Back           | 🧪 Testée | Le lien n'est envoyé que si le compte existe et n'est pas désactivé. Pour une adresse e-mail correctement écrite, le message affiché est le même dans tous les cas. |
+| RM-067 | ⚙️ Conception     | Back + BDD     | 🧪 Testée | Le lien reste valable 30 minutes, ne sert qu'une fois, et une nouvelle demande rend les liens précédents inutilisables.                     |
+| RM-068 | 🔒 Bonne pratique | Back           | 🧪 Testée | Le nombre de demandes de lien et le nombre d'essais du nouveau mot de passe sont limités.                                                    |
+| RM-069 | 🔒 Bonne pratique | Back           | 🧪 Testée | Après le changement de mot de passe, les connexions déjà ouvertes avec ce compte ne fonctionnent plus. Il faut se reconnecter.              |
+| RM-070 | ⚙️ Conception     | Back           | 🧪 Testée | Un e-mail confirme le changement de mot de passe. Si cet envoi échoue, le nouveau mot de passe reste enregistré.                             |
+| RM-071 | 🔒 Bonne pratique | Back + BDD     | 🧪 Testée | Deux demandes ou deux utilisations de lien en même temps, pour le même compte, sont traitées l'une après l'autre.                            |
+
+#### Détail de la règle RM-066
+
+**Ce que l'application garantit.** Aucun lien n'est envoyé pour une adresse inconnue ou pour un compte désactivé. Le message de confirmation reste identique, afin de ne pas indiquer si un compte existe. Une adresse qui n'a pas la forme d'un e-mail est refusée par un message d'erreur distinct.
+
+**Pourquoi.** Empêcher de découvrir les adresses inscrites, tout en signalant une saisie inutilisable.
+
+#### Détail de la règle RM-068
+
+**Ce que l'application garantit.**
+
+- 5 demandes de lien en 15 minutes depuis la même adresse réseau ;
+- 3 demandes par heure pour la même adresse e-mail, y compris lorsqu'aucun compte ne correspond ;
+- 10 essais pour choisir le nouveau mot de passe en 15 minutes, depuis la même adresse IP.
+
+L'adresse IP identifie la connexion internet utilisée. La limite de 5 demandes et celle de 10 essais s'appliquent chacune par adresse IP. La limite par adresse e-mail s'applique aussi aux adresses inconnues, pour ne pas révéler si un compte existe.
+
+**Pourquoi.** Ralentir les essais répétés, automatiques ou non.
+
+#### Détail de la règle RM-069
+
+**Ce que l'application garantit.** Dès que le nouveau mot de passe est enregistré, une connexion ouverte auparavant avec ce compte n'est plus acceptée.
+
+**Pourquoi.** Une personne qui disposait encore de l'ancienne connexion ne doit plus pouvoir agir après le changement.
+
+**Précision technique.** Le serveur compare un numéro de version de la connexion avec celui du compte. Le mécanisme est décrit dans la documentation technique.
+
+#### Détail de la règle RM-071
+
+**Ce que l'application garantit.** Pour un même compte, une nouvelle demande ne peut pas laisser un ancien lien utilisable, et deux changements de mot de passe ne peuvent pas être appliqués en parallèle.
+
+**Pourquoi.** Éviter deux liens valides en même temps, ou deux résultats contradictoires.
+
+**Précision technique.** Le serveur traite ces opérations l'une après l'autre grâce à des verrous. Leur mise en œuvre est décrite dans la documentation technique.
+
+---
+
 # Bilan
 
 Les fonctionnalités principales développées et validées concernent :
@@ -214,14 +302,16 @@ Les fonctionnalités principales développées et validées concernent :
 - la connexion MariaDB et l'environnement Docker Compose local ;
 - la gestion des menus, plats et associations ;
 - le catalogue public filtrable et le détail enrichi des menus (stock, conditions, allergènes, information de remise) ;
-- l'inscription client et l'authentification JWT ;
-- la gestion des rôles et la protection des routes ;
+- l'inscription client et l'authentification par jeton de session ;
+- la politique de mot de passe à la création et au remplacement, sans bloquer la connexion d'un ancien mot de passe encore valide (RM-004, RM-064) ;
+- la réinitialisation du mot de passe pour les clients, les employés et les administrateurs (RM-065 à RM-071) ;
+- la gestion des rôles, la création et la désactivation des comptes employés (RM-072) ;
 - la gestion complète des commandes (stock, statuts, annulations, calculs tarifaires) ;
-- l'envoi des e-mails automatiques (contact, bienvenue, confirmation, annulation) ;
+- l'envoi des e-mails automatiques (contact, bienvenue, confirmation et annulation de commande, lien de nouveau mot de passe, confirmation du changement de mot de passe) ;
 - le dépôt et la modération des avis clients ;
 - l'affichage des horaires et des pages légales (mentions, CGV) ;
 - l'intégration MongoDB ;
 - les statistiques administrateur : volume hors annulées ; chiffre d'affaires uniquement pour Livrée / retour matériel / Terminée (`prix_menu + prix_livraison`), avec resynchronisation possible (`stats:resync`) ;
 - les graphiques et les filtres par menu et période.
 
-La préproduction locale est déjà en place (Docker Compose, Nginx, MariaDB, MongoDB, variables d'environnement et tests de déploiement local). Une infrastructure AWS EC2 peut être préparée sans que l'application soit encore publiée. Les évolutions restantes concernent principalement l'exposition publique (déploiement applicatif, HTTPS, domaine), le polish UX et l'industrialisation (CI/CD, supervision, sauvegardes).
+La préproduction locale est déjà en place (Docker Compose, Nginx, MariaDB, MongoDB, variables d'environnement et tests de déploiement local). Les évolutions restantes concernent principalement l'exposition publique (déploiement applicatif, HTTPS, domaine), le polish UX et l'industrialisation (CI/CD, supervision, sauvegardes).

@@ -49,6 +49,11 @@ function AdminUtilisateur() {
   async function handleSubmit(event) {
     event.preventDefault();
 
+    if (new TextEncoder().encode(formulaire.password).length > 72) {
+      setError("Votre mot de passe est trop long. Veuillez le raccourcir.");
+      return;
+    }
+
     try {
       await utilisateurAdminService.createEmploye(formulaire);
 

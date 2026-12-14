@@ -1,8 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
+import PasswordRules from "../components/PasswordRules";
 import useAuth from "../hooks/useAuth";
 import authService from "../services/auth.service";
+import {
+  MESSAGE_MOT_DE_PASSE_NON_CONFORME,
+  MESSAGE_MOT_DE_PASSE_TROP_LONG,
+  estMotDePasseValide,
+  tailleUtf8,
+} from "../utils/password";
 import "../styles/pages.css";
 
 const FORM_INSCRIPTION_INITIAL = {
@@ -21,18 +28,6 @@ function estTexteRenseigne(value) {
 
 function estEmailValide(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-}
-
-function estMotDePasseValide(password) {
-  return (
-    typeof password === "string" &&
-    password.length >= 10 &&
-    password.length <= 255 &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password)
-  );
 }
 
 function validerInscription(form) {
@@ -56,8 +51,12 @@ function validerInscription(form) {
     return "Le mot de passe est obligatoire.";
   }
 
+  if (tailleUtf8(form.password) > 72) {
+    return MESSAGE_MOT_DE_PASSE_TROP_LONG;
+  }
+
   if (!estMotDePasseValide(form.password)) {
-    return "Le mot de passe ne respecte pas les règles de sécurité.";
+    return MESSAGE_MOT_DE_PASSE_NON_CONFORME;
   }
 
   if (!estTexteRenseigne(form.confirmation)) {
@@ -73,6 +72,7 @@ function validerInscription(form) {
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   const [onglet, setOnglet] = useState("connexion");
@@ -85,7 +85,8 @@ function Login() {
   );
 
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  // Message transmis après une réinitialisation du mot de passe
+  const [success, setSuccess] = useState(location.state?.message || "");
 
   function changerOnglet(nouvelOnglet) {
     setOnglet(nouvelOnglet);
@@ -102,10 +103,6 @@ function Login() {
       ...prev,
       [name]: value,
     }));
-  }
-
-  function handleForgotPassword(event) {
-    event.preventDefault();
   }
 
   async function handleLoginSubmit(event) {
@@ -225,13 +222,9 @@ function Login() {
 
             <button type="submit">Se connecter</button>
 
-            <a
-              href="#mot-de-passe-oublie"
-              className="auth-forgot"
-              onClick={handleForgotPassword}
-            >
+            <Link to="/mot-de-passe-oublie" className="auth-forgot">
               Mot de passe oublié ?
-            </a>
+            </Link>
           </form>
         )}
 
@@ -323,16 +316,7 @@ function Login() {
               />
             </div>
 
-            <div className="auth-password-rules">
-              <p>Règles mot de passe :</p>
-              <ul>
-                <li>min. 10 caractères</li>
-                <li>majuscule</li>
-                <li>minuscule</li>
-                <li>chiffre</li>
-                <li>caractère spécial</li>
-              </ul>
-            </div>
+            <PasswordRules />
 
             <button type="submit">Créer mon compte</button>
 

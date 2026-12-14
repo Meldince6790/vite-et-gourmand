@@ -817,7 +817,13 @@
   background-color: var(--primary-color-dark);
 }
 
-.auth-forgot {
+.login-form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-forgot,
+.auth-back-link {
   align-self: flex-start;
   margin-top: 0.15rem;
   color: var(--text-color);
@@ -827,9 +833,18 @@
 }
 
 .auth-forgot:hover,
-.auth-forgot:focus-visible {
+.auth-forgot:focus-visible,
+.auth-back-link:hover,
+.auth-back-link:focus-visible {
   color: var(--primary-color-dark);
   text-decoration: underline;
+}
+
+.auth-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  line-height: 1.4;
 }
 
 .auth-welcome-note {
@@ -886,6 +901,8 @@
   }
 
   .auth-forgot,
+  .auth-back-link,
+  .auth-intro,
   .auth-welcome-note {
     font-size: 0.88rem;
   }

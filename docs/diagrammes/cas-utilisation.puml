@@ -1,6 +1,20 @@
 @startuml cas-utilisation
+
+'============================================================
+' VITE & GOURMAND — Diagramme de cas d'utilisation
+' Base : V1 (ordre des acteurs et des cas d'utilisation préservé)
+' Pas de liens de placement invisibles, pas de norank.
+'============================================================
+
 left to right direction
-title Cas d'utilisation — Vite & Gourmand (vue ECF)
+
+' Présentation sobre, noir et blanc
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam linetype polyline
+
+title Cas d'utilisation — Vite & Gourmand
 
 '========================
 ' ACTEURS
@@ -10,11 +24,12 @@ actor Client
 actor Employe
 actor Administrateur
 
+' En UML, le triangle de généralisation pointe vers le parent.
 Client --|> Visiteur
 Administrateur --|> Employe
 
 '========================
-' SYSTEME
+' SYSTEME : ordre de la V1 conservé
 '========================
 rectangle "Vite & Gourmand" {
 
@@ -29,11 +44,23 @@ rectangle "Vite & Gourmand" {
 
   '--- CLIENT ---
   usecase "Se connecter" as UC6
+  usecase "Réinitialiser son mot de passe" as UC20
   usecase "Gérer son profil" as UC17
   usecase "Estimer frais de livraison" as UC18
   usecase "Passer commande" as UC7
   usecase "Consulter / modifier / annuler ses commandes" as UC8
   usecase "Déposer un avis" as UC19
+
+  note right of UC19
+  Nécessite une commande
+  au statut « Terminée »
+end note
+
+  note right of UC20
+  Lien envoyé par e-mail
+  si le compte est actif
+end note
+
 
   '--- EMPLOYE ---
   usecase "Gérer commandes (statut, annulation)" as UC9
@@ -44,10 +71,16 @@ rectangle "Vite & Gourmand" {
   '--- ADMINISTRATEUR ---
   usecase "Gérer employés" as UC13
   usecase "Consulter statistiques" as UC14
+
+  note right of UC14
+  Agrégats MongoDB
+  (commandes / CA)
+end note
+
 }
 
 '========================
-' LIENS ACTEURS
+' ASSOCIATIONS DES ACTEURS
 '========================
 
 Visiteur --> UC1
@@ -59,12 +92,17 @@ Visiteur --> UC4
 Visiteur --> UC5
 
 Client --> UC6
+Client --> UC20
 Client --> UC17
-Client --> UC18
 Client --> UC7
 Client --> UC8
 Client --> UC19
 
+' Employé et administrateur utilisent aussi la connexion
+' et la réinitialisation du mot de passe.
+' L'administrateur en hérite par généralisation depuis Employe.
+Employe --> UC6
+Employe --> UC20
 Employe --> UC9
 Employe --> UC10
 Employe --> UC11
@@ -74,17 +112,18 @@ Administrateur --> UC13
 Administrateur --> UC14
 
 '========================
-' RELATIONS
+' RELATIONS ENTRE CAS D'UTILISATION
 '========================
 
+' Fonctionnalités optionnelles du catalogue
 UC2 ..> UC1 : <<extend>>
 UC3 ..> UC1 : <<extend>>
-UC18 ..> UC7 : <<include>>
-UC19 ..> UC8 : <<extend>>
 
-note right of UC14
-  Agrégats MongoDB
-  (commandes / CA)
-end note
+' Le parcours commande inclut l'estimation des frais.
+UC7 ..> UC18 : <<include>>
+
+' Pas de extend entre Déposer un avis et Gérer ses commandes :
+' il s'agit d'une fonction distincte soumise à une condition métier.
+
 
 @enduml

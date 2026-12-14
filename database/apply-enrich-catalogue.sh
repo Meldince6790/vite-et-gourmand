@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Applique enrich_catalogue_menus.sql sur une MariaDB Docker déjà initialisée.
-# Utile pour les volumes existants (l'init docker-entrypoint ne rejoue pas les scripts).
-# Sur volume neuf, l'enrichissement est déjà monté en 03-enrich_catalogue_menus.sql.
+# Utile pour un volume ancien resté au catalogue de 3 menus / 9 plats
+# (l'init docker-entrypoint ne rejoue pas les scripts).
+# Une installation neuve n'en a pas besoin : le catalogue définitif est dans
+# database/vite_gourmand.sql. Ce script n'est pas monté au démarrage.
 # N'exécute PAS les migrations manuelles (8 menus / 19 plats) :
 #   migrate_catalogue_8_menus.sql, migrate_catalogue_19_plats.sql.
 # Prérequis : docker compose up (au minimum service mysql healthy).

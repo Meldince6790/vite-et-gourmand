@@ -155,7 +155,7 @@ docker compose up --build -d
 
 Compose construit les images du site et de l’API, puis démarre quatre services : `frontend`, `backend`, `mysql` et `mongo`.
 
-Sur un volume vide, MariaDB enchaîne quatre étapes : création du schéma et insertion des données initiales, contrôle du schéma, enrichissement du catalogue, puis contrôle du catalogue. Le détail est à la section 7.1. MongoDB crée l’utilisateur applicatif. Ces scripts ne sont pas rejoués au redémarrage.
+Sur un volume vide, MariaDB pose d’abord un marqueur d’initialisation, importe le schéma et le catalogue définitif, puis contrôle le schéma et le catalogue. Le détail est à la section 7.1. MongoDB crée l’utilisateur applicatif. Ces scripts ne sont pas rejoués au redémarrage.
 
 Le backend attend que MariaDB et MongoDB répondent à leur sonde de santé. Le frontend attend que le conteneur du backend ait démarré. Il n’attend pas la sonde du backend. Le premier démarrage peut prendre une minute, le temps d’initialiser les bases.
 
@@ -330,10 +330,12 @@ Sur un volume MariaDB vide, Docker Compose enchaîne quatre étapes.
 
 | Étape | Rôle | Fichier |
 |-------|------|---------|
-| Schéma et données initiales | Tables, comptes, 3 menus et 9 plats | `database/vite_gourmand.sql` |
-| Contrôle du schéma | Tables attendues, dont les jetons de réinitialisation | `database/02-validate-schema.sh` |
-| Catalogue de démonstration | Enrichissement jusqu’au catalogue cible | `database/enrich_catalogue_menus.sql` |
-| Contrôle du catalogue | 8 menus, 19 plats, 26 associations menu-plat | `database/04-validate-catalogue.sh` |
+| Marqueur | Signal qu’une initialisation est en cours | `database/00-mark-init-incomplete.sh` |
+| Schéma et données définitives | Tables, comptes, 8 menus, 19 plats, 26 associations | `database/vite_gourmand.sql` |
+| Contrôle du schéma | Neuf tables critiques et la colonne `version_session` | `database/02-validate-schema.sh` |
+| Contrôle du catalogue | 8 menus, 19 plats, 26 associations, aucun plat orphelin, puis retrait du marqueur | `database/04-validate-catalogue.sh` |
+
+Ces contrôles ne portent que sur le premier démarrage. La sonde de santé ne fige pas ensuite les effectifs du catalogue : il peut évoluer. Elle vérifie que MariaDB répond et qu’un premier démarrage interrompu n’a pas laissé le fichier `/var/lib/mysql/.vg-init-incomplete`. Un redémarrage ne rejoue pas l’initialisation.
 
 Le jeu initial contient aussi trois commandes de démonstration, `CMD-2026-001` à `CMD-2026-003`. MongoDB reçoit son utilisateur applicatif par `database/mongo-init-app-user.sh`.
 
@@ -345,7 +347,11 @@ Avant toute intervention sur une base existante, sauvegardez-la et vérifiez que
 
 La distinction entre une base neuve et une base antérieure est aussi présentée dans la [documentation technique, section 9.1](./docs/livrables/documentation-technique.md#91-mariadb--données-métier).
 
-Un volume resté au catalogue initial de 3 menus peut recevoir l’enrichissement avec `database/apply-enrich-catalogue.sh`, sans supprimer les volumes. Les scripts `preview_catalogue_*.sql` et `migrate_catalogue_*.sql` concernent d’anciens états intermédiaires du catalogue. Ils ne font pas partie de l’installation neuve et ne doivent pas être rejoués systématiquement.
+Une base déjà au catalogue définitif ne doit pas être réinitialisée : les scripts du premier démarrage ne sont pas rejoués, et les données restent en place.
+
+Un volume resté au catalogue initial de 3 menus peut recevoir l’enrichissement avec `database/apply-enrich-catalogue.sh`, sans supprimer les volumes. Les scripts `preview_catalogue_*.sql` et `migrate_catalogue_*.sql` concernent d’anciens états intermédiaires du catalogue, par exemple 8 menus et 24 plats. Ils ne font pas partie de l’installation neuve et ne doivent pas être rejoués systématiquement.
+
+Si le premier démarrage s’interrompt, le volume existe déjà et Docker ne rejoue pas les scripts. Le marqueur reste en place : la sonde échoue, même lorsque MariaDB accepte de nouveau les connexions. On commence par les journaux du conteneur, puis par une sauvegarde de ce qui a déjà été écrit. La reprise se fait sans effacer le volume : selon l’état constaté, terminer le schéma ou appliquer l’enrichissement d’une base encore à 3 menus. Supprimer le volume MariaDB est réservé à un environnement jetable, et seulement après avoir confirmé qu’aucune donnée n’est à conserver. `docker compose down -v` efface aussi les autres volumes du projet : ce n’est pas cette reprise.
 
 ### 7.3 Statistiques MongoDB
 
@@ -424,6 +430,7 @@ vite-et-gourmand/
 ├── database/
 │   ├── vite_gourmand.sql
 │   ├── enrich_catalogue_menus.sql
+│   ├── 00-mark-init-incomplete.sh
 │   ├── 02-validate-schema.sh
 │   ├── 04-validate-catalogue.sh
 │   ├── mongo-init-app-user.sh

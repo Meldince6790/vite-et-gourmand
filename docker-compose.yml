@@ -75,13 +75,22 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in the root .env file}
     volumes:
       - mysql_data:/var/lib/mysql
-      # Exécutés uniquement à la création d'un volume MariaDB vierge
+      # Premier démarrage d'un volume vierge uniquement.
+      # 00 pose le marqueur avant le SQL. 04 le retire si les contrôles aboutissent.
+      # enrich_catalogue_menus.sql n'est pas monté ; il reste utilisable
+      # sur une base ancienne.
+      - ./database/00-mark-init-incomplete.sh:/docker-entrypoint-initdb.d/00-mark-init-incomplete.sh:ro
       - ./database/vite_gourmand.sql:/docker-entrypoint-initdb.d/01-vite_gourmand.sql:ro
       - ./database/02-validate-schema.sh:/docker-entrypoint-initdb.d/02-validate-schema.sh:ro
-      - ./database/enrich_catalogue_menus.sql:/docker-entrypoint-initdb.d/03-enrich_catalogue_menus.sql:ro
       - ./database/04-validate-catalogue.sh:/docker-entrypoint-initdb.d/04-validate-catalogue.sh:ro
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      # La sonde ne fige pas les effectifs du catalogue.
+      # .vg-init-incomplete n'existe que si le premier démarrage n'a pas abouti.
+      test:
+        [
+          "CMD-SHELL",
+          "healthcheck.sh --connect --innodb_initialized && test ! -f /var/lib/mysql/.vg-init-incomplete",
+        ]
       interval: 10s
       timeout: 5s
       retries: 10

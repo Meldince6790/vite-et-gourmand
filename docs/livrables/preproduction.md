@@ -121,11 +121,11 @@ Pas de volume de code source monté.
 
 - Image `mariadb:10.11`.
 - Variables : `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD` (issues de `.env`, obligatoires côté service mysql).
-- Init (volume vierge uniquement) : seed `01-vite_gourmand.sql` → contrôle schéma `02-validate-schema.sh` → enrichissement catalogue `03-enrich_catalogue_menus.sql` → contrôle `04-validate-catalogue.sh` (**8 menus / 19 plats / 26** associations `menu_plat`, 0 plat orphelin).
+- Init (volume vierge uniquement) : `00-mark-init-incomplete.sh` → `01-vite_gourmand.sql` (schéma et catalogue définitif) → contrôle schéma `02-validate-schema.sh` → contrôle catalogue `04-validate-catalogue.sh` (**8 menus / 19 plats / 26** associations `menu_plat`, 0 plat orphelin). Le marqueur est retiré seulement si ce dernier contrôle réussit. `enrich_catalogue_menus.sql` n’est plus monté ; il sert aux bases anciennes encore à 3 menus.
 - Volume déjà existant : les scripts d’init ne sont pas rejoués ; compléter au besoin avec `database/apply-enrich-catalogue.sh` ou les migrations manuelles `migrate_catalogue_*.sql` (sans wipe). **Ne pas** utiliser `docker compose down -v` comme mise à jour ordinaire.
 - Volume nommé **`mysql_data`** → `/var/lib/mysql`.
 - **Aucun port publié** sur l’hôte (accès réseau Docker uniquement : `docker compose exec mysql …`).
-- Healthcheck : `healthcheck.sh --connect --innodb_initialized`.
+- Healthcheck : `healthcheck.sh --connect --innodb_initialized`, et absence de `/var/lib/mysql/.vg-init-incomplete`. Les effectifs du catalogue n’y figurent pas. Un volume déjà en service n’a pas ce fichier.
 
 #### MongoDB (`mongo`)
 

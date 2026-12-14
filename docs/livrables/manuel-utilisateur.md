@@ -15,9 +15,9 @@ L'objectif de l'application est de centraliser la gestion des menus, des plats e
 
 ### Catalogue proposé en démonstration
 
-Lors du **premier** démarrage Docker (volume MariaDB neuf), l’application dispose automatiquement du catalogue cible : **8 menus**, **19 plats** et **26** associations `menu_plat` (seed + enrichissement montés dans `docker-entrypoint-initdb.d`, contrôlés par `04-validate-catalogue.sh`).
+Lors du **premier** démarrage Docker (volume MariaDB neuf), l’application dispose du catalogue définitif : **8 menus**, **19 plats** et **26** associations `menu_plat`. Le fichier `database/vite_gourmand.sql` les contient déjà. La séquence est le marqueur (`00`), cet import (`01`), le contrôle du schéma (`02`), puis le contrôle du catalogue (`04`), qui retire le marqueur. Ces effectifs ne sont contrôlés qu’à ce premier démarrage.
 
-Menus conservés (identifiants inchangés) : Entreprise Classique (1), Végétarien Gourmand (2), Mariage Végan (3), Cocktail Dinatoire (4), Buffet Traditionnel (5), Gastronomique Signature (6), Estival Méditerranéen (8), Brunch Festif (15). Cocktail Dinatoire et Brunch Festif comportent quatre plats ; les six autres en comportent trois. Plusieurs recettes sont mutualisées entre menus via `menu_plat`.
+Sur cette installation neuve, les menus sont Entreprise Classique (1), Végétarien Gourmand (2), Mariage Végan (3), Cocktail Dinatoire (4), Buffet Traditionnel (5), Gastronomique Signature (6), Estival Méditerranéen (7) et Brunch Festif (8). Cocktail Dinatoire et Brunch Festif comportent quatre plats ; les six autres en comportent trois. Plusieurs recettes sont mutualisées entre menus via `menu_plat`. Une base plus ancienne peut encore afficher d’autres numéros pour les deux derniers menus : les photographies suivent le titre, pas le numéro.
 
 Si la base a été créée avant cette intégration et ne contient que 3 menus, compléter **sans supprimer le volume** avec :
 

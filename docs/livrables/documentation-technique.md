@@ -408,22 +408,28 @@ Un jeton est utilisable seulement si son empreinte correspond, si `date_invalida
 - Une nouvelle base vide, au premier démarrage du volume Docker, exécute `database/vite_gourmand.sql`. Un volume est l’espace durable des données. Le conteneur est le programme de la base pendant qu’il tourne : à son arrêt, le volume conserve les comptes. Ce script contient déjà `version_session` et `jeton_reinitialisation`.
 - Une base créée avant cet ajout ne rejoue pas ce script. On lui applique [`database/migration_reinitialisation_mot_de_passe.sql`](../../database/migration_reinitialisation_mot_de_passe.sql). Le script est rejouable (`IF NOT EXISTS`), n’efface pas les comptes et ne modifie pas les mots de passe. Les comptes existants reçoivent la version 0, ce qui laisse valides les sessions déjà ouvertes.
 
-Le fichier d’initialisation enchaîne ensuite, toujours sur un volume vierge uniquement :
+Le premier démarrage d’un volume vierge enchaîne quatre opérations :
 
-1. `01-vite_gourmand.sql` — schéma et premier jeu de données ;
-2. `02-validate-schema.sh` — présence des tables critiques ;
-3. `03-enrich_catalogue_menus.sql` — passage à **8 menus, 19 plats, 26** liens `menu_plat` ;
-4. `04-validate-catalogue.sh` — contrôle de ces effectifs et absence de plat orphelin.
+1. `00-mark-init-incomplete.sh` — pose `/var/lib/mysql/.vg-init-incomplete` avant tout SQL ;
+2. `01-vite_gourmand.sql` — schéma et catalogue définitif : **8 menus, 19 plats, 26** liens `menu_plat` ;
+3. `02-validate-schema.sh` — neuf tables critiques et la colonne `version_session` ;
+4. `04-validate-catalogue.sh` — ces effectifs, l’absence de plat orphelin, puis le retrait du marqueur.
 
-L’étape 3 est idempotente : la relancer ne crée pas un second catalogue. Les menus déjà présents ne sont pas dupliqués.
+`enrich_catalogue_menus.sql` n’est plus monté. Il reste le moyen d’amener une base ancienne, encore à 3 menus, vers ce catalogue, sans recréer le volume. Il est idempotent.
 
-Menus conservés, sans renumérotation : 1–6, 8 et 15. Cocktail Dinatoire et Brunch Festif ont quatre plats ; les six autres en ont trois. Des recettes sont partagées par `menu_plat`.
+Sur une installation neuve, les identifiants suivent l’ordre d’insertion : menus 1 à 8, plats 1 à 19, allergènes 1 à 6. Les trois premiers menus et les neuf premiers plats sont ceux du jeu d’origine. Cocktail Dinatoire et Brunch Festif ont quatre plats ; les six autres en ont trois. Des recettes sont partagées par `menu_plat`. Les photographies sont associées par le titre, dans `menuImages.js` et `platImages.js`, pas par ces numéros. Une base plus ancienne, réduite ensuite par les scripts manuels, peut encore porter les identifiants 1 à 6, 8 et 15 : ce ne sont pas ceux d’une installation neuve.
 
-Sur un volume déjà existant, ces scripts d’initialisation ne sont pas rejoués. Pour un catalogue resté à 3 menus sans recréer le volume : `database/apply-enrich-catalogue.sh`. Pour un état intermédiaire déjà enrichi : scripts manuels `preview_catalogue_*.sql` / `migrate_catalogue_*.sql`, qui ne doivent pas être montés dans `docker-entrypoint-initdb.d`. `docker compose down -v` supprime les volumes : ce n’est pas une mise à jour ordinaire.
+Les scripts Shell de cette séquence peuvent être exécutés ou chargés par sourcing. Leur corps est un sous-shell : `set -euo pipefail` ne modifie pas l’entrypoint MariaDB. Le marqueur est posé avant l’import. Il n’est retiré que si le contrôle du catalogue réussit. La sonde de santé échoue tant qu’il est présent, y compris si MariaDB accepte de nouveau les connexions. Elle ne vérifie pas en permanence le nombre de menus. Un redémarrage après un échec ne rejoue pas l’initialisation, parce que le répertoire de données existe déjà.
+
+Sur un volume déjà existant, ces scripts ne sont pas rejoués. Une base déjà à jour se conserve telle quelle. Pour un catalogue resté à 3 menus : `database/apply-enrich-catalogue.sh`. Pour un état intermédiaire : `preview_catalogue_*.sql` puis `migrate_catalogue_*.sql`, qui ne doivent pas être montés dans `docker-entrypoint-initdb.d`. Une initialisation interrompue se diagnostique dans les journaux, puis se reprend après sauvegarde, sans effacer le volume. Supprimer ce volume n’est envisagé que dans un environnement jetable, une fois confirmé qu’aucune donnée n’est à conserver. `docker compose down -v` supprime aussi les autres volumes : ce n’est pas une mise à jour ordinaire.
 
 Le jeu initial contient trois commandes historiques (`CMD-2026-001` Terminée, `CMD-2026-002` En préparation, `CMD-2026-003` Annulée). Des commandes ajoutées ensuite en local, par exemple `insert_commandes_demo.sql`, ne font pas partie de l’initialisation standard. Sur une base locale ainsi complétée, un `stats:resync` peut produire un volume et un chiffre d’affaires de démonstration, qui ne sont pas des chiffres de production.
 
-Les images du catalogue sont 8 WebP de menus, 19 WebP de plats et 1 placeholder SVG, sous `frontend/public/images/`. Le lien est fait dans le frontend (`menuImages.js`, `platImages.js`). La colonne `plat.photo` existe dans le schéma mais n’est pas remplie par le jeu de données ni par l’interface employé.
+Les images du catalogue sont 8 WebP de menus, 19 WebP de plats et 1 placeholder SVG, sous `frontend/public/images/`. Le choix est fait dans le navigateur, par `menuImages.js` et `platImages.js`.
+
+Pour un menu, le titre est normalisé : `œ` devient `oe`, les accents sont retirés, puis le texte est mis en minuscules. Si ce titre figure parmi les huit menus du catalogue, le WebP correspondant est utilisé. Sinon, le secours est `/images/plats/plat-placeholder.svg`. L’identifiant, le thème et le régime ne choisissent pas le fichier. Les noms `menu-08-estival-mediterraneen.webp` et `menu-15-brunch-festif.webp` conservent d’anciens numéros de fichier. Sur une installation neuve, ces menus ont les identifiants SQL 7 et 8.
+
+Pour un plat, une valeur `plat.photo` qui est une adresse `http`, un chemin commençant par `/` ou une image `data:` est utilisée telle quelle. Une autre chaîne non vide est lue comme un JPEG en base64. Une valeur vide, absente, ou qui n’est pas du texte, est ignorée. Le jeu initial laisse cette colonne vide, et l’interface employé ne la remplit pas : le catalogue public passe alors au titre normalisé, parmi les 19 plats. Si le titre ne correspond pas, les identifiants 1 à 9 retrouvent encore les neuf photographies d’origine. Tout le reste reçoit le même placeholder. Une photographie d’un autre plat n’est pas réutilisée à sa place.
 
 Les scripts `alter_commande_*.sql` et `update_plats_menu_vegan.sql` sont historiques : leur résultat est déjà dans le schéma actuel.
 

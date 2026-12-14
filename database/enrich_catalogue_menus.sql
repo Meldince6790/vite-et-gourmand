@@ -1,7 +1,12 @@
 -- =============================================================================
 -- Enrichissement catalogue Vite & Gourmand (cible : 8 menus / 19 plats)
 -- =============================================================================
--- Après seed (3 menus / 9 plats) → **8 menus / 19 plats / 26 menu_plat**.
+-- Réservé à une base ANCIENNE encore limitée au seed de 3 menus / 9 plats.
+-- Une installation neuve importe déjà le catalogue définitif dans
+-- database/vite_gourmand.sql. Ne pas monter ce fichier dans
+-- docker-entrypoint-initdb.d.
+--
+-- Après seed ancien (3 menus / 9 plats) → **8 menus / 19 plats / 26 menu_plat**.
 --
 -- Menus ajoutés (par titre) :
 --   Cocktail Dinatoire, Buffet Traditionnel, Gastronomique Signature,

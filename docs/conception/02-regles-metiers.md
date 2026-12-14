@@ -194,6 +194,10 @@ Le nombre de commandes augmente lorsqu'une commande est créée, et diminue si e
 | RM-035 | 📋 Cahier des charges | Front + Back + MongoDB | 🧪 Testée | Le chiffre d'affaires peut être filtré sur une période donnée.                                                      |
 | RM-036 | ⚙️ Conception         | Back + MongoDB         | 🧪 Testée | Le CA Mongo (`prix_menu + prix_livraison`) ne compte que les commandes réputées réglées à la livraison (statuts Livrée / retour matériel / Terminée). Le volume (`nombre_commandes`) reste distinct. Un `stats:resync` recalcule les deux indicateurs selon la même règle. |
 
+#### Lecture des règles RM-034 et RM-035
+
+Le filtre de calcul porte sur le mois de la date de commande. Sans période, tous les mois sont inclus. Avec une période, les deux bornes sont obligatoires, au format strict AAAA-MM, sans espace, et elles sont inclusives : le mois de début peut être identique au mois de fin. Une seule borne, un mois inexistant, un format incorrect ou un début postérieur à la fin est refusé, côté page et côté serveur. Les seuls paramètres acceptés sont `menu_id`, `periode_debut` et `periode_fin`. Un nom inattendu, y compris une clé avec des crochets, ou une valeur répétée est refusé. L'identifiant de menu est un entier strictement positif, sans perte de précision, au plus égal à 2147483647. L'absence de statistique répond par une liste vide. Une statistique dont le chiffre d'affaires vaut 0 € reste affichée. Le total annuel et les graphiques ne dépendent pas de ce filtre.
+
 ---
 
 # 8. Sécurité et validation

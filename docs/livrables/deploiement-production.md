@@ -374,9 +374,11 @@ Ces chiffres sont fictifs. Ils servent à la démonstration. Ils ne décrivent p
 
 ### 10.4 Scripts de commandes optionnels
 
-[`database/insert_commandes_demo.sql`](../../database/insert_commandes_demo.sql) et [`database/preview_commandes_demo.sql`](../../database/preview_commandes_demo.sql) ne font pas partie de l’initialisation Docker. Ils visent encore des identifiants de l’ancien catalogue, notamment le menu 15 pour le Brunch Festif. Sur le catalogue actuel, une installation neuve attribue à ce menu l’identifiant 8. Le fichier image `menu-15-brunch-festif.webp` conserve l’ancien numéro de fichier ; ce n’est pas l’identifiant SQL.
+[`database/preview_commandes_demo.sql`](../../database/preview_commandes_demo.sql) et [`database/insert_commandes_demo.sql`](../../database/insert_commandes_demo.sql) sont facultatifs. Ils ne font pas partie de l’initialisation Docker et ne doivent pas être lancés automatiquement en production. La prévisualisation est en lecture seule. Elle précède l’insertion. Une sauvegarde est recommandée avant d’écrire dans une base qui contient des données à conserver.
 
-Ces scripts ne doivent pas être exécutés sur le catalogue actuel sans avoir vérifié qu’ils visent les bons menus. Ils n’ont pas été modifiés lors de la rédaction de ce document.
+Sur un catalogue neuf, les trois commandes ajoutées visent le Cocktail Dinatoire (menu 4), l’Estival Méditerranéen (menu 7) et le Brunch Festif (menu 8). Le fichier image `menu-15-brunch-festif.webp` conserve un ancien numéro de fichier. La photo est choisie par le titre, pas par cet ancien numéro.
+
+Ces commandes ne sont pas celles qui étaient présentes sur AWS le 14 décembre 2026. Le chiffre de 787 € rappelé ci-dessus vient des seules commandes historiques. `stats:resync` n’est pas déclenché par ces scripts. C’est une opération séparée, seulement si les statistiques doivent être reconstruites.
 
 ---
 
